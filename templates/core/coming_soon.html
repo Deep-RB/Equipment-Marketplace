@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n makron %}
+{% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad empty coming">
+    <h1>{{ title }}</h1>
+    <p>{% blocktranslate with phase=phase|num %}This page is being built. It arrives in Phase {{ phase }}.{% endblocktranslate %}</p>
+    <div class="row">
+      <a class="btn" href="{% url 'core:home' %}">{% translate "Home" %}</a>
+      <a class="btn ghost" href="{% url 'core:how' %}">{% translate "How It Works" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

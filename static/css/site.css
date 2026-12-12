@@ -1,0 +1,45 @@
+/* MAKRON — additions for the Django templates.
+   makron.css is the prototype's design system, kept as it is; this file adds what
+   server-rendered pages need on top of it. */
+
+/* Theme-specific images: both are in the page, CSS shows the right one. */
+:root:not([data-theme=dark]) .theme-dark,
+[data-theme=dark] .theme-light { display: none !important; }
+
+/* Skip link for keyboard users. */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* Top bar: links are <a> elements here (buttons in the prototype). */
+.x-links { color: var(--text); }
+.x-links a { color: inherit; text-decoration: none; transition: opacity .2s; }
+.x-links a:hover { opacity: .6; }
+.x-links a[aria-current=page] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.lang-form { display: inline; margin: 0; }
+.x-menu a[aria-current=page] { color: var(--accent); }
+a.x-scroll { text-decoration: none; }
+
+/* Hero: the "take me there" pill is shown once a pill is chosen. */
+.x-pill[hidden] { display: none; }
+
+/* Footer links as a list. */
+.plain-links { list-style: none; padding: 0; margin: 0 0 10px; }
+.plain-links a { text-decoration: none; }
+.plain-links a:hover { text-decoration: underline; }
+footer .logo-full { height: auto; max-width: 100%; }
+
+/* Steps are an <ol> styled as cards. */
+.steps { counter-reset: none; }
+
+/* Flash messages (Django messages framework). */
+.toasts { position: fixed; right: 16px; left: 16px; bottom: 24px; z-index: 30; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; }
+.toasts .toast { position: static; pointer-events: auto; width: 100%; max-width: 420px; }
+@media (max-width: 860px) { .toasts { bottom: 86px; } }
+
+/* "Coming in a later phase" pages. */
+.coming h1 { margin-bottom: .2em; }
+.coming .row { justify-content: center; }
+
+/* Bangla: Helvetica has no Bangla glyphs, so put a Bangla font first. */
+html[lang=bn] body,
+html[lang=bn] h1, html[lang=bn] h2, html[lang=bn] h3 { font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }

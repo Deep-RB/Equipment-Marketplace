@@ -1,0 +1,7 @@
+{% if messages %}
+<div class="toasts" aria-live="polite">
+  {% for message in messages %}
+  <div class="toast{% if message.tags == 'error' %} bad{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}" data-toast>{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}

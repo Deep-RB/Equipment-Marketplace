@@ -1,0 +1,16 @@
+# Bangla for strings added in the Django site (format: English|Bangla).
+# The prototype's own strings are in bn.txt. Lines here win over bn.txt.
+# After editing, run: python manage.py build_bn
+# Wording needs review by a native speaker before launch.
+
+# Construction categories (not in the prototype's Bangla file)
+Concrete Mixing|কংক্রিট মিক্সিং
+Earthmoving|মাটি সরানো
+Lifting|লিফটিং
+Compaction|কম্প্যাকশন
+
+# Site chrome
+Skip to content|মূল বিষয়ে যান
+Reach us|যোগাযোগ
+Email us and we will get back to you.|আমাদের ইমেইল করুন, আমরা আপনার সাথে যোগাযোগ করব।
+This page is being built. It arrives in Phase %(phase)s.|এই পেজটি তৈরি হচ্ছে। এটি ধাপ %(phase)s-এ আসবে।

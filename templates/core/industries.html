@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Industries" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <h1>{% translate "Industries" %}</h1>
+  <div class="grid tiles">
+    {% for ind in industries %}
+      {% include "partials/industry_tile.html" with ind=ind show_categories=True %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

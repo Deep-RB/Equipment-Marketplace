@@ -1,0 +1,16 @@
+{% load static i18n %}
+<footer>
+  <div class="wrap two">
+    <div>
+      <img class="logo-full theme-light" src="{% static 'img/logo-full-light.png' %}" alt="{{ SITE_NAME }}">
+      <img class="logo-full theme-dark" src="{% static 'img/logo-full-dark.png' %}" alt="{{ SITE_NAME }}">
+    </div>
+    <div>
+      <ul class="grid links plain-links">
+        {% for link in nav_all %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+      </ul>
+      <p class="muted">{% translate "MAKRON is a shared manufacturing infrastructure platform that connects factories with unused machinery to businesses that need manufacturing equipment." %}</p>
+      <p class="muted note">© {% now "Y" %} {{ SITE_NAME }} · <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+    </div>
+  </div>
+</footer>

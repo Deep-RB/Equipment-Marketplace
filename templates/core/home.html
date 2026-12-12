@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="x-hero">
+  {# A video the visitor scrubs by moving the pointer sideways (plays on touch screens). #}
+  <div class="hero-video" aria-hidden="true">
+    <video src="{% static 'media/hero.mp4' %}" muted playsinline preload="auto" data-scrub></video>
+  </div>
+  <div class="x-hero-body">
+    <div class="x-blur" aria-hidden="true">Hey there, welcome to MAKRON,<br>shared manufacturing infrastructure</div>
+    <h1 class="x-tag">{% translate "Shared Power. Greater Possibilities." %}</h1>
+    <p class="x-type" data-typewriter>{{ intro }}</p>
+    <div class="x-pills on" data-pills>
+      {% for pill in pills %}
+        <button type="button" class="x-pill" data-pill-text="{{ pill.text }}" data-pill-url="{{ pill.url }}">{{ pill.label }}</button>
+      {% endfor %}
+      <a href="#" class="x-pill dark" data-pill-go hidden>{% translate "Take me there" %} →</a>
+      <a class="x-pill line" href="mailto:{{ CONTACT_EMAIL }}" data-copy="{{ CONTACT_EMAIL }}" data-copied-label="{% translate 'Copied' %}"><span><span data-copy-label>{% translate "Reach us" %}</span>: <u>{{ CONTACT_EMAIL }}</u> ⧉</span></a>
+    </div>
+  </div>
+  <a class="x-scroll" href="#fleet">{% translate "Scroll" %} <i>↓</i></a>
+</section>
+
+<section class="x-wide" id="fleet">
+  <img src="{% static 'media/fleet.webp' %}" alt="">
+  <div data-reveal>
+    <p class="eyebrow">{% translate "Shared manufacturing infrastructure" %}</p>
+    <h2>{% translate "Idle machines in one factory can power production in another" %}</h2>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div>{% for i in "01" %}{% for name in industry_names %}<span>{% translate name %}</span>{% endfor %}{% endfor %}</div>
+</div>
+
+<section class="wrap" id="solutions">
+  {% for f in features %}
+  <div class="feature{% if f.flip %} flip{% endif %}">
+    <figure data-reveal><img src="{% static 'media/' %}{{ f.img }}.webp" alt="" loading="lazy"></figure>
+    <div data-reveal>
+      <p class="eyebrow">{{ f.eyebrow }}</p>
+      <h2>{{ f.title }}</h2>
+      <p>{{ f.text }}</p>
+      <a href="{{ f.url }}" class="btn">{{ f.cta }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="wrap" id="industries">
+  <h2 data-reveal>{% translate "Popular Industries" %}</h2>
+  <div class="grid tiles">
+    {% for ind in industries %}
+      {% include "partials/industry_tile.html" with ind=ind show_categories=False %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="x-wide short" id="how-it-works">
+  <img src="{% static 'media/gantry.webp' %}" alt="" loading="lazy">
+  <div data-reveal><h2>{% translate "How MAKRON Works" %}</h2></div>
+</section>
+<section class="wrap">{% include "partials/steps.html" %}</section>
+
+<section class="wrap" id="why">
+  <h2 data-reveal>{% translate "Why Choose MAKRON" %}</h2>
+  <div class="grid">
+    {% for title, text in why %}<div data-reveal class="card pad"><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <h2 data-reveal>{% translate "Frequently Asked Questions" %}</h2>
+  {% include "partials/faq.html" %}
+</section>
+
+<section class="x-wide">
+  <img src="{% static 'media/rover.webp' %}" alt="" loading="lazy">
+  <div data-reveal>
+    <h2>{% translate "Put idle machines to work" %}</h2>
+    <a href="{% url 'core:register' %}" class="btn dark">{% translate "Get Started" %}</a>
+  </div>
+</section>
+{% endblock %}

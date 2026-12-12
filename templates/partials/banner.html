@@ -1,0 +1,5 @@
+{% load static %}
+<div class="x-banner{% if banner.tall %} tall{% endif %}">
+  <img src="{% static 'media/' %}{{ banner.image }}.webp" alt="">
+  <p>{{ banner.headline }}</p>
+</div>

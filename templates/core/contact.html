@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Contact" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <h1>{% translate "Contact" %}</h1>
+  <div class="card pad stack">
+    <p>{% translate "Email us and we will get back to you." %}</p>
+    <p><a class="btn" href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+  </div>
+</section>
+{% endblock %}

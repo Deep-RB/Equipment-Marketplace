@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="x-menu" id="site-menu" data-menu inert>
+  {% for link in nav_all %}<a href="{{ link.url }}"{% if link.on %} aria-current="page"{% endif %}>{{ link.label }}</a>{% endfor %}
+  <a href="{% url 'core:login' %}">{% translate "Login" %}</a>
+  <a href="{% url 'core:register' %}">{% translate "Get Started" %}</a>
+</div>

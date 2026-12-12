@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "How It Works" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <h1>{% translate "How MAKRON Works" %}</h1>
+  {% include "partials/steps.html" %}
+  <h2>{% translate "Frequently Asked Questions" %}</h2>
+  {% include "partials/faq.html" %}
+</section>
+{% endblock %}

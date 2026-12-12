@@ -1,0 +1,26 @@
+{% load static i18n %}{% get_current_language as LANG %}
+<header class="x-nav{% if is_home %} home{% endif %}" data-nav>
+  <a href="{% url 'core:home' %}" class="x-logo" aria-label="{{ SITE_NAME }}">
+    {% if is_home %}<img class="on-hero" src="{% static 'img/logo-hero.png' %}" alt="{{ SITE_NAME }}">{% endif %}
+    <img class="logo theme-light" src="{% static 'img/logo-nav-light.png' %}" alt="{{ SITE_NAME }}">
+    <img class="logo theme-dark" src="{% static 'img/logo-nav-dark.png' %}" alt="{{ SITE_NAME }}">
+  </a>
+  <nav class="x-links" aria-label="{% translate 'Primary' %}">
+    {% for link in nav_primary %}<a href="{{ link.url }}"{% if link.on %} aria-current="page"{% endif %}>{{ link.label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+  </nav>
+  <div class="x-right">
+    <form action="{% url 'set_language' %}" method="post" class="lang-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% if LANG == "bn" %}
+        <button type="submit" class="x-text" name="language" value="en" lang="en" aria-label="{% translate 'Language' %}: English">English</button>
+      {% else %}
+        <button type="submit" class="x-text" name="language" value="bn" lang="bn" aria-label="{% translate 'Language' %}: বাংলা">বাংলা</button>
+      {% endif %}
+    </form>
+    <button type="button" class="x-text" data-theme-toggle aria-label="{% translate 'Theme' %}" title="{% translate 'Theme' %}">☾</button>
+    <a class="x-text wide-only" href="{% url 'core:login' %}">{% translate "Login" %}</a>
+    <a class="x-text underline wide-only" href="{% url 'core:contact' %}">{% translate "Get in touch" %}</a>
+    <button type="button" class="x-burger" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="{% translate 'Menu' %}"><i></i><i></i><i></i></button>
+  </div>
+</header>

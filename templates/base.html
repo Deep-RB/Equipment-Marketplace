@@ -1,0 +1,39 @@
+{% load static i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{% block title %}{{ SITE_NAME }} — {% translate "Shared Power. Greater Possibilities." %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% translate "MAKRON is a shared manufacturing infrastructure platform that connects factories with unused machinery to businesses that need manufacturing equipment." %}{% endblock %}">
+  <meta name="theme-color" content="#F8F3E8">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="icon" href="{% static 'img/icon-192.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  <script>
+    /* Set the colour theme before the page paints, so there is no flash. */
+    (function () {
+      var t; try { t = localStorage.getItem("makron-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'css/makron.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">{% translate "Skip to content" %}</a>
+  <div class="progress-line" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+  {% include "partials/menu.html" %}
+  {% block banner %}{% if banner %}{% include "partials/banner.html" %}{% endif %}{% endblock %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/tabbar.html" %}
+  {% include "partials/messages.html" %}
+  <script src="{% static 'js/makron.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
