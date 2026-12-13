@@ -1,22 +1,25 @@
+from django.db.models import Prefetch
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from .constants import (
-    BANNERS, FAQ, FEATURES, HERO_PILLS, INDUSTRIES, INDUSTRY_ICONS, STEPS, TALL_BANNERS, WHY,
-)
+from apps.catalog.models import Category, Industry
+from apps.core.i18n import localized
+from apps.content.models import Faq, Feature, HeroPill, PageBanner, Reason, Step
 
 
 def banner_for(key):
-    image, headline = BANNERS[key]
-    return {"image": image, "headline": headline, "tall": image in TALL_BANNERS}
+    """The banner of a public page, as the administrator set it in the panel."""
+    banner = PageBanner.objects.filter(page=key).first()
+    if banner is None:
+        return None
+    return {"image": banner.image_url, "headline": localized(banner, "headline"), "tall": banner.tall}
 
 
 def _industries():
-    return [
-        {"name": name, "categories": cats, "icon": INDUSTRY_ICONS.get(name, INDUSTRY_ICONS["Other"])}
-        for name, cats in INDUSTRIES.items()
-    ]
+    """Industries shown on the site, each with its shown categories."""
+    shown = Category.objects.filter(is_active=True).order_by("order", "name")
+    return Industry.objects.filter(is_active=True).prefetch_related(Prefetch("categories", queryset=shown))
 
 
 def link(spec):
@@ -25,19 +28,20 @@ def link(spec):
     return reverse(name) + (f"?{query}" if query else "")
 
 
+def _shown(model):
+    return model.objects.filter(is_active=True)
+
+
 def home(request):
+    industries = list(_industries())
     return render(request, "core/home.html", {
         "is_home": True,
-        "pills": [{"label": l, "text": t, "url": link(u)} for l, t, u in HERO_PILLS],
-        "intro": _("Access the machines you need. Share the capacity you have. Now, what are we building?"),
-        "features": [
-            {"img": img, "eyebrow": e, "title": ti, "text": tx, "url": link(u), "cta": c, "flip": i % 2 == 1}
-            for i, (img, e, ti, tx, u, c) in enumerate(FEATURES)
-        ],
-        "industries": _industries(),
-        "steps": STEPS,
-        "why": WHY,
-        "faq": FAQ,
+        "pills": _shown(HeroPill),
+        "features": _shown(Feature),
+        "industries": industries,
+        "steps": _shown(Step),
+        "why": _shown(Reason),
+        "faq": _shown(Faq),
     })
 
 
@@ -46,11 +50,11 @@ def industries(request):
 
 
 def how(request):
-    return render(request, "core/how.html", {"banner": banner_for("how"), "steps": STEPS, "faq": FAQ})
+    return render(request, "core/how.html", {"banner": banner_for("how"), "steps": _shown(Step), "faq": _shown(Faq)})
 
 
 def about(request):
-    return render(request, "core/about.html", {"banner": banner_for("about"), "why": WHY})
+    return render(request, "core/about.html", {"banner": banner_for("about"), "why": _shown(Reason)})
 
 
 def contact(request):

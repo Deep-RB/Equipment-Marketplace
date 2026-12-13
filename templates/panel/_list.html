@@ -1,0 +1,30 @@
+{% load i18n makron %}
+{# A managed list: managed (registry entry) and rows [(obj, cells)]. #}
+<div class="card pad stack">
+  <div class="row between">
+    <h2>{{ managed.title }} <span class="count">{{ rows|length|num }}</span></h2>
+    {% if managed.can_add %}<a class="btn sm" href="{% url 'panel:item_new' managed.key %}">+ {{ managed.add_label }}</a>{% endif %}
+  </div>
+  {% if rows %}
+  <table class="dt-client" id="list-{{ managed.key }}">
+    <thead><tr>
+      {% for label, cell in managed.columns %}<th>{{ label }}</th>{% endfor %}
+      <th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for obj, cells in rows %}
+      <tr>
+        {% for cell in cells %}<td{% if cell.sort is not None %} data-order="{{ cell.sort }}"{% endif %}>{{ cell }}</td>{% endfor %}
+        <td><div class="row nowrap">
+          <a class="btn ghost sm" href="{% url 'panel:item' managed.key obj.pk %}">{% translate "Edit" %}</a>
+          {% if managed.can_delete %}
+          <form method="post" action="{% url 'panel:item_delete' managed.key obj.pk %}">{% csrf_token %}
+            <button type="submit" class="btn ghost sm danger-text" data-confirm="{% translate 'Delete this for good?' %}">{% translate "Delete" %}</button></form>
+          {% endif %}
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">{% translate "Nothing here yet" %}</p>{% endif %}
+</div>

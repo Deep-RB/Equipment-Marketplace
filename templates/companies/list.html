@@ -1,0 +1,40 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+  <div class="stats">
+    {% for value, label, n in statuses %}
+    <div class="card stat"><b>{{ n|num }}</b><span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="card pad stack">
+    <div class="fields filters">
+      <label><span>{% translate "Status" %}</span>
+        <select name="status" class="select2" data-dt-filter="companies-table">
+          <option value="">{% translate "All companies" %}</option>
+          {% for value, label, n in statuses %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span>{% translate "Role" %}</span>
+        <select name="role" class="select2" data-dt-filter="companies-table">
+          <option value="">{% translate "Providers and renters" %}</option>
+          <option value="provider">{% translate "Providers" %}</option>
+          <option value="renter">{% translate "Renters" %}</option>
+        </select>
+      </label>
+    </div>
+    <table id="companies-table" class="dt" data-source="{% url 'companies:data' %}" data-order='[[0, "asc"]]'>
+      <thead><tr>
+        <th data-name="company">{% translate "Company" %}</th>
+        <th data-name="role">{% translate "Role" %}</th>
+        <th data-name="contact">{% translate "Contact person" %}</th>
+        <th data-name="location">{% translate "Business location" %}</th>
+        <th data-name="submitted">{% translate "Submitted" %}</th>
+        <th data-name="status">{% translate "Status" %}</th>
+        <th data-name="open" data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+      </tr></thead>
+    </table>
+    <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+  </div>
+</div>
+{% endblock %}

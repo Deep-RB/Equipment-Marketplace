@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n makron %}
 {% block body_class %}page-home{% endblock %}
 
 {% block content %}
@@ -11,10 +11,10 @@
   <div class="x-hero-body">
     <div class="x-blur" aria-hidden="true">Hey there, welcome to MAKRON,<br>shared manufacturing infrastructure</div>
     <h1 class="x-tag">{% translate "Shared Power. Greater Possibilities." %}</h1>
-    <p class="x-type" data-typewriter>{{ intro }}</p>
+    <p class="x-type" data-typewriter>{{ home_intro }}</p>
     <div class="x-pills on" data-pills>
       {% for pill in pills %}
-        <button type="button" class="x-pill" data-pill-text="{{ pill.text }}" data-pill-url="{{ pill.url }}">{{ pill.label }}</button>
+        <button type="button" class="x-pill" data-pill-text="{{ pill|tr:'text' }}" data-pill-url="{{ pill.url }}">{{ pill|tr:"label" }}</button>
       {% endfor %}
       <a href="#" class="x-pill dark" data-pill-go hidden>{% translate "Take me there" %} →</a>
       <a class="x-pill line" href="mailto:{{ CONTACT_EMAIL }}" data-copy="{{ CONTACT_EMAIL }}" data-copied-label="{% translate 'Copied' %}"><span><span data-copy-label>{% translate "Reach us" %}</span>: <u>{{ CONTACT_EMAIL }}</u> ⧉</span></a>
@@ -32,18 +32,18 @@
 </section>
 
 <div class="marquee" aria-hidden="true">
-  <div>{% for i in "01" %}{% for name in industry_names %}<span>{% translate name %}</span>{% endfor %}{% endfor %}</div>
+  <div>{% for i in "01" %}{% for ind in industries %}<span>{{ ind.label }}</span>{% endfor %}{% endfor %}</div>
 </div>
 
 <section class="wrap" id="solutions">
   {% for f in features %}
-  <div class="feature{% if f.flip %} flip{% endif %}">
-    <figure data-reveal><img src="{% static 'media/' %}{{ f.img }}.webp" alt="" loading="lazy"></figure>
+  <div class="feature{% if forloop.counter|divisibleby:2 %} flip{% endif %}">
+    <figure data-reveal><img src="{{ f.image_url }}" alt="" loading="lazy"></figure>
     <div data-reveal>
-      <p class="eyebrow">{{ f.eyebrow }}</p>
-      <h2>{{ f.title }}</h2>
-      <p>{{ f.text }}</p>
-      <a href="{{ f.url }}" class="btn">{{ f.cta }}</a>
+      <p class="eyebrow">{{ f|tr:"eyebrow" }}</p>
+      <h2>{{ f|tr:"title" }}</h2>
+      <p>{{ f|tr:"text" }}</p>
+      <a href="{{ f.url }}" class="btn">{{ f|tr:"cta" }}</a>
     </div>
   </div>
   {% endfor %}
@@ -67,7 +67,7 @@
 <section class="wrap" id="why">
   <h2 data-reveal>{% translate "Why Choose MAKRON" %}</h2>
   <div class="grid">
-    {% for title, text in why %}<div data-reveal class="card pad"><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}
+    {% for r in why %}<div data-reveal class="card pad"><h3>{{ r|tr:"title" }}</h3><p>{{ r|tr:"text" }}</p></div>{% endfor %}
   </div>
 </section>
 

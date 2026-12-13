@@ -52,13 +52,12 @@ class AccessTests(TestCase):
         self.client.force_login(self.users["owner"])
         self.assertEqual(self.client.get("/owner/nothing-here/").status_code, 404)
 
-    def test_admin_overview_counts_accounts(self):
+    def test_admin_users_page_counts_accounts(self):
         make_user(User.Role.RENTER, email="second@example.com", is_active=False)
         self.client.force_login(self.users["admin"])
-        response = self.client.get("/admin/overview/")
-        counts = response.context["counts"]
+        self.assertContains(self.client.get("/admin/overview/"), "second@example.com")
+        counts = self.client.get("/admin/users/").context["counts"]
         self.assertEqual((counts["providers"], counts["renters"], counts["admins"], counts["suspended"]), (1, 2, 1, 1))
-        self.assertContains(response, "second@example.com")
 
 
 class SettingsTests(TestCase):

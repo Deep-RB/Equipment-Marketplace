@@ -4321,3 +4321,714 @@ msgstr "আপনার MAKRON যাচাই কোড:"
 
 msgid "Your MAKRON verification code: %(code)s"
 msgstr "আপনার MAKRON যাচাই কোড: %(code)s"
+
+msgid "%(name)s and their company records were deleted."
+msgstr "%(name)s এবং তাঁর কোম্পানির সব রেকর্ড মুছে ফেলা হয়েছে।"
+
+msgid "%(name)s approved."
+msgstr "%(name)s অনুমোদিত হয়েছে।"
+
+msgid "%(name)s restored."
+msgstr "%(name)s পুনর্বহাল করা হয়েছে।"
+
+msgid "%(name)s suspended."
+msgstr "%(name)s স্থগিত করা হয়েছে।"
+
+msgid "%(name)s: verification %(status)s"
+msgstr "%(name)s: যাচাই — %(status)s"
+
+msgid "(filtered from _MAX_)"
+msgstr "(মোট _MAX_ টি থেকে বাছাই করা)"
+
+msgid "A %(site_name)s administrator opened or updated your account. Choose your password here:"
+msgstr "%(site_name)s-এর একজন প্রশাসক আপনার অ্যাকাউন্ট খুলেছেন বা হালনাগাদ করেছেন। এখানে আপনার পাসওয়ার্ড বেছে নিন:"
+
+msgid "A suspended person cannot sign in. Their company and records stay."
+msgstr "স্থগিত ব্যক্তি সাইন ইন করতে পারেন না। তাঁর কোম্পানি ও রেকর্ড থেকে যায়।"
+
+msgid "Account created. It has no password until you send a link."
+msgstr "অ্যাকাউন্ট তৈরি হয়েছে। লিংক না পাঠানো পর্যন্ত এর কোনো পাসওয়ার্ড নেই।"
+
+msgid "Account created. We emailed %(email)s a link to set a password."
+msgstr "অ্যাকাউন্ট তৈরি হয়েছে। পাসওয়ার্ড ঠিক করার লিংক %(email)s ঠিকানায় পাঠানো হয়েছে।"
+
+msgid "Account saved."
+msgstr "অ্যাকাউন্ট সংরক্ষিত হয়েছে।"
+
+msgid "Account: %(name)s (%(email)s). You are editing on the company's behalf; the change is recorded in its history and the verification status stays as it is."
+msgstr "অ্যাকাউন্ট: %(name)s (%(email)s)। আপনি কোম্পানির পক্ষে সম্পাদনা করছেন; পরিবর্তনটি এর ইতিহাসে লেখা থাকবে এবং যাচাইয়ের অবস্থা যেমন আছে তেমনই থাকবে।"
+
+msgid "Active and suspended"
+msgstr "সক্রিয় ও স্থগিত"
+
+msgid "Add button"
+msgstr "বাটন যোগ করুন"
+
+msgid "Add company details"
+msgstr "কোম্পানির তথ্য যোগ করুন"
+
+msgid "Add industry"
+msgstr "শিল্পখাত যোগ করুন"
+
+msgid "Add now"
+msgstr "এখনই যোগ করুন"
+
+msgid "Add question"
+msgstr "প্রশ্ন যোগ করুন"
+
+msgid "Add reason"
+msgstr "কারণ যোগ করুন"
+
+msgid "Add section"
+msgstr "অংশ যোগ করুন"
+
+msgid "Add step"
+msgstr "ধাপ যোগ করুন"
+
+msgid "Add user"
+msgstr "ব্যবহারকারী যোগ করুন"
+
+msgid "Add your company details below. Then upload your registration certificate and send it for verification. An administrator checks it by hand."
+msgstr "নিচে আপনার কোম্পানির তথ্য যোগ করুন। তারপর নিবন্ধন সনদ আপলোড করে যাচাইয়ের জন্য পাঠান। একজন প্রশাসক নিজে তা যাচাই করবেন।"
+
+msgid "Additional information requested."
+msgstr "অতিরিক্ত তথ্য চাওয়া হয়েছে।"
+
+msgid "Address"
+msgstr "ঠিকানা"
+
+msgid "Administrator accounts cannot be suspended here."
+msgstr "প্রশাসকের অ্যাকাউন্ট এখান থেকে স্থগিত করা যায় না।"
+
+msgid "Administrators never see or type other people's passwords."
+msgstr "প্রশাসকেরা কখনো অন্যের পাসওয়ার্ড দেখেন না বা লেখেন না।"
+
+msgid "An account with this email already exists."
+msgstr "এই ইমেইলে আগে থেকেই একটি অ্যাকাউন্ট আছে।"
+
+msgid "Answer (Bangla)"
+msgstr "উত্তর (বাংলা)"
+
+msgid "Answer (English)"
+msgstr "উত্তর (ইংরেজি)"
+
+msgid "Application rejected."
+msgstr "আবেদন প্রত্যাখ্যাত হয়েছে।"
+
+msgid "Approval revoked."
+msgstr "অনুমোদন প্রত্যাহার করা হয়েছে।"
+
+msgid "Are you sure?"
+msgstr "আপনি কি নিশ্চিত?"
+
+msgid "Bangla"
+msgstr "বাংলা"
+
+msgid "Bottle"
+msgstr "বোতল"
+
+msgid "Button text"
+msgstr "বাটনের লেখা"
+
+msgid "Button text (Bangla)"
+msgstr "বাটনের লেখা (বাংলা)"
+
+msgid "Button text (English)"
+msgstr "বাটনের লেখা (ইংরেজি)"
+
+msgid "CNC machine"
+msgstr "সিএনসি মেশিন"
+
+msgid "Can sign in (not suspended)"
+msgstr "সাইন ইন করতে পারেন (স্থগিত নয়)"
+
+msgid "Capsule"
+msgstr "ক্যাপসুল"
+
+msgid "Changing the name, registration, licence, CAAB or address removes the Approved badge until an administrator reviews the company again."
+msgstr "নাম, নিবন্ধন, লাইসেন্স, সিএএবি বা ঠিকানা বদলালে প্রশাসক আবার পর্যালোচনা না করা পর্যন্ত \"অনুমোদিত\" ব্যাজ সরে যায়।"
+
+msgid "Check each company's documents by hand. MAKRON is not connected to any government registry."
+msgstr "প্রতিটি কোম্পানির নথি নিজে যাচাই করুন। MAKRON কোনো সরকারি নিবন্ধন ব্যবস্থার সাথে যুক্ত নয়।"
+
+msgid "Choose file (PDF, PNG or JPG, up to 5 MB)"
+msgstr "ফাইল বেছে নিন (PDF, PNG বা JPG, সর্বোচ্চ ৫ MB)"
+
+msgid "Choose…"
+msgstr "বেছে নিন…"
+
+msgid "Company details added"
+msgstr "কোম্পানির তথ্য যোগ হয়েছে"
+
+msgid "Company details added by an administrator"
+msgstr "একজন প্রশাসক কোম্পানির তথ্য যোগ করেছেন"
+
+msgid "Company details saved."
+msgstr "কোম্পানির তথ্য সংরক্ষিত হয়েছে।"
+
+msgid "Company details saved. Next, upload your documents and send them for verification."
+msgstr "কোম্পানির তথ্য সংরক্ষিত হয়েছে। এরপর আপনার নথি আপলোড করে যাচাইয়ের জন্য পাঠান।"
+
+msgid "Company profile created"
+msgstr "কোম্পানির প্রোফাইল তৈরি হয়েছে"
+
+msgid "Company verified"
+msgstr "কোম্পানি যাচাইকৃত"
+
+msgid "Confirm every item on the checklist before approving."
+msgstr "অনুমোদনের আগে চেকলিস্টের প্রতিটি বিষয় নিশ্চিত করুন।"
+
+msgid "Contact details"
+msgstr "যোগাযোগের তথ্য"
+
+msgid "Crane"
+msgstr "ক্রেন"
+
+msgid "Current icon"
+msgstr "বর্তমান আইকন"
+
+msgid "Current picture"
+msgstr "বর্তমান ছবি"
+
+msgid "Decision"
+msgstr "সিদ্ধান্ত"
+
+msgid "Delete"
+msgstr "মুছুন"
+
+msgid "Delete %(name)s and all their records for good?"
+msgstr "%(name)s এবং তাঁর সব রেকর্ড চিরতরে মুছবেন?"
+
+msgid "Delete account"
+msgstr "অ্যাকাউন্ট মুছুন"
+
+msgid "Delete this for good?"
+msgstr "এটি চিরতরে মুছবেন?"
+
+msgid "Deleted."
+msgstr "মুছে ফেলা হয়েছে।"
+
+msgid "Deletes the account, its company, documents and history. This cannot be undone. To stop someone signing in but keep their records, suspend the account instead."
+msgstr "অ্যাকাউন্ট, এর কোম্পানি, নথি ও ইতিহাস মুছে যাবে। এটি ফেরানো যায় না। কাউকে সাইন ইন থেকে বিরত রাখতে কিন্তু রেকর্ড রাখতে চাইলে অ্যাকাউন্টটি স্থগিত করুন।"
+
+msgid "Demo"
+msgstr "ডেমো"
+
+msgid "Details edited by an administrator"
+msgstr "একজন প্রশাসক তথ্য সম্পাদনা করেছেন"
+
+msgid "Document accepted."
+msgstr "নথি গৃহীত হয়েছে।"
+
+msgid "Document rejected."
+msgstr "নথি প্রত্যাখ্যাত হয়েছে।"
+
+msgid "Done"
+msgstr "সম্পূর্ণ"
+
+msgid "Download"
+msgstr "ডাউনলোড"
+
+msgid "Edit company details"
+msgstr "কোম্পানির তথ্য সম্পাদনা"
+
+msgid "Email a link to set a password"
+msgstr "পাসওয়ার্ড ঠিক করার লিংক ইমেইল করুন"
+
+msgid "Email address already confirmed"
+msgstr "ইমেইল ঠিকানা আগেই নিশ্চিত"
+
+msgid "Email address confirmed"
+msgstr "ইমেইল ঠিকানা নিশ্চিত"
+
+msgid "Enter a valid CAAB number."
+msgstr "একটি সঠিক সিএএবি নম্বর লিখুন।"
+
+msgid "Enter a valid company registration number."
+msgstr "একটি সঠিক কোম্পানি নিবন্ধন নম্বর লিখুন।"
+
+msgid "Enter a valid phone number (7 to 15 digits)."
+msgstr "একটি সঠিক ফোন নম্বর লিখুন (৭ থেকে ১৫ অঙ্ক)।"
+
+msgid "Enter a year between 1900 and this year."
+msgstr "১৯০০ থেকে এই বছরের মধ্যে একটি সাল লিখুন।"
+
+msgid "FAQ"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "Fabric"
+msgstr "কাপড়"
+
+msgid "Facebook page"
+msgstr "ফেসবুক পেজ"
+
+msgid "File removed."
+msgstr "ফাইল সরানো হয়েছে।"
+
+msgid "File uploaded."
+msgstr "ফাইল আপলোড হয়েছে।"
+
+msgid "First page"
+msgstr "প্রথম পাতা"
+
+msgid "Footer text (Bangla)"
+msgstr "ফুটারের লেখা (বাংলা)"
+
+msgid "Footer text (English)"
+msgstr "ফুটারের লেখা (ইংরেজি)"
+
+msgid "Gantry crane"
+msgstr "গ্যান্ট্রি ক্রেন"
+
+msgid "Gear"
+msgstr "গিয়ার"
+
+msgid "Give a reason so the company can correct it."
+msgstr "কারণ লিখুন, যাতে কোম্পানি তা ঠিক করতে পারে।"
+
+msgid "Grain"
+msgstr "শস্য"
+
+msgid "Headline"
+msgstr "শিরোনাম"
+
+msgid "Headline (Bangla)"
+msgstr "শিরোনাম (বাংলা)"
+
+msgid "Headline (English)"
+msgstr "শিরোনাম (ইংরেজি)"
+
+msgid "Hero buttons"
+msgstr "হিরো বাটন"
+
+msgid "Hidden entries stay here but are not shown on the site."
+msgstr "লুকানো এন্ট্রি এখানে থাকে, কিন্তু সাইটে দেখানো হয় না।"
+
+msgid "Home page sentence (Bangla)"
+msgstr "হোম পেজের বাক্য (বাংলা)"
+
+msgid "Home page sentence (English)"
+msgstr "হোম পেজের বাক্য (ইংরেজি)"
+
+msgid "Home sections"
+msgstr "হোম পেজের অংশ"
+
+msgid "Icon"
+msgstr "আইকন"
+
+msgid "If you did not expect this, you can ignore this email."
+msgstr "আপনি এটি আশা না করে থাকলে এই ইমেইলটি উপেক্ষা করতে পারেন।"
+
+msgid "Industries & categories"
+msgstr "শিল্পখাত ও শ্রেণি"
+
+msgid "Industries group the machine categories. Companies choose an industry; machines get a category from Phase 3. An industry that companies use cannot be deleted, but it can be hidden."
+msgstr "শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয়; ধাপ ৩ থেকে মেশিনের শ্রেণি দেওয়া হবে। কোম্পানি ব্যবহার করছে এমন শিল্পখাত মোছা যায় না, তবে লুকানো যায়।"
+
+msgid "JPG, PNG or WebP. Replaces the picture chosen above."
+msgstr "JPG, PNG বা WebP। উপরে বেছে নেওয়া ছবির জায়গায় বসবে।"
+
+msgid "Last page"
+msgstr "শেষ পাতা"
+
+msgid "Last sign-in"
+msgstr "শেষ সাইন ইন"
+
+msgid "Link"
+msgstr "লিংক"
+
+msgid "LinkedIn page"
+msgstr "লিংকডইন পেজ"
+
+msgid "Loading…"
+msgstr "লোড হচ্ছে…"
+
+msgid "Machine fleet"
+msgstr "মেশিন বহর"
+
+msgid "Marked Under Review."
+msgstr "পর্যালোচনাধীন হিসেবে চিহ্নিত হয়েছে।"
+
+msgid "Missing"
+msgstr "বাকি"
+
+msgid "My account"
+msgstr "আমার অ্যাকাউন্ট"
+
+msgid "Name (Bangla)"
+msgstr "নাম (বাংলা)"
+
+msgid "Name (English)"
+msgstr "নাম (ইংরেজি)"
+
+msgid "Next page"
+msgstr "পরের পাতা"
+
+msgid "No company details yet"
+msgstr "এখনো কোম্পানির তথ্য নেই"
+
+msgid "No history yet"
+msgstr "এখনো কোনো ইতিহাস নেই"
+
+msgid "No password set yet."
+msgstr "এখনো কোনো পাসওয়ার্ড ঠিক করা হয়নি।"
+
+msgid "No results found"
+msgstr "কোনো ফল পাওয়া যায়নি"
+
+msgid "No verification activity yet"
+msgstr "এখনো কোনো যাচাই কার্যক্রম নেই"
+
+msgid "Note from the administrator"
+msgstr "প্রশাসকের মন্তব্য"
+
+msgid "Nothing found"
+msgstr "কিছু পাওয়া যায়নি"
+
+msgid "Nothing to show"
+msgstr "দেখানোর মতো কিছু নেই"
+
+msgid "Office address (Bangla)"
+msgstr "অফিসের ঠিকানা (বাংলা)"
+
+msgid "Office address (English)"
+msgstr "অফিসের ঠিকানা (ইংরেজি)"
+
+msgid "Office hours"
+msgstr "অফিস সময়"
+
+msgid "Office hours (Bangla)"
+msgstr "অফিস সময় (বাংলা)"
+
+msgid "Office hours (English)"
+msgstr "অফিস সময় (ইংরেজি)"
+
+msgid "Only a pending application can be taken under review."
+msgstr "শুধু অপেক্ষমাণ আবেদনই পর্যালোচনায় নেওয়া যায়।"
+
+msgid "Only you and MAKRON administrators can open these files."
+msgstr "শুধু আপনি এবং MAKRON-এর প্রশাসকেরা এই ফাইলগুলো খুলতে পারেন।"
+
+msgid "Open the home page"
+msgstr "হোম পেজ খুলুন"
+
+msgid "Open your company profile to see the details:"
+msgstr "বিস্তারিত দেখতে আপনার কোম্পানির প্রোফাইল খুলুন:"
+
+msgid "Optional. Helps providers understand what you need."
+msgstr "ঐচ্ছিক। আপনার কী প্রয়োজন তা প্রদানকারীদের বুঝতে সাহায্য করে।"
+
+msgid "Or upload a picture"
+msgstr "অথবা একটি ছবি আপলোড করুন"
+
+msgid "Order"
+msgstr "ক্রম"
+
+msgid "PNG or JPG, up to 2 MB."
+msgstr "PNG বা JPG, সর্বোচ্চ ২ MB।"
+
+msgid "Page"
+msgstr "পেজ"
+
+msgid "Page banners"
+msgstr "পেজের ব্যানার"
+
+msgid "Paper"
+msgstr "কাগজ"
+
+msgid "Pending Provider Applications"
+msgstr "অপেক্ষমাণ প্রদানকারী আবেদন"
+
+msgid "Pending Renter Applications"
+msgstr "অপেক্ষমাণ ভাড়াটিয়া আবেদন"
+
+msgid "Phone"
+msgstr "ফোন"
+
+msgid "Phone number confirmed"
+msgstr "ফোন নম্বর নিশ্চিত"
+
+msgid "Picture"
+msgstr "ছবি"
+
+msgid "Platform settings saved."
+msgstr "প্ল্যাটফর্ম সেটিংস সংরক্ষিত হয়েছে।"
+
+msgid "Please correct the highlighted fields."
+msgstr "চিহ্নিত ঘরগুলো ঠিক করুন।"
+
+msgid "Previous page"
+msgstr "আগের পাতা"
+
+msgid "Production needs saved."
+msgstr "উৎপাদনের প্রয়োজন সংরক্ষিত হয়েছে।"
+
+msgid "Providers and renters"
+msgstr "প্রদানকারী ও ভাড়াটিয়া"
+
+msgid "Question (Bangla)"
+msgstr "প্রশ্ন (বাংলা)"
+
+msgid "Question (English)"
+msgstr "প্রশ্ন (ইংরেজি)"
+
+msgid "Registration details"
+msgstr "নিবন্ধনের তথ্য"
+
+msgid "Reject document"
+msgstr "নথি প্রত্যাখ্যান করুন"
+
+msgid "Remove this file?"
+msgstr "এই ফাইলটি সরাবেন?"
+
+msgid "Required documents are missing or were rejected: %(docs)s"
+msgstr "আবশ্যক নথি নেই বা প্রত্যাখ্যাত হয়েছে: %(docs)s"
+
+msgid "Restore the account first."
+msgstr "আগে অ্যাকাউন্টটি পুনর্বহাল করুন।"
+
+msgid "Restore this account?"
+msgstr "এই অ্যাকাউন্টটি পুনর্বহাল করবেন?"
+
+msgid "Robot on the floor"
+msgstr "মেঝেতে রোবট"
+
+msgid "Rover"
+msgstr "রোভার"
+
+msgid "SME / company"
+msgstr "এসএমই / কোম্পানি"
+
+msgid "Save company details"
+msgstr "কোম্পানির তথ্য সংরক্ষণ করুন"
+
+msgid "Save production needs"
+msgstr "উৎপাদনের প্রয়োজন সংরক্ষণ করুন"
+
+msgid "Save your company details first."
+msgstr "আগে আপনার কোম্পানির তথ্য সংরক্ষণ করুন।"
+
+msgid "Saved."
+msgstr "সংরক্ষিত হয়েছে।"
+
+msgid "Say which information is needed."
+msgstr "কোন তথ্য প্রয়োজন তা লিখুন।"
+
+msgid "Searching…"
+msgstr "খোঁজা হচ্ছে…"
+
+msgid "Sent for verification. An administrator will review your company."
+msgstr "যাচাইয়ের জন্য পাঠানো হয়েছে। একজন প্রশাসক আপনার কোম্পানি পর্যালোচনা করবেন।"
+
+msgid "Sentence"
+msgstr "বাক্য"
+
+msgid "Sentence typed when chosen (Bangla)"
+msgstr "বাছাই করলে যে বাক্য লেখা হয় (বাংলা)"
+
+msgid "Sentence typed when chosen (English)"
+msgstr "বাছাই করলে যে বাক্য লেখা হয় (ইংরেজি)"
+
+msgid "Set your %(site_name)s password"
+msgstr "আপনার %(site_name)s পাসওয়ার্ড ঠিক করুন"
+
+msgid "Show more of the picture's height."
+msgstr "ছবির উচ্চতার বেশি অংশ দেখান।"
+
+msgid "Shown"
+msgstr "দেখানো হচ্ছে"
+
+msgid "Shown in the footer, on the Contact page and on the home page."
+msgstr "ফুটারে, যোগাযোগ পেজে এবং হোম পেজে দেখানো হয়।"
+
+msgid "Shown on the site"
+msgstr "সাইটে দেখানো হবে"
+
+msgid "Shown on the site. Empty: the CONTACT_EMAIL setting is used."
+msgstr "সাইটে দেখানো হয়। খালি রাখলে CONTACT_EMAIL সেটিং ব্যবহৃত হয়।"
+
+msgid "Silo"
+msgstr "সাইলো"
+
+msgid "Site content"
+msgstr "সাইটের বিষয়বস্তু"
+
+msgid "Site text"
+msgstr "সাইটের লেখা"
+
+msgid "Small heading (Bangla)"
+msgstr "ছোট শিরোনাম (বাংলা)"
+
+msgid "Small heading (English)"
+msgstr "ছোট শিরোনাম (ইংরেজি)"
+
+msgid "Smaller numbers come first."
+msgstr "ছোট সংখ্যা আগে আসে।"
+
+msgid "Social media"
+msgstr "সামাজিক মাধ্যম"
+
+msgid "Start the review before deciding on documents."
+msgstr "নথির বিষয়ে সিদ্ধান্তের আগে পর্যালোচনা শুরু করুন।"
+
+msgid "Start the review to accept or reject single documents."
+msgstr "আলাদা আলাদা নথি গ্রহণ বা প্রত্যাখ্যান করতে পর্যালোচনা শুরু করুন।"
+
+msgid "Start with / for a page on this site, or with https:// for another site."
+msgstr "এই সাইটের পেজের জন্য / দিয়ে, অন্য সাইটের জন্য https:// দিয়ে শুরু করুন।"
+
+msgid "Submitted documents"
+msgstr "জমা দেওয়া নথি"
+
+msgid "Support email"
+msgstr "সহায়তা ইমেইল"
+
+msgid "Support phone"
+msgstr "সহায়তা ফোন"
+
+msgid "Suspend this account? The person can no longer sign in."
+msgstr "এই অ্যাকাউন্টটি স্থগিত করবেন? ব্যক্তিটি আর সাইন ইন করতে পারবেন না।"
+
+msgid "Tall picture"
+msgstr "লম্বা ছবি"
+
+msgid "Text"
+msgstr "লেখা"
+
+msgid "Text (Bangla)"
+msgstr "লেখা (বাংলা)"
+
+msgid "Text (English)"
+msgstr "লেখা (ইংরেজি)"
+
+msgid "The company gets an email about each decision."
+msgstr "প্রতিটি সিদ্ধান্তের বিষয়ে কোম্পানি একটি ইমেইল পায়।"
+
+msgid "The file is larger than 5 MB."
+msgstr "ফাইলটি ৫ MB-এর চেয়ে বড়।"
+
+msgid "The link works for one day. Your sign-in email is:"
+msgstr "লিংকটি এক দিন কাজ করবে। আপনার সাইন ইন ইমেইল:"
+
+msgid "The logo is larger than 2 MB."
+msgstr "লোগোটি ২ MB-এর চেয়ে বড়।"
+
+msgid "The person chooses their own password from the emailed link. The link works for one day; you can send a new one from their account page."
+msgstr "ব্যক্তি ইমেইলে পাঠানো লিংক থেকে নিজের পাসওয়ার্ড বেছে নেন। লিংকটি এক দিন কাজ করে; তাঁর অ্যাকাউন্ট পেজ থেকে নতুন লিংক পাঠাতে পারেন।"
+
+msgid "The picture is larger than 3 MB."
+msgstr "ছবিটি ৩ MB-এর চেয়ে বড়।"
+
+msgid "The verification status of %(company)s is now: %(status)s."
+msgstr "%(company)s-এর যাচাইয়ের অবস্থা এখন: %(status)s।"
+
+msgid "This application is not waiting for a decision."
+msgstr "এই আবেদনটি সিদ্ধান্তের অপেক্ষায় নেই।"
+
+msgid "This company has no request to reject."
+msgstr "এই কোম্পানির প্রত্যাখ্যান করার মতো কোনো অনুরোধ নেই।"
+
+msgid "This file is part of your application and cannot be removed now."
+msgstr "এই ফাইলটি আপনার আবেদনের অংশ, এখন সরানো যাবে না।"
+
+msgid "This is still used by companies, so it cannot be deleted. Hide it instead."
+msgstr "কোম্পানিগুলো এটি ব্যবহার করছে, তাই মোছা যাবে না। বরং লুকিয়ে রাখুন।"
+
+msgid "This is the only active administrator."
+msgstr "ইনিই একমাত্র সক্রিয় প্রশাসক।"
+
+msgid "This list needs JavaScript."
+msgstr "এই তালিকার জন্য JavaScript প্রয়োজন।"
+
+msgid "This person has a company. Only providers and renters have companies."
+msgstr "এই ব্যক্তির একটি কোম্পানি আছে। শুধু প্রদানকারী ও ভাড়াটিয়াদের কোম্পানি থাকে।"
+
+msgid "This person has a password."
+msgstr "এই ব্যক্তির একটি পাসওয়ার্ড আছে।"
+
+msgid "This registration number is already used by another company."
+msgstr "এই নিবন্ধন নম্বর আরেকটি কোম্পানি ইতিমধ্যে ব্যবহার করছে।"
+
+msgid "Title"
+msgstr "শিরোনাম"
+
+msgid "Title (Bangla)"
+msgstr "শিরোনাম (বাংলা)"
+
+msgid "Title (English)"
+msgstr "শিরোনাম (ইংরেজি)"
+
+msgid "Total Providers"
+msgstr "মোট প্রদানকারী"
+
+msgid "Total Renters"
+msgstr "মোট ভাড়াটিয়া"
+
+msgid "Two machines"
+msgstr "দুটি মেশিন"
+
+msgid "Typed out under the home page headline."
+msgstr "হোম পেজের শিরোনামের নিচে টাইপ হয়ে দেখায়।"
+
+msgid "Upload a JPG, PNG or WebP picture."
+msgstr "JPG, PNG বা WebP ছবি আপলোড করুন।"
+
+msgid "Upload a PDF, PNG or JPG file."
+msgstr "PDF, PNG বা JPG ফাইল আপলোড করুন।"
+
+msgid "Upload a PNG or JPG image."
+msgstr "PNG বা JPG ছবি আপলোড করুন।"
+
+msgid "Upload a document for the company"
+msgstr "কোম্পানির পক্ষে নথি আপলোড করুন"
+
+msgid "Upload file"
+msgstr "ফাইল আপলোড করুন"
+
+msgid "Upload these documents before submitting: %(docs)s"
+msgstr "জমা দেওয়ার আগে এই নথিগুলো আপলোড করুন: %(docs)s"
+
+msgid "Verification status"
+msgstr "যাচাইয়ের অবস্থা"
+
+msgid "Waiting for the company to send the requested information."
+msgstr "চাওয়া তথ্য কোম্পানির পাঠানোর অপেক্ষায়।"
+
+msgid "We emailed %(email)s a link to set a password."
+msgstr "পাসওয়ার্ড ঠিক করার লিংক %(email)s ঠিকানায় পাঠানো হয়েছে।"
+
+msgid "What visitors see on the public pages. Each text has an English and a Bangla box; Bangla pages show the English text when the Bangla box is empty."
+msgstr "পাবলিক পেজে দর্শকেরা যা দেখেন। প্রতিটি লেখার একটি ইংরেজি ও একটি বাংলা ঘর আছে; বাংলা ঘর খালি থাকলে বাংলা পেজে ইংরেজি লেখা দেখায়।"
+
+msgid "Why MAKRON"
+msgstr "কেন MAKRON"
+
+msgid "You cannot change your own role or suspend yourself."
+msgstr "আপনি নিজের ভূমিকা বদলাতে বা নিজেকে স্থগিত করতে পারবেন না।"
+
+msgid "You cannot delete your own account here."
+msgstr "এখান থেকে নিজের অ্যাকাউন্ট মুছতে পারবেন না।"
+
+msgid "You changed identity details, so an administrator has to review your company again."
+msgstr "আপনি পরিচয়ের তথ্য বদলেছেন, তাই একজন প্রশাসককে আবার আপনার কোম্পানি পর্যালোচনা করতে হবে।"
+
+msgid "YouTube channel"
+msgstr "ইউটিউব চ্যানেল"
+
+msgid "Your company is already verified."
+msgstr "আপনার কোম্পানি ইতিমধ্যে যাচাইকৃত।"
+
+msgid "Your company is approved. Changing identity details removes the badge until it is reviewed again."
+msgstr "আপনার কোম্পানি অনুমোদিত। পরিচয়ের তথ্য বদলালে আবার পর্যালোচনা না হওয়া পর্যন্ত ব্যাজ সরে যায়।"
+
+msgid "Your verification request is already with the administrator."
+msgstr "আপনার যাচাইয়ের অনুরোধ ইতিমধ্যে প্রশাসকের কাছে আছে।"
+
+msgid "_MENU_ per page"
+msgstr "প্রতি পাতায় _MENU_ টি"
+
+msgid "_START_–_END_ of _TOTAL_"
+msgstr "_TOTAL_ টির মধ্যে _START_–_END_"
+
+msgid "shared with the company"
+msgstr "কোম্পানিকে জানানো হবে"

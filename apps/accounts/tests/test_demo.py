@@ -1,3 +1,5 @@
+import shutil
+import tempfile
 from io import StringIO
 
 from django.core.checks import run_checks
@@ -5,16 +7,25 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from apps.accounts.demo import DEMO_ACCOUNTS
 from apps.accounts.models import User
 
+TEMP = tempfile.mkdtemp(prefix="makron-test-")
 
+
+@override_settings(PRIVATE_MEDIA_ROOT=TEMP, MEDIA_ROOT=TEMP)
 class DemoModeTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(TEMP, ignore_errors=True)
+
     def setUp(self):
         call_command("seed_demo", stdout=StringIO())
 
     def test_seed_demo_creates_three_passwordless_demo_accounts_and_is_repeatable(self):
         call_command("seed_demo", stdout=StringIO())
-        demo = User.objects.filter(is_demo=True)
+        demo = User.objects.filter(email__in=[email for email, *_ in DEMO_ACCOUNTS.values()], is_demo=True)
         self.assertEqual(sorted(demo.values_list("role", flat=True)), ["admin", "provider", "renter"])
         self.assertTrue(all(not u.has_usable_password() and u.email_verified for u in demo))
 

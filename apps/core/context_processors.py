@@ -2,7 +2,9 @@ from django.conf import settings
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from .constants import INDUSTRIES
+from apps.content.models import SiteSettings
+
+from .i18n import localized
 
 # Main links: (url name, label). The top bar shows PRIMARY; the full-screen menu and
 # the footer show PRIMARY + SECONDARY.
@@ -20,6 +22,12 @@ SECONDARY = [
     ("core:about", _("About")),
     ("core:contact", _("Contact")),
 ]
+
+
+# Used until an administrator fills these in under Platform settings.
+DEFAULT_FOOTER = _("MAKRON is a shared manufacturing infrastructure platform that connects factories with unused "
+                   "machinery to businesses that need manufacturing equipment.")
+DEFAULT_INTRO = _("Access the machines you need. Share the capacity you have. Now, what are we building?")
 
 
 def _links(items, current):
@@ -50,14 +58,17 @@ def _tabbar(user, current):
 def site(request):
     current = request.path
     user = getattr(request, "user", None)
+    site_settings = SiteSettings.load()
     return {
         "SITE_NAME": settings.SITE_NAME,
         "SITE_TAGLINE": settings.SITE_TAGLINE,
-        "CONTACT_EMAIL": settings.CONTACT_EMAIL,
+        "CONTACT_EMAIL": site_settings.contact_email or settings.CONTACT_EMAIL,
+        "site_settings": site_settings,
+        "footer_text": localized(site_settings, "footer_text") or DEFAULT_FOOTER,
+        "home_intro": localized(site_settings, "home_intro") or DEFAULT_INTRO,
         "DEMO_MODE": settings.DEMO_MODE,
         "demo_roles": [("provider", _("Provider")), ("renter", _("Renter")), ("admin", _("Admin"))],
         "nav_primary": _links(PRIMARY, current),
         "nav_all": _links(SECONDARY, current),
         "tabbar": _tabbar(user, current) if user is not None else [],
-        "industry_names": list(INDUSTRIES),
     }

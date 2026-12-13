@@ -1,6 +1,6 @@
 {% load makron %}
 <ol class="grid steps">
-  {% for title, text in steps %}
-  <li class="card pad" data-reveal><em>{{ forloop.counter|num }}</em><h3>{{ title }}</h3><p>{{ text }}</p></li>
+  {% for s in steps %}
+  <li class="card pad" data-reveal><em>{{ forloop.counter|num }}</em><h3>{{ s|tr:"title" }}</h3><p>{{ s|tr:"text" }}</p></li>
   {% endfor %}
 </ol>

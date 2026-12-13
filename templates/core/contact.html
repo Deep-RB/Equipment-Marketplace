@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n makron %}
 {% block title %}{% translate "Contact" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <section class="wrap narrow">
@@ -7,6 +7,13 @@
   <div class="card pad stack">
     <p>{% translate "Email us and we will get back to you." %}</p>
     <p><a class="btn" href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+    {% with s=site_settings %}{% if s.contact_phone or s.address or s.office_hours %}
+    <dl>
+      {% if s.contact_phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ s.contact_phone }}">{{ s.contact_phone }}</a></dd></div>{% endif %}
+      {% if s.address %}<div><dt>{% translate "Address" %}</dt><dd>{{ s|tr:"address" }}</dd></div>{% endif %}
+      {% if s.office_hours %}<div><dt>{% translate "Office hours" %}</dt><dd>{{ s|tr:"office_hours" }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}{% endwith %}
   </div>
 </section>
 {% endblock %}

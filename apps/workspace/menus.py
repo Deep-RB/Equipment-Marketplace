@@ -38,7 +38,7 @@ OWNER = Workspace("owner", User.Role.PROVIDER, nav=[
     Item("requests", _("Rental Requests"), 5),
     Item("proposals", _("Partnership Proposals"), 6),
     Item("utilization", _("Asset Utilization"), 8),
-    Item("company-profile", _("Company Profile"), 2),
+    Item("company-profile", _("Company Profile")),
     Item("settings", _("Settings")),
 ], more=[
     Item("active", _("Active Rentals"), 5),
@@ -58,7 +58,7 @@ SME = Workspace("sme", User.Role.RENTER, nav=[
     Item("saved", _("Saved Equipment"), 4),
     Item("requests", _("My Requests"), 5),
     Item("proposals", _("Partnership Proposals"), 6),
-    Item("profile", _("Profile"), 2),
+    Item("profile", _("Profile")),
     Item("settings", _("Settings")),
 ], more=[
     Item("active", _("Active Rentals"), 5),
@@ -70,15 +70,17 @@ SME = Workspace("sme", User.Role.RENTER, nav=[
 
 ADMIN = Workspace("admin", User.Role.ADMIN, nav=[
     Item("overview", _("Overview")),
-    Item("providers", _("Provider Verification"), 2),
-    Item("renters", _("Renter Verification"), 2),
-    Item("settings", _("Settings")),
+    Item("providers", _("Provider Verification")),
+    Item("renters", _("Renter Verification")),
+    Item("companies", _("All companies")),
+    Item("users", _("Users")),
+    Item("categories", _("Industries & categories")),
+    Item("content", _("Site content")),
+    Item("platform", _("Platform settings")),
+    Item("settings", _("My account")),
 ], more=[
     Item("analytics", _("Platform Analytics"), 8),
-    Item("companies", _("All companies"), 2),
-    Item("users", _("Users"), 2),
     Item("machines", _("Machine Listings"), 3),
-    Item("categories", _("Categories"), 3),
     Item("requests", _("Rental Requests"), 5),
     Item("agreements", _("Agreements"), 7),
     Item("payments", _("Payments"), 7),

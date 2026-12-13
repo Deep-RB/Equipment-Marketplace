@@ -1,0 +1,25 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block page_title %}{% if obj %}{{ obj }}{% else %}{{ managed.add_label }}{% endif %}{% endblock %}
+{% block heading %}{% if obj %}{{ obj }}{% else %}{{ managed.add_label }}{% endif %}{% endblock %}
+{% block workspace %}
+<div class="stack">
+  <p><a href="{{ back }}">← {{ managed.title }}</a></p>
+  <form method="post" enctype="multipart/form-data" class="card pad stack" novalidate>
+    {% csrf_token %}
+    {% if obj.image_url %}<figure class="preview"><img src="{{ obj.image_url }}" alt=""><figcaption class="muted note">{% translate "Current picture" %}</figcaption></figure>{% endif %}
+    {% if obj.icon_path %}<p class="row"><svg class="icon-preview big" viewBox="0 0 64 64" aria-hidden="true"><path d="{{ obj.icon_path }}"/></svg><span class="muted">{% translate "Current icon" %}</span></p>{% endif %}
+    {% include "partials/form_errors.html" %}
+    <div class="fields two">
+      {% for field in form %}
+        {% if field.name == "url" or field.name == "photo" %}{% include "partials/field.html" with field=field wide=True %}
+        {% else %}{% include "partials/field.html" with field=field %}{% endif %}
+      {% endfor %}
+    </div>
+    <div class="row">
+      <button type="submit" class="btn">{% translate "Save" %}</button>
+      <a class="btn ghost" href="{{ back }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

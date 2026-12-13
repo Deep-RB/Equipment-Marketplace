@@ -1,0 +1,36 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block page_title %}{% if company %}{{ company.name }}{% else %}{% translate "Add company details" %}{% endif %}{% endblock %}
+{% block heading %}{% if company %}{{ company.name }}{% else %}{% translate "Add company details" %}{% endif %}{% endblock %}
+{% block workspace %}
+<div class="stack">
+  <p><a href="{% if company %}{% url 'companies:detail' company.pk %}{% else %}{% url 'panel:user' person.pk %}{% endif %}">← {% if company %}{{ company.name }}{% else %}{{ person.name }}{% endif %}</a></p>
+  <p class="muted">{% blocktranslate with name=person.name email=person.email %}Account: {{ name }} ({{ email }}). You are editing on the company's behalf; the change is recorded in its history and the verification status stays as it is.{% endblocktranslate %}</p>
+  <form method="post" enctype="multipart/form-data" class="card pad stack" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.name wide=True %}
+      {% include "partials/field.html" with field=form.industry %}
+      {% include "partials/field.html" with field=form.business_category %}
+      {% include "partials/field.html" with field=form.reg_no %}
+      {% include "partials/field.html" with field=form.license_no %}
+      {% include "partials/field.html" with field=form.caab_applicable wide=True %}
+      <div class="wide" id="caab-no-field">{% include "partials/field.html" with field=form.caab_no %}</div>
+      {% include "partials/field.html" with field=form.address wide=True %}
+      {% include "partials/field.html" with field=form.division %}
+      {% include "partials/field.html" with field=form.district %}
+      {% include "partials/field.html" with field=form.city %}
+      {% include "partials/field.html" with field=form.contact %}
+      {% include "partials/field.html" with field=form.phone %}
+      {% include "partials/field.html" with field=form.email %}
+      {% include "partials/field.html" with field=form.website %}
+      {% include "partials/field.html" with field=form.founded %}
+      {% include "partials/field.html" with field=form.specializations wide=True %}
+      {% include "partials/field.html" with field=form.description wide=True %}
+      {% include "partials/field.html" with field=form.logo wide=True %}
+    </div>
+    <div><button type="submit" class="btn">{% translate "Save company details" %}</button></div>
+  </form>
+</div>
+{% endblock %}

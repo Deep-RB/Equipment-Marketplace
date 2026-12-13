@@ -1,0 +1,23 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Add user" %}{% endblock %}
+{% block heading %}{% translate "Add user" %}{% endblock %}
+{% block workspace %}
+<div class="stack">
+  <p><a href="{% url 'workspace:admin' 'users' %}">← {{ item.label }}</a></p>
+  <form method="post" class="card pad stack" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.name %}
+      {% include "partials/field.html" with field=form.email %}
+      {% include "partials/field.html" with field=form.phone %}
+      {% include "partials/field.html" with field=form.role %}
+      {% include "partials/field.html" with field=form.email_verified wide=True %}
+      {% include "partials/field.html" with field=form.send_link wide=True %}
+    </div>
+    <p class="muted note">{% translate "The person chooses their own password from the emailed link. The link works for one day; you can send a new one from their account page." %}</p>
+    <div><button type="submit" class="btn">{% translate "Create account" %}</button></div>
+  </form>
+</div>
+{% endblock %}

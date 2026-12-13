@@ -25,9 +25,26 @@ Open http://127.0.0.1:8000.
 
 ## Accounts
 
-- **Administrator:** `.\.venv\Scripts\python.exe manage.py createsuperuser` makes a platform administrator (workspace at `/admin/overview/`; Django's own admin is at `/django-admin/`). Administrators change their password in Settings or with `manage.py changepassword`; the "Forgot Password" email is for providers and renters only.
+- **Administrator:** `.\.venv\Scripts\python.exe manage.py createsuperuser` makes a platform administrator (admin panel at `/admin/overview/`). Administrators change their password in Settings or with `manage.py changepassword`; the "Forgot Password" email is for providers and renters only.
 - **Demo accounts:** `.\.venv\Scripts\python.exe manage.py seed_demo` creates the prototype's demo provider, renter and administrator. With `DEMO_MODE=1` in `.env` the login page shows one-tap buttons and a role switch. They have no password. **Never set `DEMO_MODE=1` on a real site**: `manage.py check` warns if it is on while `DEBUG` is off.
 - **Emails** (verification codes, password reset) print in the server console while `DEBUG=1` and no `EMAIL_HOST` is set. **SMS** codes print in the console with `SMS_BACKEND=console`; with it empty, phone verification is switched off.
+
+## Admin panel
+
+Administrators manage everything from MAKRON's own panel at `/admin/` (not Django's default admin):
+
+| Menu | What it does |
+|---|---|
+| Provider / Renter Verification | Queues of companies waiting for a decision; open one to check documents, tick the checklist, approve, ask for information or reject. The company gets an email about each decision. |
+| All companies | Every company with status filters. "Edit company details" changes a company on its behalf; administrators can also upload or remove its documents. |
+| Users | Add accounts (the person gets an emailed link to choose a password; administrators never see passwords), edit name, email, phone, role and verification, suspend, restore or delete. You cannot change your own role, suspend yourself, or remove the last active administrator. |
+| Industries & categories | The industries companies choose from and their machine categories, with icons, order and Bangla names. An industry in use cannot be deleted, only hidden. |
+| Site content | Home page buttons, sections, "How it works" steps, "Why MAKRON" reasons, FAQ and page banners, each in English and Bangla (Bangla pages fall back to English when empty). |
+| Platform settings | Support email and phone, office address and hours, home page sentence, footer text, social links. |
+
+Django's built-in admin is off. A developer can turn it on at `/django-admin/` with `DJANGO_ADMIN=1` in `.env`.
+
+**Company documents** are stored in `PRIVATE_MEDIA_ROOT` (default `private/`, never committed), never under `/media/`. They are served through a permission check to the company and administrators only. Back this folder up with the database.
 
 ## Tests
 
@@ -56,9 +73,15 @@ After editing either file:
 ```
 config/            settings (read from .env), urls
 apps/core/         public pages, site-wide context, Bangla catalog tools, tests
+apps/accounts/     users, sign-up, login, verification codes, demo accounts
+apps/companies/    company profiles, documents, verification workflow and review pages
+apps/catalog/      industries and machine categories
+apps/content/      editable site content and platform settings
+apps/panel/        the admin panel's add / edit / delete pages
+apps/workspace/    /owner/, /sme/ and /admin/ workspaces and their menus
 templates/         base.html, partials/ (header, menu, footer, banner…), core/ pages
 static/css/        makron.css = the prototype's design system; site.css = additions for Django
-static/js/         makron.js: theme switch, menu, scroll effects, home hero
+static/js/         makron.js: theme switch, menu, scroll effects, home hero; workspace.js: tables, searchable selects
 static/img, media  logos, icons, hero video and section photos from the prototype
 locale/            bn.txt, bn_extra.txt and the built Bangla catalog
 ```

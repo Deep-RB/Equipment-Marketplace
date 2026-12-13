@@ -69,3 +69,242 @@ We sent a new code to %(target)s.|%(target)s-এ নতুন কোড পা�
 Welcome, %(name)s|স্বাগতম, %(name)s
 Your MAKRON verification code is:|আপনার MAKRON যাচাই কোড:
 Your MAKRON verification code: %(code)s|আপনার MAKRON যাচাই কোড: %(code)s
+
+# Phase 2: companies, verification, admin panel
+%(name)s and their company records were deleted.|%(name)s এবং তাঁর কোম্পানির সব রেকর্ড মুছে ফেলা হয়েছে।
+%(name)s approved.|%(name)s অনুমোদিত হয়েছে।
+%(name)s restored.|%(name)s পুনর্বহাল করা হয়েছে।
+%(name)s suspended.|%(name)s স্থগিত করা হয়েছে।
+%(name)s: verification %(status)s|%(name)s: যাচাই — %(status)s
+(filtered from _MAX_)|(মোট _MAX_ টি থেকে বাছাই করা)
+A %(site_name)s administrator opened or updated your account. Choose your password here:|%(site_name)s-এর একজন প্রশাসক আপনার অ্যাকাউন্ট খুলেছেন বা হালনাগাদ করেছেন। এখানে আপনার পাসওয়ার্ড বেছে নিন:
+A suspended person cannot sign in. Their company and records stay.|স্থগিত ব্যক্তি সাইন ইন করতে পারেন না। তাঁর কোম্পানি ও রেকর্ড থেকে যায়।
+Account created. It has no password until you send a link.|অ্যাকাউন্ট তৈরি হয়েছে। লিংক না পাঠানো পর্যন্ত এর কোনো পাসওয়ার্ড নেই।
+Account created. We emailed %(email)s a link to set a password.|অ্যাকাউন্ট তৈরি হয়েছে। পাসওয়ার্ড ঠিক করার লিংক %(email)s ঠিকানায় পাঠানো হয়েছে।
+Account saved.|অ্যাকাউন্ট সংরক্ষিত হয়েছে।
+Account: %(name)s (%(email)s). You are editing on the company's behalf; the change is recorded in its history and the verification status stays as it is.|অ্যাকাউন্ট: %(name)s (%(email)s)। আপনি কোম্পানির পক্ষে সম্পাদনা করছেন; পরিবর্তনটি এর ইতিহাসে লেখা থাকবে এবং যাচাইয়ের অবস্থা যেমন আছে তেমনই থাকবে।
+Active and suspended|সক্রিয় ও স্থগিত
+Add button|বাটন যোগ করুন
+Add company details|কোম্পানির তথ্য যোগ করুন
+Add industry|শিল্পখাত যোগ করুন
+Add now|এখনই যোগ করুন
+Add question|প্রশ্ন যোগ করুন
+Add reason|কারণ যোগ করুন
+Add section|অংশ যোগ করুন
+Add step|ধাপ যোগ করুন
+Add user|ব্যবহারকারী যোগ করুন
+Add your company details below. Then upload your registration certificate and send it for verification. An administrator checks it by hand.|নিচে আপনার কোম্পানির তথ্য যোগ করুন। তারপর নিবন্ধন সনদ আপলোড করে যাচাইয়ের জন্য পাঠান। একজন প্রশাসক নিজে তা যাচাই করবেন।
+Additional information requested.|অতিরিক্ত তথ্য চাওয়া হয়েছে।
+Address|ঠিকানা
+Administrator accounts cannot be suspended here.|প্রশাসকের অ্যাকাউন্ট এখান থেকে স্থগিত করা যায় না।
+Administrators never see or type other people's passwords.|প্রশাসকেরা কখনো অন্যের পাসওয়ার্ড দেখেন না বা লেখেন না।
+An account with this email already exists.|এই ইমেইলে আগে থেকেই একটি অ্যাকাউন্ট আছে।
+Answer (Bangla)|উত্তর (বাংলা)
+Answer (English)|উত্তর (ইংরেজি)
+Application rejected.|আবেদন প্রত্যাখ্যাত হয়েছে।
+Approval revoked.|অনুমোদন প্রত্যাহার করা হয়েছে।
+Are you sure?|আপনি কি নিশ্চিত?
+Bangla|বাংলা
+Bottle|বোতল
+Button text|বাটনের লেখা
+Button text (Bangla)|বাটনের লেখা (বাংলা)
+Button text (English)|বাটনের লেখা (ইংরেজি)
+CNC machine|সিএনসি মেশিন
+Can sign in (not suspended)|সাইন ইন করতে পারেন (স্থগিত নয়)
+Capsule|ক্যাপসুল
+Changing the name, registration, licence, CAAB or address removes the Approved badge until an administrator reviews the company again.|নাম, নিবন্ধন, লাইসেন্স, সিএএবি বা ঠিকানা বদলালে প্রশাসক আবার পর্যালোচনা না করা পর্যন্ত "অনুমোদিত" ব্যাজ সরে যায়।
+Check each company's documents by hand. MAKRON is not connected to any government registry.|প্রতিটি কোম্পানির নথি নিজে যাচাই করুন। MAKRON কোনো সরকারি নিবন্ধন ব্যবস্থার সাথে যুক্ত নয়।
+Choose file (PDF, PNG or JPG, up to 5 MB)|ফাইল বেছে নিন (PDF, PNG বা JPG, সর্বোচ্চ ৫ MB)
+Choose…|বেছে নিন…
+Company details added|কোম্পানির তথ্য যোগ হয়েছে
+Company details added by an administrator|একজন প্রশাসক কোম্পানির তথ্য যোগ করেছেন
+Company details saved.|কোম্পানির তথ্য সংরক্ষিত হয়েছে।
+Company details saved. Next, upload your documents and send them for verification.|কোম্পানির তথ্য সংরক্ষিত হয়েছে। এরপর আপনার নথি আপলোড করে যাচাইয়ের জন্য পাঠান।
+Company profile created|কোম্পানির প্রোফাইল তৈরি হয়েছে
+Company verified|কোম্পানি যাচাইকৃত
+Confirm every item on the checklist before approving.|অনুমোদনের আগে চেকলিস্টের প্রতিটি বিষয় নিশ্চিত করুন।
+Contact details|যোগাযোগের তথ্য
+Crane|ক্রেন
+Current icon|বর্তমান আইকন
+Current picture|বর্তমান ছবি
+Decision|সিদ্ধান্ত
+Delete|মুছুন
+Delete %(name)s and all their records for good?|%(name)s এবং তাঁর সব রেকর্ড চিরতরে মুছবেন?
+Delete account|অ্যাকাউন্ট মুছুন
+Delete this for good?|এটি চিরতরে মুছবেন?
+Deleted.|মুছে ফেলা হয়েছে।
+Deletes the account, its company, documents and history. This cannot be undone. To stop someone signing in but keep their records, suspend the account instead.|অ্যাকাউন্ট, এর কোম্পানি, নথি ও ইতিহাস মুছে যাবে। এটি ফেরানো যায় না। কাউকে সাইন ইন থেকে বিরত রাখতে কিন্তু রেকর্ড রাখতে চাইলে অ্যাকাউন্টটি স্থগিত করুন।
+Demo|ডেমো
+Details edited by an administrator|একজন প্রশাসক তথ্য সম্পাদনা করেছেন
+Document accepted.|নথি গৃহীত হয়েছে।
+Document rejected.|নথি প্রত্যাখ্যাত হয়েছে।
+Done|সম্পূর্ণ
+Download|ডাউনলোড
+Edit company details|কোম্পানির তথ্য সম্পাদনা
+Email a link to set a password|পাসওয়ার্ড ঠিক করার লিংক ইমেইল করুন
+Email address already confirmed|ইমেইল ঠিকানা আগেই নিশ্চিত
+Email address confirmed|ইমেইল ঠিকানা নিশ্চিত
+Enter a valid CAAB number.|একটি সঠিক সিএএবি নম্বর লিখুন।
+Enter a valid company registration number.|একটি সঠিক কোম্পানি নিবন্ধন নম্বর লিখুন।
+Enter a valid phone number (7 to 15 digits).|একটি সঠিক ফোন নম্বর লিখুন (৭ থেকে ১৫ অঙ্ক)।
+Enter a year between 1900 and this year.|১৯০০ থেকে এই বছরের মধ্যে একটি সাল লিখুন।
+FAQ|সাধারণ প্রশ্ন
+Fabric|কাপড়
+Facebook page|ফেসবুক পেজ
+File removed.|ফাইল সরানো হয়েছে।
+File uploaded.|ফাইল আপলোড হয়েছে।
+First page|প্রথম পাতা
+Footer text (Bangla)|ফুটারের লেখা (বাংলা)
+Footer text (English)|ফুটারের লেখা (ইংরেজি)
+Gantry crane|গ্যান্ট্রি ক্রেন
+Gear|গিয়ার
+Give a reason so the company can correct it.|কারণ লিখুন, যাতে কোম্পানি তা ঠিক করতে পারে।
+Grain|শস্য
+Headline|শিরোনাম
+Headline (Bangla)|শিরোনাম (বাংলা)
+Headline (English)|শিরোনাম (ইংরেজি)
+Hero buttons|হিরো বাটন
+Hidden entries stay here but are not shown on the site.|লুকানো এন্ট্রি এখানে থাকে, কিন্তু সাইটে দেখানো হয় না।
+Home page sentence (Bangla)|হোম পেজের বাক্য (বাংলা)
+Home page sentence (English)|হোম পেজের বাক্য (ইংরেজি)
+Home sections|হোম পেজের অংশ
+Icon|আইকন
+If you did not expect this, you can ignore this email.|আপনি এটি আশা না করে থাকলে এই ইমেইলটি উপেক্ষা করতে পারেন।
+Industries & categories|শিল্পখাত ও শ্রেণি
+Industries group the machine categories. Companies choose an industry; machines get a category from Phase 3. An industry that companies use cannot be deleted, but it can be hidden.|শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয়; ধাপ ৩ থেকে মেশিনের শ্রেণি দেওয়া হবে। কোম্পানি ব্যবহার করছে এমন শিল্পখাত মোছা যায় না, তবে লুকানো যায়।
+JPG, PNG or WebP. Replaces the picture chosen above.|JPG, PNG বা WebP। উপরে বেছে নেওয়া ছবির জায়গায় বসবে।
+Last page|শেষ পাতা
+Last sign-in|শেষ সাইন ইন
+Link|লিংক
+LinkedIn page|লিংকডইন পেজ
+Loading…|লোড হচ্ছে…
+Machine fleet|মেশিন বহর
+Marked Under Review.|পর্যালোচনাধীন হিসেবে চিহ্নিত হয়েছে।
+Missing|বাকি
+My account|আমার অ্যাকাউন্ট
+Name (Bangla)|নাম (বাংলা)
+Name (English)|নাম (ইংরেজি)
+Next page|পরের পাতা
+No company details yet|এখনো কোম্পানির তথ্য নেই
+No history yet|এখনো কোনো ইতিহাস নেই
+No password set yet.|এখনো কোনো পাসওয়ার্ড ঠিক করা হয়নি।
+No results found|কোনো ফল পাওয়া যায়নি
+No verification activity yet|এখনো কোনো যাচাই কার্যক্রম নেই
+Note from the administrator|প্রশাসকের মন্তব্য
+Nothing found|কিছু পাওয়া যায়নি
+Nothing to show|দেখানোর মতো কিছু নেই
+Office address (Bangla)|অফিসের ঠিকানা (বাংলা)
+Office address (English)|অফিসের ঠিকানা (ইংরেজি)
+Office hours|অফিস সময়
+Office hours (Bangla)|অফিস সময় (বাংলা)
+Office hours (English)|অফিস সময় (ইংরেজি)
+Only a pending application can be taken under review.|শুধু অপেক্ষমাণ আবেদনই পর্যালোচনায় নেওয়া যায়।
+Only you and MAKRON administrators can open these files.|শুধু আপনি এবং MAKRON-এর প্রশাসকেরা এই ফাইলগুলো খুলতে পারেন।
+Open the home page|হোম পেজ খুলুন
+Open your company profile to see the details:|বিস্তারিত দেখতে আপনার কোম্পানির প্রোফাইল খুলুন:
+Optional. Helps providers understand what you need.|ঐচ্ছিক। আপনার কী প্রয়োজন তা প্রদানকারীদের বুঝতে সাহায্য করে।
+Or upload a picture|অথবা একটি ছবি আপলোড করুন
+Order|ক্রম
+PNG or JPG, up to 2 MB.|PNG বা JPG, সর্বোচ্চ ২ MB।
+Page|পেজ
+Page banners|পেজের ব্যানার
+Paper|কাগজ
+Pending Provider Applications|অপেক্ষমাণ প্রদানকারী আবেদন
+Pending Renter Applications|অপেক্ষমাণ ভাড়াটিয়া আবেদন
+Phone|ফোন
+Phone number confirmed|ফোন নম্বর নিশ্চিত
+Picture|ছবি
+Platform settings saved.|প্ল্যাটফর্ম সেটিংস সংরক্ষিত হয়েছে।
+Please correct the highlighted fields.|চিহ্নিত ঘরগুলো ঠিক করুন।
+Previous page|আগের পাতা
+Production needs saved.|উৎপাদনের প্রয়োজন সংরক্ষিত হয়েছে।
+Providers and renters|প্রদানকারী ও ভাড়াটিয়া
+Question (Bangla)|প্রশ্ন (বাংলা)
+Question (English)|প্রশ্ন (ইংরেজি)
+Registration details|নিবন্ধনের তথ্য
+Reject document|নথি প্রত্যাখ্যান করুন
+Remove this file?|এই ফাইলটি সরাবেন?
+Required documents are missing or were rejected: %(docs)s|আবশ্যক নথি নেই বা প্রত্যাখ্যাত হয়েছে: %(docs)s
+Restore the account first.|আগে অ্যাকাউন্টটি পুনর্বহাল করুন।
+Restore this account?|এই অ্যাকাউন্টটি পুনর্বহাল করবেন?
+Robot on the floor|মেঝেতে রোবট
+Rover|রোভার
+SME / company|এসএমই / কোম্পানি
+Save company details|কোম্পানির তথ্য সংরক্ষণ করুন
+Save production needs|উৎপাদনের প্রয়োজন সংরক্ষণ করুন
+Save your company details first.|আগে আপনার কোম্পানির তথ্য সংরক্ষণ করুন।
+Saved.|সংরক্ষিত হয়েছে।
+Say which information is needed.|কোন তথ্য প্রয়োজন তা লিখুন।
+Searching…|খোঁজা হচ্ছে…
+Sent for verification. An administrator will review your company.|যাচাইয়ের জন্য পাঠানো হয়েছে। একজন প্রশাসক আপনার কোম্পানি পর্যালোচনা করবেন।
+Sentence|বাক্য
+Sentence typed when chosen (Bangla)|বাছাই করলে যে বাক্য লেখা হয় (বাংলা)
+Sentence typed when chosen (English)|বাছাই করলে যে বাক্য লেখা হয় (ইংরেজি)
+Set your %(site_name)s password|আপনার %(site_name)s পাসওয়ার্ড ঠিক করুন
+Show more of the picture's height.|ছবির উচ্চতার বেশি অংশ দেখান।
+Shown|দেখানো হচ্ছে
+Shown in the footer, on the Contact page and on the home page.|ফুটারে, যোগাযোগ পেজে এবং হোম পেজে দেখানো হয়।
+Shown on the site|সাইটে দেখানো হবে
+Shown on the site. Empty: the CONTACT_EMAIL setting is used.|সাইটে দেখানো হয়। খালি রাখলে CONTACT_EMAIL সেটিং ব্যবহৃত হয়।
+Silo|সাইলো
+Site content|সাইটের বিষয়বস্তু
+Site text|সাইটের লেখা
+Small heading (Bangla)|ছোট শিরোনাম (বাংলা)
+Small heading (English)|ছোট শিরোনাম (ইংরেজি)
+Smaller numbers come first.|ছোট সংখ্যা আগে আসে।
+Social media|সামাজিক মাধ্যম
+Start the review before deciding on documents.|নথির বিষয়ে সিদ্ধান্তের আগে পর্যালোচনা শুরু করুন।
+Start the review to accept or reject single documents.|আলাদা আলাদা নথি গ্রহণ বা প্রত্যাখ্যান করতে পর্যালোচনা শুরু করুন।
+Start with / for a page on this site, or with https:// for another site.|এই সাইটের পেজের জন্য / দিয়ে, অন্য সাইটের জন্য https:// দিয়ে শুরু করুন।
+Submitted documents|জমা দেওয়া নথি
+Support email|সহায়তা ইমেইল
+Support phone|সহায়তা ফোন
+Suspend this account? The person can no longer sign in.|এই অ্যাকাউন্টটি স্থগিত করবেন? ব্যক্তিটি আর সাইন ইন করতে পারবেন না।
+Tall picture|লম্বা ছবি
+Text|লেখা
+Text (Bangla)|লেখা (বাংলা)
+Text (English)|লেখা (ইংরেজি)
+The company gets an email about each decision.|প্রতিটি সিদ্ধান্তের বিষয়ে কোম্পানি একটি ইমেইল পায়।
+The file is larger than 5 MB.|ফাইলটি ৫ MB-এর চেয়ে বড়।
+The link works for one day. Your sign-in email is:|লিংকটি এক দিন কাজ করবে। আপনার সাইন ইন ইমেইল:
+The logo is larger than 2 MB.|লোগোটি ২ MB-এর চেয়ে বড়।
+The person chooses their own password from the emailed link. The link works for one day; you can send a new one from their account page.|ব্যক্তি ইমেইলে পাঠানো লিংক থেকে নিজের পাসওয়ার্ড বেছে নেন। লিংকটি এক দিন কাজ করে; তাঁর অ্যাকাউন্ট পেজ থেকে নতুন লিংক পাঠাতে পারেন।
+The picture is larger than 3 MB.|ছবিটি ৩ MB-এর চেয়ে বড়।
+The verification status of %(company)s is now: %(status)s.|%(company)s-এর যাচাইয়ের অবস্থা এখন: %(status)s।
+This application is not waiting for a decision.|এই আবেদনটি সিদ্ধান্তের অপেক্ষায় নেই।
+This company has no request to reject.|এই কোম্পানির প্রত্যাখ্যান করার মতো কোনো অনুরোধ নেই।
+This file is part of your application and cannot be removed now.|এই ফাইলটি আপনার আবেদনের অংশ, এখন সরানো যাবে না।
+This is still used by companies, so it cannot be deleted. Hide it instead.|কোম্পানিগুলো এটি ব্যবহার করছে, তাই মোছা যাবে না। বরং লুকিয়ে রাখুন।
+This is the only active administrator.|ইনিই একমাত্র সক্রিয় প্রশাসক।
+This list needs JavaScript.|এই তালিকার জন্য JavaScript প্রয়োজন।
+This person has a company. Only providers and renters have companies.|এই ব্যক্তির একটি কোম্পানি আছে। শুধু প্রদানকারী ও ভাড়াটিয়াদের কোম্পানি থাকে।
+This person has a password.|এই ব্যক্তির একটি পাসওয়ার্ড আছে।
+This registration number is already used by another company.|এই নিবন্ধন নম্বর আরেকটি কোম্পানি ইতিমধ্যে ব্যবহার করছে।
+Title|শিরোনাম
+Title (Bangla)|শিরোনাম (বাংলা)
+Title (English)|শিরোনাম (ইংরেজি)
+Total Providers|মোট প্রদানকারী
+Total Renters|মোট ভাড়াটিয়া
+Two machines|দুটি মেশিন
+Typed out under the home page headline.|হোম পেজের শিরোনামের নিচে টাইপ হয়ে দেখায়।
+Upload a JPG, PNG or WebP picture.|JPG, PNG বা WebP ছবি আপলোড করুন।
+Upload a PDF, PNG or JPG file.|PDF, PNG বা JPG ফাইল আপলোড করুন।
+Upload a PNG or JPG image.|PNG বা JPG ছবি আপলোড করুন।
+Upload a document for the company|কোম্পানির পক্ষে নথি আপলোড করুন
+Upload file|ফাইল আপলোড করুন
+Upload these documents before submitting: %(docs)s|জমা দেওয়ার আগে এই নথিগুলো আপলোড করুন: %(docs)s
+Verification status|যাচাইয়ের অবস্থা
+Waiting for the company to send the requested information.|চাওয়া তথ্য কোম্পানির পাঠানোর অপেক্ষায়।
+We emailed %(email)s a link to set a password.|পাসওয়ার্ড ঠিক করার লিংক %(email)s ঠিকানায় পাঠানো হয়েছে।
+What visitors see on the public pages. Each text has an English and a Bangla box; Bangla pages show the English text when the Bangla box is empty.|পাবলিক পেজে দর্শকেরা যা দেখেন। প্রতিটি লেখার একটি ইংরেজি ও একটি বাংলা ঘর আছে; বাংলা ঘর খালি থাকলে বাংলা পেজে ইংরেজি লেখা দেখায়।
+Why MAKRON|কেন MAKRON
+You cannot change your own role or suspend yourself.|আপনি নিজের ভূমিকা বদলাতে বা নিজেকে স্থগিত করতে পারবেন না।
+You cannot delete your own account here.|এখান থেকে নিজের অ্যাকাউন্ট মুছতে পারবেন না।
+You changed identity details, so an administrator has to review your company again.|আপনি পরিচয়ের তথ্য বদলেছেন, তাই একজন প্রশাসককে আবার আপনার কোম্পানি পর্যালোচনা করতে হবে।
+YouTube channel|ইউটিউব চ্যানেল
+Your company is already verified.|আপনার কোম্পানি ইতিমধ্যে যাচাইকৃত।
+Your company is approved. Changing identity details removes the badge until it is reviewed again.|আপনার কোম্পানি অনুমোদিত। পরিচয়ের তথ্য বদলালে আবার পর্যালোচনা না হওয়া পর্যন্ত ব্যাজ সরে যায়।
+Your verification request is already with the administrator.|আপনার যাচাইয়ের অনুরোধ ইতিমধ্যে প্রশাসকের কাছে আছে।
+_MENU_ per page|প্রতি পাতায় _MENU_ টি
+_START_–_END_ of _TOTAL_|_TOTAL_ টির মধ্যে _START_–_END_
+shared with the company|কোম্পানিকে জানানো হবে

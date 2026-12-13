@@ -1,0 +1,189 @@
+[
+ {
+  "name": "Garments & Textile",
+  "name_bn": "গার্মেন্টস ও টেক্সটাইল",
+  "icon": "textile",
+  "categories": [
+   {
+    "name": "Industrial Sewing",
+    "name_bn": "ইন্ডাস্ট্রিয়াল সেলাই"
+   },
+   {
+    "name": "Knitting",
+    "name_bn": "নিটিং"
+   },
+   {
+    "name": "Fabric Cutting",
+    "name_bn": "কাপড় কাটা"
+   },
+   {
+    "name": "Embroidery",
+    "name_bn": "এমব্রয়ডারি"
+   },
+   {
+    "name": "Dyeing",
+    "name_bn": "ডাইং"
+   },
+   {
+    "name": "Printing",
+    "name_bn": "প্রিন্টিং"
+   }
+  ]
+ },
+ {
+  "name": "Steel & Re-rolling (Rod)",
+  "name_bn": "স্টিল ও রি-রোলিং (রড)",
+  "icon": "steel",
+  "categories": [
+   {
+    "name": "Rolling Machines",
+    "name_bn": "রোলিং মেশিন"
+   },
+   {
+    "name": "Metal Cutting",
+    "name_bn": "ধাতু কাটা"
+   },
+   {
+    "name": "Metal Processing",
+    "name_bn": "ধাতু প্রক্রিয়াকরণ"
+   }
+  ]
+ },
+ {
+  "name": "Cement",
+  "name_bn": "সিমেন্ট",
+  "icon": "cement",
+  "categories": [
+   {
+    "name": "Grinding",
+    "name_bn": "গ্রাইন্ডিং"
+   },
+   {
+    "name": "Mixing",
+    "name_bn": "মিশ্রণ"
+   },
+   {
+    "name": "Packaging",
+    "name_bn": "প্যাকেজিং"
+   }
+  ]
+ },
+ {
+  "name": "Pharmaceuticals",
+  "name_bn": "ওষুধ শিল্প",
+  "icon": "pharma",
+  "categories": [
+   {
+    "name": "Tablet Processing",
+    "name_bn": "ট্যাবলেট প্রসেসিং"
+   },
+   {
+    "name": "Capsule Processing",
+    "name_bn": "ক্যাপসুল প্রসেসিং"
+   },
+   {
+    "name": "Liquid Processing",
+    "name_bn": "লিকুইড প্রসেসিং"
+   },
+   {
+    "name": "Packaging",
+    "name_bn": "প্যাকেজিং"
+   }
+  ]
+ },
+ {
+  "name": "Food & Agro-processing",
+  "name_bn": "খাদ্য ও কৃষি প্রক্রিয়াকরণ",
+  "icon": "food",
+  "categories": [
+   {
+    "name": "Food Processing",
+    "name_bn": "খাদ্য প্রক্রিয়াকরণ"
+   },
+   {
+    "name": "Sorting",
+    "name_bn": "বাছাই"
+   },
+   {
+    "name": "Drying",
+    "name_bn": "শুকানো"
+   },
+   {
+    "name": "Packaging",
+    "name_bn": "প্যাকেজিং"
+   }
+  ]
+ },
+ {
+  "name": "Pulp & Paper",
+  "name_bn": "পাল্প ও কাগজ",
+  "icon": "paper",
+  "categories": [
+   {
+    "name": "Paper Production",
+    "name_bn": "কাগজ উৎপাদন"
+   },
+   {
+    "name": "Paper Cutting",
+    "name_bn": "কাগজ কাটা"
+   },
+   {
+    "name": "Paper Rolling",
+    "name_bn": "কাগজ রোলিং"
+   }
+  ]
+ },
+ {
+  "name": "Plastics",
+  "name_bn": "প্লাস্টিক",
+  "icon": "plastics",
+  "categories": [
+   {
+    "name": "Injection Molding",
+    "name_bn": "ইনজেকশন মোল্ডিং"
+   },
+   {
+    "name": "Extrusion",
+    "name_bn": "এক্সট্রুশন"
+   },
+   {
+    "name": "Blow Molding",
+    "name_bn": "ব্লো মোল্ডিং"
+   }
+  ]
+ },
+ {
+  "name": "Construction",
+  "name_bn": "নির্মাণ",
+  "icon": "construction",
+  "categories": [
+   {
+    "name": "Concrete Mixing",
+    "name_bn": "কংক্রিট মিক্সিং"
+   },
+   {
+    "name": "Earthmoving",
+    "name_bn": "মাটি সরানো"
+   },
+   {
+    "name": "Lifting",
+    "name_bn": "লিফটিং"
+   },
+   {
+    "name": "Compaction",
+    "name_bn": "কম্প্যাকশন"
+   }
+  ]
+ },
+ {
+  "name": "Other",
+  "name_bn": "অন্যান্য",
+  "icon": "general",
+  "categories": [
+   {
+    "name": "General Machinery",
+    "name_bn": "সাধারণ যন্ত্রপাতি"
+   }
+  ]
+ }
+]

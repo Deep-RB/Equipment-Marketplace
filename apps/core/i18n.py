@@ -92,3 +92,16 @@ def build():
     write_po(pairs, target / "django.po")
     write_mo(pairs, target / "django.mo")
     return len(pairs), target
+
+
+def localized(obj, field):
+    """obj.<field>_bn when the page is in Bangla and it is filled in, else obj.<field>.
+
+    Used for text an administrator types into the database in two languages."""
+    from django.utils.translation import get_language
+
+    if (get_language() or "").startswith("bn"):
+        value = getattr(obj, f"{field}_bn", "")
+        if value:
+            return value
+    return getattr(obj, field)

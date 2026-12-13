@@ -15,7 +15,7 @@ from .i18n import read_pairs
 TRANS_TAG = re.compile(r"""{%\s*translate\s+(["'])(.+?)\1""")
 BLOCK_TAG = re.compile(r"{%\s*blocktranslate(?:\s[^%]*)?%}(.*?){%\s*endblocktranslate\s*%}", re.S)
 BLOCK_VAR = re.compile(r"{{\s*(\w+)\s*}}")
-GETTEXT_NAMES = {"_", "gettext", "gettext_lazy", "pgettext", "ngettext"}
+GETTEXT_NAMES = {"_", "gettext", "gettext_lazy", "gettext_noop", "N_", "pgettext", "ngettext"}
 
 
 def template_strings(root):
@@ -42,12 +42,9 @@ def python_strings(root):
 
 
 def data_strings():
-    """Names shown through {% translate variable %} (industries and categories)."""
-    from .constants import INDUSTRIES
-    found = set(INDUSTRIES)
-    for categories in INDUSTRIES.values():
-        found.update(categories)
-    return found
+    """Text from the database is translated in its own Bangla fields (catalog, content),
+    so nothing here needs the gettext catalog."""
+    return set()
 
 
 def missing_translations():

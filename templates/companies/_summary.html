@@ -1,0 +1,24 @@
+{% load i18n %}
+{# The company card shown on the company's profile and on the admin review page. #}
+<div class="card pad company-card stack">
+  <div class="row">
+    {% if company.logo %}<img class="logo-co" src="{{ company.logo.url }}" alt="">{% else %}<span class="logo-co initials" aria-hidden="true">{{ company.initials }}</span>{% endif %}
+    <div>
+      <h2>{{ company.name }}</h2>
+      <p class="row"><span class="muted">{% translate "Verification status" %}:</span> <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span></p>
+    </div>
+  </div>
+  {% if company.description %}<p>{{ company.description|linebreaksbr }}</p>{% endif %}
+  <dl>
+    <div><dt>{% translate "Industry" %}</dt><dd>{{ company.industry.label }}</dd></div>
+    <div><dt>{% translate "Business category" %}</dt><dd>{{ company.business_category|default:"—" }}</dd></div>
+    <div><dt>{% translate "Business location" %}</dt><dd>{{ company.location|default:"—" }}</dd></div>
+    <div><dt>{% translate "Company Address" %}</dt><dd>{{ company.address }}</dd></div>
+    <div><dt>{% translate "Contact Person" %}</dt><dd>{{ company.contact }}</dd></div>
+    <div><dt>{% translate "Email" %}</dt><dd>{{ company.email }}</dd></div>
+    <div><dt>{% translate "Phone Number" %}</dt><dd>{{ company.phone }}</dd></div>
+    <div><dt>{% translate "Website" %}</dt><dd>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer nofollow">{{ company.website }}</a>{% else %}—{% endif %}</dd></div>
+    <div><dt>{% translate "Year established" %}</dt><dd>{{ company.founded|default:"—" }}</dd></div>
+    <div><dt>{% translate "Industrial specializations" %}</dt><dd>{{ company.specializations|default:"—" }}</dd></div>
+  </dl>
+</div>

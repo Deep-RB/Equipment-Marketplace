@@ -1,6 +1,7 @@
-{% for question, answer in faq %}
+{% load makron %}
+{% for f in faq %}
 <details class="more">
-  <summary>{{ question }}</summary>
-  <div><p>{{ answer }}</p></div>
+  <summary>{{ f|tr:"question" }}</summary>
+  <div><p>{{ f|tr:"answer"|linebreaksbr }}</p></div>
 </details>
 {% endfor %}

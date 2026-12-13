@@ -13,3 +13,20 @@ def num(value):
     if (get_language() or "").startswith("bn"):
         return text.translate(BN_DIGITS)
     return text
+
+
+@register.filter
+def lookup(mapping, key):
+    """{{ counts|lookup:item.section }}: a dictionary value by a variable key."""
+    try:
+        return mapping.get(key)
+    except AttributeError:
+        return None
+
+
+@register.filter
+def tr(obj, field):
+    """{{ faq|tr:"question" }}: the Bangla text on Bangla pages when there is one."""
+    from apps.core.i18n import localized
+
+    return localized(obj, field)

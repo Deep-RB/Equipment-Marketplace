@@ -6,7 +6,8 @@ from apps.accounts.models import User
 
 
 class Command(BaseCommand):
-    help = ("Create or refresh the demo provider, renter and administrator accounts. "
+    help = ("Create or refresh the demo provider, renter and administrator accounts and the demo "
+            "companies (some waiting for verification). "
             "They can sign in with one tap on the login page when DEMO_MODE=1.")
 
     def add_arguments(self, parser):
@@ -25,4 +26,7 @@ class Command(BaseCommand):
                 user.set_unusable_password()
             user.save()
             self.stdout.write(f"{'Created' if created else 'Updated'} {role:8} {email}")
+        from apps.companies.demo import seed as seed_companies
+
+        seed_companies(self.stdout)
         self.stdout.write(self.style.SUCCESS("Demo accounts ready. Set DEMO_MODE=1 in .env to show the one-tap buttons."))

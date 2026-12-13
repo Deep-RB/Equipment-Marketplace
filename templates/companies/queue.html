@@ -1,0 +1,28 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+  <p class="banner">{% translate "Check each company's documents by hand. MAKRON is not connected to any government registry." %}</p>
+  <nav class="pills" aria-label="{{ item.label }}">
+    {% url 'workspace:admin' item.section as here %}
+    <a href="{{ here }}?tab=pending" class="{% if tab == 'pending' %}on{% endif %}"{% if tab == 'pending' %} aria-current="page"{% endif %}>{% if role == "provider" %}{% translate "Pending Providers" %}{% else %}{% translate "Pending Renters" %}{% endif %} <span class="count">{{ counts.pending|num }}</span></a>
+    <a href="{{ here }}?tab=approved" class="{% if tab == 'approved' %}on{% endif %}"{% if tab == 'approved' %} aria-current="page"{% endif %}>{% if role == "provider" %}{% translate "Approved Providers" %}{% else %}{% translate "Approved Renters" %}{% endif %} <span class="count">{{ counts.approved|num }}</span></a>
+    <a href="{{ here }}?tab=other" class="{% if tab == 'other' %}on{% endif %}"{% if tab == 'other' %} aria-current="page"{% endif %}>{% translate "Rejected / not submitted" %} <span class="count">{{ counts.other|num }}</span></a>
+  </nav>
+  <div class="card pad">
+    <table id="queue-table" class="dt" data-source="{{ source }}" data-order='[[4, "{% if tab == "pending" %}asc{% else %}desc{% endif %}"]]'>
+      <thead><tr>
+        <th data-name="company">{% if role == "provider" %}{% translate "Company" %}{% else %}{% translate "SME / company" %}{% endif %}</th>
+        <th data-name="contact">{% translate "Contact person" %}</th>
+        <th data-name="location">{% translate "Business location" %}</th>
+        <th data-name="industry">{% translate "Industry" %}</th>
+        <th data-name="submitted">{% translate "Submitted" %}</th>
+        <th data-name="reviewed">{% translate "Last reviewed" %}</th>
+        <th data-name="status">{% translate "Status" %}</th>
+        <th data-name="open" data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+      </tr></thead>
+    </table>
+    <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+  </div>
+</div>
+{% endblock %}

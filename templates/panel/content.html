@@ -1,0 +1,12 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block workspace %}
+<div class="stack">
+  <p class="muted">{% translate "What visitors see on the public pages. Each text has an English and a Bangla box; Bangla pages show the English text when the Bangla box is empty." %}</p>
+  <nav class="pills" aria-label="{{ item.label }}">
+    {% for t in tabs %}<a href="?tab={{ t.key }}" class="{% if t.key == tab %}on{% endif %}"{% if t.key == tab %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endfor %}
+  </nav>
+  {% include "panel/_list.html" %}
+  <p class="muted note">{% translate "Hidden entries stay here but are not shown on the site." %} <a href="{% url 'core:home' %}" target="_blank" rel="noopener">{% translate "Open the home page" %} ↗</a></p>
+</div>
+{% endblock %}

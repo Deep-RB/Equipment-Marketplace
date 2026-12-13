@@ -1,0 +1,117 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+{% if company %}
+  {% include "companies/_summary.html" %}
+
+  <section class="card pad stack" id="documents" aria-labelledby="verification-title">
+    <h2 id="verification-title">{% translate "Company Verification" %}</h2>
+    <p class="row"><span class="muted">{% translate "Verification status" %}:</span> <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span></p>
+    {% if company.review_note and company.status == "rejected" or company.review_note and company.status == "info_requested" %}
+      <p class="banner">{% if company.status == "rejected" %}{% translate "Reason" %}{% else %}{% translate "Information requested" %}{% endif %}: {{ company.review_note }}</p>
+    {% endif %}
+    <p class="muted">
+      {% if company.status == "unverified" %}{% translate "Upload the required documents and submit them for review." %}
+      {% elif company.status == "pending" %}{% translate "Submitted. Waiting for an administrator to start the review." %}
+      {% elif company.status == "under_review" %}{% translate "An administrator is reviewing your information." %}
+      {% elif company.status == "verified" %}{% translate "Your company is approved. Changing identity details removes the badge until it is reviewed again." %}
+      {% elif company.status == "rejected" %}{% translate "Correct the problem, upload new documents and submit again." %}
+      {% else %}{% translate "The administrator asked for more information. Update your details or documents and submit again." %}{% endif %}
+    </p>
+
+    <h3>{% translate "Required documents" %}</h3>
+    <ul class="checks">
+      {% for type, label, ok in required_docs %}<li class="{% if ok %}ok{% endif %}">{% if ok %}✓{% else %}○{% endif %} {{ label }}</li>{% endfor %}
+    </ul>
+
+    {% if documents %}
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+        <tbody>
+        {% for d in documents %}
+          <tr>
+            <td>{{ d.get_doc_type_display }}</td>
+            <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a><br><small class="muted">{{ d.uploaded_at|date:"j M Y" }}</small></td>
+            <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
+            <td>{% if d.can_delete %}
+              <form method="post">{% csrf_token %}<input type="hidden" name="form" value="delete"><input type="hidden" name="document" value="{{ d.pk }}">
+                <button type="submit" class="btn ghost sm danger-text" data-confirm="{% translate 'Remove this file?' %}">{% translate "Remove" %}</button></form>
+            {% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p class="empty">{% translate "No documents uploaded" %}</p>{% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="stack upload-form" novalidate>
+      {% csrf_token %}<input type="hidden" name="form" value="upload">
+      {% include "partials/form_errors.html" with form=upload %}
+      <div class="fields two">
+        {% include "partials/field.html" with field=upload.doc_type %}
+        {% include "partials/field.html" with field=upload.file %}
+      </div>
+      <div><button type="submit" class="btn ghost">{% translate "Upload file" %}</button></div>
+    </form>
+    <p class="muted note">{% translate "Only you and MAKRON administrators can open these files." %}</p>
+
+    {% if company.can_submit %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="form" value="submit">
+      <button type="submit" class="btn">{% translate "Submit for verification" %}</button>
+    </form>
+    {% endif %}
+
+    {% include "companies/_history.html" %}
+  </section>
+{% else %}
+  <div class="banner verify" role="note">
+    <b>{% translate "Your company is not verified" %}</b>
+    <p>{% translate "Add your company details below. Then upload your registration certificate and send it for verification. An administrator checks it by hand." %}</p>
+  </div>
+{% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="card pad stack" novalidate>
+    {% csrf_token %}<input type="hidden" name="form" value="details">
+    <h2>{% translate "Company Details" %}</h2>
+    {% if company.is_verified %}<p class="muted note">{% translate "Changing the name, registration, licence, CAAB or address removes the Approved badge until an administrator reviews the company again." %}</p>{% endif %}
+    {% include "partials/form_errors.html" %}
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.name wide=True %}
+      {% include "partials/field.html" with field=form.industry %}
+      {% include "partials/field.html" with field=form.business_category %}
+      {% include "partials/field.html" with field=form.reg_no %}
+      {% include "partials/field.html" with field=form.license_no %}
+      {% include "partials/field.html" with field=form.caab_applicable wide=True %}
+      <div class="wide" id="caab-no-field">{% include "partials/field.html" with field=form.caab_no %}</div>
+      {% include "partials/field.html" with field=form.address wide=True %}
+      {% include "partials/field.html" with field=form.division %}
+      {% include "partials/field.html" with field=form.district %}
+      {% include "partials/field.html" with field=form.city %}
+      {% include "partials/field.html" with field=form.contact %}
+      {% include "partials/field.html" with field=form.phone %}
+      {% include "partials/field.html" with field=form.email %}
+      {% include "partials/field.html" with field=form.website %}
+      {% include "partials/field.html" with field=form.founded %}
+      {% include "partials/field.html" with field=form.specializations wide=True %}
+      {% include "partials/field.html" with field=form.description wide=True %}
+      {% include "partials/field.html" with field=form.logo wide=True %}
+    </div>
+    <div><button type="submit" class="btn">{% if company %}{% translate "Save changes" %}{% else %}{% translate "Save company details" %}{% endif %}</button></div>
+  </form>
+
+{% if needs and company %}
+  <form method="post" class="card pad stack" novalidate>
+    {% csrf_token %}<input type="hidden" name="form" value="needs">
+    <h2>{% translate "Product and Production Requirements" %}</h2>
+    <p class="muted note">{% translate "Optional. Helps providers understand what you need." %}</p>
+    {% include "partials/form_errors.html" with form=needs %}
+    <div class="fields two">
+      {% for field in needs %}{% if field.name == "specs" %}{% include "partials/field.html" with field=field wide=True %}{% else %}{% include "partials/field.html" with field=field %}{% endif %}{% endfor %}
+    </div>
+    <div><button type="submit" class="btn ghost">{% translate "Save production needs" %}</button></div>
+  </form>
+{% endif %}
+</div>
+{% endblock %}

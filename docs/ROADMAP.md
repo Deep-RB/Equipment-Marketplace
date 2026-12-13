@@ -8,8 +8,8 @@ old Flask schema (`git show main:makron/server/db.py`).
 |---|---|---|---|
 | 0 | Setup & design system | **Done** | `phase-0-setup` |
 | 1 | Accounts & roles | **Done** | `phase-1-accounts` |
-| 2 | Company profile & admin verification | Next | |
-| 3 | Equipment (provider) | | |
+| 2 | Company profile, admin verification & admin panel | **Done** | `phase-1-accounts` (uncommitted) |
+| 3 | Equipment (provider) | Next | |
 | 4 | Public marketplace | | |
 | 5 | Fixed rental workflow | | |
 | 6 | Production partnership workflow | | |
@@ -41,6 +41,17 @@ old Flask schema (`git show main:makron/server/db.py`).
 - Header shows Dashboard / Logout when signed in; phone tab bar changes per role.
 - Tests: 52.
 
+## Phase 2 — Company profile, admin verification & admin panel (done)
+
+- `apps.companies`: one `Company` per provider or renter (industry, registration and licence numbers, CAAB yes/no and number, address, contact, logo; renters also record production needs). Statuses: Not submitted, Pending, Under Review, Additional Information Requested, Approved, Rejected; every change is logged as an `Event` with who, when and the note.
+- Documents (registration certificate, trade licence, CAAB, address proof, ID, other): PDF/PNG/JPG checked by content, 5 MB; stored in `PRIVATE_MEDIA_ROOT` and served only to the company and administrators (`Content-Security-Policy: sandbox`, no caching). Registration certificate required, CAAB certificate too when CAAB applies.
+- Company flow: fill details → upload → "Send for verification". Changing an identity field (name, registration, licence, CAAB, address) after sending or approval sends the company back for review.
+- Admin review: provider and renter queues (server-side DataTables), All companies, company page with documents (accept / reject one by one), checklist, approve / request information / reject or revoke, history; emails the company on each decision.
+- **Admin panel** (`apps.panel`, the user's request in Phase 2): users (add with an emailed password link, edit, role, verification flags, suspend, delete; protections for one's own account and the last administrator), edit any company and its documents, industries & categories (moved from code into the database; Phase 3 only adds machines), site content (hero buttons, home sections, steps, reasons, FAQ, page banners, English + Bangla), platform settings (contact details, footer, social links). Django's admin is off unless `DJANGO_ADMIN=1`.
+- Select2 and DataTables from cdnjs with pinned versions and SRI, only on pages that use them, themed for light and dark.
+- Demo: `seed_demo` also creates 8 fictional companies with sample PDFs in every status.
+- Tests: 112.
+
 ## Decisions still open
 
 - **SMS gateway** for phone verification (and later notifications): pick a Bangladesh provider, then add its backend in `apps/accounts/sms.py`. Until then phone numbers are collected but not verified in production.
@@ -50,4 +61,4 @@ old Flask schema (`git show main:makron/server/db.py`).
 - **Font:** the prototype loads "Helvetica Now" from a free font site; its licence is unclear, so the Django app does not load it and uses Helvetica / Arial (Noto Sans Bengali / Nirmala UI for Bangla). Add a licensed web font later if wanted.
 - **Machine photos:** some photos in the prototype's `credits.csv` are marked NOT VERIFIED; check before using them in Phase 3/4.
 - **Bangla wording:** needs a native speaker's review (Phase 10).
-- **Industries/categories** are fixed in `apps/core/constants.py` until Phase 3 moves them into the database.
+- **Company documents backup:** `PRIVATE_MEDIA_ROOT` must be backed up with the database (Phase 11).

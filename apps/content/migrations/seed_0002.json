@@ -1,0 +1,192 @@
+{
+ "pills": [
+  {
+   "label": "Explore machines",
+   "label_bn": "মেশিন দেখুন",
+   "text": "Browse idle industrial machines by industry, location, price and dates.",
+   "text_bn": "শিল্পখাত, অবস্থান, দাম ও তারিখ দিয়ে অলস শিল্প মেশিন খুঁজুন।",
+   "url": "/explore/"
+  },
+  {
+   "label": "List your machine",
+   "label_bn": "মেশিন তালিকাভুক্ত করুন",
+   "text": "Own a machine with spare capacity? List it, set your terms and start earning.",
+   "text_bn": "অতিরিক্ত সক্ষমতার মেশিন আছে? তালিকাভুক্ত করুন, শর্ত দিন ও আয় শুরু করুন।",
+   "url": "/register/?role=provider"
+  },
+  {
+   "label": "See how we operate",
+   "label_bn": "কীভাবে কাজ করি দেখুন",
+   "text": "Request, negotiate, agree, then pay. Both parties accept the same agreement first.",
+   "text_bn": "অনুরোধ, দরকষাকষি, সম্মতি, তারপর পেমেন্ট। আগে উভয় পক্ষ একই চুক্তি গ্রহণ করে।",
+   "url": "/how-it-works/"
+  }
+ ],
+ "features": [
+  {
+   "image": "dual",
+   "eyebrow": "For machine providers",
+   "eyebrow_bn": "মেশিন প্রদানকারীদের জন্য",
+   "title": "Turn spare capacity into income",
+   "title_bn": "অতিরিক্ত সক্ষমতাকে আয়ে রূপ দিন",
+   "text": "List a machine, set hourly, daily or monthly rent or a profit share, and keep control of your calendar.",
+   "text_bn": "মেশিন তালিকাভুক্ত করুন, ঘণ্টা, দিন বা মাসিক ভাড়া কিংবা মুনাফা ভাগ ঠিক করুন, ক্যালেন্ডার নিজের নিয়ন্ত্রণে রাখুন।",
+   "url": "/register/?role=provider",
+   "cta": "List Your Machine",
+   "cta_bn": "আপনার মেশিন তালিকাভুক্ত করুন"
+  },
+  {
+   "image": "dog",
+   "eyebrow": "For machine renters",
+   "eyebrow_bn": "মেশিন ভাড়াটিয়াদের জন্য",
+   "title": "Produce without buying the machine",
+   "title_bn": "মেশিন না কিনেই উৎপাদন করুন",
+   "text": "Search verified providers, compare terms and pay only the agreed rental charge.",
+   "text_bn": "যাচাইকৃত প্রদানকারী খুঁজুন, শর্ত তুলনা করুন, শুধু সম্মত ভাড়া দিন।",
+   "url": "/explore/",
+   "cta": "Explore Machines",
+   "cta_bn": "মেশিন দেখুন"
+  },
+  {
+   "image": "cnc",
+   "eyebrow": "Provider asset tools",
+   "eyebrow_bn": "প্রদানকারীর সম্পদ টুল",
+   "title": "Know what your machine is worth on paper",
+   "title_bn": "হিসাবের খাতায় আপনার মেশিনের মূল্য জানুন",
+   "text": "Straight-line depreciation, maintenance history and an optional rental price estimate. Book value is not market value.",
+   "text_bn": "সরলরৈখিক অবচয়, রক্ষণাবেক্ষণ ইতিহাস ও ঐচ্ছিক ভাড়া অনুমান। বুক ভ্যালু বাজারমূল্য নয়।",
+   "url": "/register/?role=provider",
+   "cta": "Get Started",
+   "cta_bn": "শুরু করুন"
+  }
+ ],
+ "steps": [
+  {
+   "title": "List or search",
+   "title_bn": "তালিকা দিন বা খুঁজুন",
+   "text": "Providers list idle machines. Renters search by industry, place, price and dates.",
+   "text_bn": "প্রদানকারীরা অলস মেশিন তালিকাভুক্ত করেন। ভাড়াটিয়ারা খাত, স্থান, দাম ও তারিখ দিয়ে খোঁজেন।"
+  },
+  {
+   "title": "Request and negotiate",
+   "title_bn": "অনুরোধ ও দরকষাকষি",
+   "text": "Send a request, agree on price and dates, and clarify details in messages.",
+   "text_bn": "অনুরোধ পাঠান, দাম ও তারিখে সম্মত হোন এবং বার্তায় বিস্তারিত জেনে নিন।"
+  },
+  {
+   "title": "Agree, then pay",
+   "title_bn": "সম্মতি, তারপর পেমেন্ট",
+   "text": "Both parties accept the same agreement version before any payment opens.",
+   "text_bn": "পেমেন্ট চালুর আগে উভয় পক্ষ একই চুক্তি সংস্করণ গ্রহণ করে।"
+  },
+  {
+   "title": "Produce and review",
+   "title_bn": "উৎপাদন ও রিভিউ",
+   "text": "Use the machine, complete the rental and review each other.",
+   "text_bn": "মেশিন ব্যবহার করুন, ভাড়া সম্পন্ন করুন ও পরস্পরকে রিভিউ দিন।"
+  }
+ ],
+ "reasons": [
+  {
+   "title": "Access without purchase",
+   "title_bn": "না কিনেই ব্যবহার",
+   "text": "Pay for the time you need instead of buying costly equipment.",
+   "text_bn": "দামি যন্ত্র না কিনে যতটুকু সময় প্রয়োজন ততটুকুর ভাড়া দিন।"
+  },
+  {
+   "title": "Earn from idle capacity",
+   "title_bn": "অলস সক্ষমতা থেকে আয়",
+   "text": "Turn unused machine hours into rental income.",
+   "text_bn": "অব্যবহৃত মেশিন ঘণ্টাকে ভাড়া আয়ে রূপ দিন।"
+  },
+  {
+   "title": "Clear agreements",
+   "title_bn": "স্পষ্ট চুক্তি",
+   "text": "Responsibilities, payment terms and versions are recorded.",
+   "text_bn": "দায়িত্ব, পেমেন্ট শর্ত ও সংস্করণ রেকর্ড থাকে।"
+  },
+  {
+   "title": "Company verification",
+   "title_bn": "কোম্পানি যাচাই",
+   "text": "Administrators review trade documents before marking a company verified.",
+   "text_bn": "কোম্পানি যাচাইকৃত করার আগে প্রশাসক ব্যবসায়িক নথি পরীক্ষা করেন।"
+  }
+ ],
+ "faq": [
+  {
+   "question": "Who pays on MAKRON?",
+   "question_bn": "MAKRON-এ কে পেমেন্ট করেন?",
+   "answer": "The renter pays the rental charge to use a provider's machine.",
+   "answer_bn": "প্রদানকারীর মেশিন ব্যবহারের ভাড়া দেন ভাড়াটিয়া।"
+  },
+  {
+   "question": "How are fixed-rent payments split?",
+   "question_bn": "নির্দিষ্ট ভাড়ার পেমেন্ট কীভাবে ভাগ হয়?",
+   "answer": "At the provider's factory: 40% advance and 60% after the work. At the renter's factory: 100% of the rental charge before collection. It is never the purchase price of the machine.",
+   "answer_bn": "প্রদানকারীর কারখানায়: ৪০% অগ্রিম ও কাজ শেষে ৬০%। ভাড়াটিয়ার কারখানায়: সংগ্রহের আগে ভাড়ার ১০০%। এটি কখনোই মেশিনের ক্রয়মূল্য নয়।"
+  },
+  {
+   "question": "How does profit share work?",
+   "question_bn": "মুনাফা ভাগ কীভাবে কাজ করে?",
+   "answer": "The percentage, calculation method, payment date, advance and reporting are agreed first. The 40% and 100% rules do not apply.",
+   "answer_bn": "শতাংশ, হিসাব পদ্ধতি, পেমেন্ট তারিখ, অগ্রিম ও রিপোর্টিং আগে ঠিক হয়। ৪০% ও ১০০% নিয়ম প্রযোজ্য নয়।"
+  }
+ ],
+ "banners": [
+  {
+   "page": "explore",
+   "image": "gantry",
+   "headline": "Find the machine your next order needs",
+   "headline_bn": "পরের অর্ডারের জন্য প্রয়োজনীয় মেশিন খুঁজুন",
+   "tall": false
+  },
+  {
+   "page": "industries",
+   "image": "fleet",
+   "headline": "Capacity across every industry",
+   "headline_bn": "প্রতিটি শিল্পখাতে সক্ষমতা",
+   "tall": false
+  },
+  {
+   "page": "how",
+   "image": "dual",
+   "headline": "From request to finished production",
+   "headline_bn": "অনুরোধ থেকে সম্পন্ন উৎপাদন",
+   "tall": true
+  },
+  {
+   "page": "about",
+   "image": "dog",
+   "headline": "Shared Power. Greater Possibilities.",
+   "headline_bn": "ভাগাভাগির শক্তি। বড় সম্ভাবনা।",
+   "tall": true
+  },
+  {
+   "page": "contact",
+   "image": "rover",
+   "headline": "Let's talk production",
+   "headline_bn": "চলুন উৎপাদন নিয়ে কথা বলি",
+   "tall": false
+  },
+  {
+   "page": "login",
+   "image": "dual",
+   "headline": "Welcome back",
+   "headline_bn": "আবার স্বাগতম",
+   "tall": true
+  },
+  {
+   "page": "register",
+   "image": "dog",
+   "headline": "Join the shared factory network",
+   "headline_bn": "শেয়ার্ড কারখানা নেটওয়ার্কে যোগ দিন",
+   "tall": true
+  }
+ ],
+ "settings": {
+  "home_intro": "Access the machines you need. Share the capacity you have. Now, what are we building?",
+  "home_intro_bn": "প্রয়োজনের মেশিন ব্যবহার করুন। আপনার সক্ষমতা ভাগ করুন। বলুন, কী বানাচ্ছি?",
+  "footer_text": "MAKRON is a shared manufacturing infrastructure platform that connects factories with unused machinery to businesses that need manufacturing equipment.",
+  "footer_text_bn": "MAKRON একটি শেয়ার্ড উৎপাদন অবকাঠামো প্ল্যাটফর্ম, যা অব্যবহৃত মেশিনসম্পন্ন কারখানার সঙ্গে সরঞ্জাম প্রয়োজন এমন ব্যবসাকে যুক্ত করে।"
+ }
+}

@@ -9,6 +9,7 @@ venv/
 db.sqlite3
 db.sqlite3-journal
 /media/
+/private/
 /staticfiles/
 
 # Editors / OS

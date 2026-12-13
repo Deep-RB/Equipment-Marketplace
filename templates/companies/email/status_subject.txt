@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=company.name status=company.get_status_display %}{{ name }}: verification {{ status }}{% endblocktranslate %}{% endautoescape %}

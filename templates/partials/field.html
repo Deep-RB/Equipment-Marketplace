@@ -1,7 +1,15 @@
 {# One form field in the prototype's style: label above, errors below. Use: include with field=form.x wide=True #}
+{% if field.widget_type == "checkbox" %}
+<div class="{% if wide %}wide {% endif %}check-field{% if field.errors %} has-error{% endif %}">
+  <label class="check" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
+  {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+  {% for error in field.errors %}<small class="err">{{ error }}</small>{% endfor %}
+</div>
+{% else %}
 <label class="{% if wide %}wide{% endif %}{% if field.errors %} has-error{% endif %}" for="{{ field.id_for_label }}">
   <span>{{ field.label }}{% if field.field.required %} <em aria-hidden="true">*</em>{% endif %}</span>
   {{ field }}
   {% if field.help_text %}<small class="muted" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
   {% for error in field.errors %}<small class="err">{{ error }}</small>{% endfor %}
 </label>
+{% endif %}

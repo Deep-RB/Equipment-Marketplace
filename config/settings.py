@@ -44,6 +44,10 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "apps.core",
     "apps.accounts",
+    "apps.catalog",
+    "apps.content",
+    "apps.companies",
+    "apps.panel",
     "apps.workspace",
 ]
 
@@ -135,6 +139,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Verification documents: never served as static files, only through a view that checks who asks.
+PRIVATE_MEDIA_ROOT = Path(os.environ.get("PRIVATE_MEDIA_ROOT", BASE_DIR / "private"))
 
 # Production hardening (switched on by HTTPS_ONLY=1 behind a TLS-terminating server).
 if env_bool("HTTPS_ONLY", False):
@@ -169,6 +175,9 @@ SMS_BACKEND = os.environ.get("SMS_BACKEND", "console" if DEBUG else "")
 
 # One-tap demo accounts on the login page (manage.py seed_demo creates them). Never on a real site.
 DEMO_MODE = env_bool("DEMO_MODE", False)
+# Django's built-in admin (/django-admin/) is off: administrators use the MAKRON panel at /admin/.
+# A developer can switch it on for an emergency fix with DJANGO_ADMIN=1.
+DJANGO_ADMIN = env_bool("DJANGO_ADMIN", False)
 
 LOGGING = {
     "version": 1,

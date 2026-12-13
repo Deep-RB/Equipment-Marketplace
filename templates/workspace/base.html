@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% load i18n %}
-{% block title %}{{ item.label }} · {{ SITE_NAME }}{% endblock %}
+{% load i18n static makron %}
+{% block title %}{% block page_title %}{{ item.label }}{% endblock %} · {{ SITE_NAME }}{% endblock %}
+{% block head %}{% include "partials/vendor.html" with part="css" %}{% endblock %}
 {% block content %}
 <div class="shell">
   <nav class="side" aria-label="{% translate 'Dashboard' %}">
     <div class="side-main">
-      {% for i in workspace.nav %}{% url 'workspace:'|add:space i.section as href %}
-      <a href="{{ href }}"{% if i.section == item.section %} class="on" aria-current="page"{% endif %}>{{ i.label }}</a>
-      {% endfor %}
+      {% for i in workspace.nav %}{% url 'workspace:'|add:space i.section as href %}{% with n=menu_counts|lookup:i.section %}
+      <a href="{{ href }}"{% if i.section == item.section %} class="on" aria-current="page"{% endif %}>{{ i.label }}{% if n %} <span class="count" title="{% translate 'Waiting for a decision' %}">{{ n|num }}</span>{% endif %}</a>
+      {% endwith %}{% endfor %}
     </div>
     {% if workspace.more %}
     <details class="side-more"{% if item in workspace.more %} open{% endif %}>
@@ -27,3 +28,4 @@
   </div>
 </div>
 {% endblock %}
+{% block scripts %}{% include "partials/vendor.html" with part="js" %}<script src="{% static 'js/workspace.js' %}" defer></script>{% endblock %}

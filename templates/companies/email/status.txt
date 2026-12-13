@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello" %} {{ user.name }},
+
+{% blocktranslate with company=company.name status=company.get_status_display %}The verification status of {{ company }} is now: {{ status }}.{% endblocktranslate %}
+{% if company.review_note %}
+{% translate "Note from the administrator" %}: {{ company.review_note }}
+{% endif %}
+{% translate "Open your company profile to see the details:" %}
+{{ url }}
+
+{{ site }}
+{% endautoescape %}

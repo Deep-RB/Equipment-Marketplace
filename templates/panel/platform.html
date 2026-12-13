@@ -1,0 +1,38 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block workspace %}
+<form method="post" class="stack" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  <section class="card pad stack">
+    <h2>{% translate "Contact details" %}</h2>
+    <p class="muted note">{% translate "Shown in the footer, on the Contact page and on the home page." %}</p>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.contact_email %}
+      {% include "partials/field.html" with field=form.contact_phone %}
+      {% include "partials/field.html" with field=form.address %}
+      {% include "partials/field.html" with field=form.address_bn %}
+      {% include "partials/field.html" with field=form.office_hours %}
+      {% include "partials/field.html" with field=form.office_hours_bn %}
+    </div>
+  </section>
+  <section class="card pad stack">
+    <h2>{% translate "Site text" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.home_intro %}
+      {% include "partials/field.html" with field=form.home_intro_bn %}
+      {% include "partials/field.html" with field=form.footer_text %}
+      {% include "partials/field.html" with field=form.footer_text_bn %}
+    </div>
+  </section>
+  <section class="card pad stack">
+    <h2>{% translate "Social media" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.facebook_url %}
+      {% include "partials/field.html" with field=form.linkedin_url %}
+      {% include "partials/field.html" with field=form.youtube_url %}
+    </div>
+  </section>
+  <div><button type="submit" class="btn">{% translate "Save settings" %}</button></div>
+</form>
+{% endblock %}

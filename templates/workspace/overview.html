@@ -4,34 +4,66 @@
 {% block workspace %}
 <div class="stack">
 {% if user.is_platform_admin %}
+  {% with p=company_stats.provider r=company_stats.renter %}
   <div class="stats">
-    <div class="card stat"><b>{{ counts.providers|num }}</b><span>{% translate "Providers" %}</span></div>
-    <div class="card stat"><b>{{ counts.renters|num }}</b><span>{% translate "Renters" %}</span></div>
-    <div class="card stat"><b>{{ counts.admins|num }}</b><span>{% translate "Administrators" %}</span></div>
-    <div class="card stat"><b>{{ counts.unverified|num }}</b><span>{% translate "Email not verified" %}</span></div>
-    <div class="card stat"><b>{{ counts.suspended|num }}</b><span>{% translate "Suspended" %}</span></div>
+    <div class="card stat"><b>{{ p.total|num }}</b><span>{% translate "Total Providers" %}</span></div>
+    <div class="card stat"><b>{{ r.total|num }}</b><span>{% translate "Total Renters" %}</span></div>
+    <div class="card stat"><b>{{ p.waiting|num }}</b><span>{% translate "Pending Provider Applications" %}</span></div>
+    <div class="card stat"><b>{{ r.waiting|num }}</b><span>{% translate "Pending Renter Applications" %}</span></div>
+    <div class="card stat"><b>{{ p.approved|num }}</b><span>{% translate "Approved Providers" %}</span></div>
+    <div class="card stat"><b>{{ r.approved|num }}</b><span>{% translate "Approved Renters" %}</span></div>
+  </div>
+  {% endwith %}
+  <div class="row">
+    <a class="btn" href="{% url 'workspace:admin' 'providers' %}">{% translate "Provider Verification" %}</a>
+    <a class="btn ghost" href="{% url 'workspace:admin' 'renters' %}">{% translate "Renter Verification" %}</a>
+  </div>
+  <div class="card pad">
+    <h2>{% translate "Recent verification activity" %}</h2>
+    {% if activity %}
+    <ol class="activity">
+      {% for e in activity %}
+      <li class="k-verification"><i aria-hidden="true"></i>
+        <div><a href="{% url 'companies:detail' e.company_id %}">{{ e.company.name }}</a>
+          <small>{{ e.company.user.get_role_display }} · {{ e.get_status_display }}{% if e.note %} · {% translate e.note %}{% endif %}</small></div>
+        <small class="at">{{ e.at|date:"j M Y" }}</small>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="empty">{% translate "No verification activity yet" %}</p>{% endif %}
   </div>
   <div class="card pad">
     <h2>{% translate "Recent sign-ups" %}</h2>
     {% if recent_users %}
     <div class="scroll">
       <table>
-        <thead><tr><th>{% translate "Your name" %}</th><th>{% translate "Email" %}</th><th>{% translate "Role" %}</th><th>{% translate "Email" %} ✓</th><th>{% translate "Joined" %}</th></tr></thead>
+        <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Email" %}</th><th>{% translate "Role" %}</th><th>{% translate "Company" %}</th><th>{% translate "Joined" %}</th></tr></thead>
         <tbody>
           {% for u in recent_users %}
           <tr>
-            <td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.get_role_display }}</td>
-            <td>{% if u.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }} {% if u.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</td>
+            <td>{{ u.get_role_display }}</td>
+            <td>{% if u.company %}<a href="{% url 'companies:detail' u.company.pk %}">{{ u.company.name }}</a> <span class="badge {{ u.company.badge }}">{{ u.company.get_status_display }}</span>{% else %}<span class="muted">{% translate "No company details yet" %}</span>{% endif %}</td>
             <td>{{ u.date_joined|date:"j M Y" }}</td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+    <p><a href="{% url 'workspace:admin' 'users' %}">{% translate "All users" %} →</a></p>
     {% else %}<p class="empty">{% translate "No accounts yet" %}</p>{% endif %}
-    <p class="muted note">{% translate "Company verification queues arrive in Phase 2." %}</p>
   </div>
 {% else %}
+  {% url 'workspace:'|add:space user.is_provider|yesno:"company-profile,profile" as profile_url %}
+  {% if not company.is_verified %}
+  <div class="banner verify" role="note">
+    <b>{% if not company or company.status == "unverified" %}{% translate "Your company is not verified" %}{% elif company.status == "pending" or company.status == "under_review" %}{% translate "Verification in progress" %}{% elif company.status == "rejected" %}{% translate "Verification was rejected" %}{% else %}{% translate "Additional information requested" %}{% endif %}</b>
+    <p>{% if user.is_provider %}{% translate "Listings can be saved but are published only after your company is verified. Rental agreements also need verification." %}{% else %}{% translate "You can browse and send requests. Accepting a rental agreement needs a verified company." %}{% endif %}
+      {% translate "Verification confirms who each company is before machines and agreements change hands." %}</p>
+    <a class="btn sm" href="{{ profile_url }}">{% translate "Go to verification" %}</a>
+  </div>
+  {% endif %}
   <div class="card pad">
     <h2>{% translate "Account checklist" %}</h2>
     <ul class="checks">
@@ -43,7 +75,14 @@
         {% if user.phone_verified %}✓{% else %}○{% endif %} {% translate "Phone number verified" %}
         {% if not user.phone_verified and sms_enabled %} · <a href="{% url 'accounts:verify' %}">{% translate "Verify now" %}</a>{% endif %}
       </li>
-      <li>○ {% translate "Company details and verification documents" %} <span class="tag">{% blocktranslate with phase=2|num %}Phase {{ phase }}{% endblocktranslate %}</span></li>
+      <li class="{% if company %}ok{% endif %}">
+        {% if company %}✓{% else %}○{% endif %} {% translate "Company details added" %}
+        {% if not company %} · <a href="{{ profile_url }}">{% translate "Add now" %}</a>{% endif %}
+      </li>
+      <li class="{% if company.is_verified %}ok{% endif %}">
+        {% if company.is_verified %}✓{% else %}○{% endif %} {% translate "Company verified" %}
+        {% if company %} <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span>{% endif %}
+      </li>
     </ul>
   </div>
   <div class="grid">

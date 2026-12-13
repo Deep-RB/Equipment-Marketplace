@@ -1,0 +1,156 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block page_title %}{{ company.name }}{% endblock %}
+{% block heading %}{{ company.name }}{% endblock %}
+{% block workspace %}
+<div class="stack details">
+  <div class="row between"><a href="{{ back }}">← {{ item.label }}</a>
+    <div class="row"><a class="btn ghost sm" href="{% url 'panel:user' company.user_id %}">{% translate "Account" %}</a><a class="btn ghost sm" href="{% url 'panel:company_form' company.user_id %}">{% translate "Edit company details" %}</a></div></div>
+  <p class="row">
+    <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span>
+    <span class="muted">{{ company.user.get_role_display }}
+      {% if company.submitted_at %} · {% translate "Submitted" %} {{ company.submitted_at|date:"j M Y" }}{% endif %}
+      {% if company.reviewed_at %} · {% translate "Last reviewed" %} {{ company.reviewed_at|date:"j M Y" }}{% endif %}</span>
+  </p>
+  {% if company.review_note %}<p class="banner">{% if company.status == "info_requested" %}{% translate "Information requested" %}{% else %}{% translate "Reason" %}{% endif %}: {{ company.review_note }}</p>{% endif %}
+
+  <div class="card pad stack">
+    <section>
+      <h2>{% translate "Business information" %}</h2>
+      <dl>
+        <div><dt>{% translate "Registered Company Name" %}</dt><dd>{{ company.name }}</dd></div>
+        <div><dt>{% translate "Industry" %}</dt><dd>{{ company.industry.label }}</dd></div>
+        <div><dt>{% translate "Business category" %}</dt><dd>{{ company.business_category|default:"—" }}</dd></div>
+        <div><dt>{% translate "Year established" %}</dt><dd>{{ company.founded|default:"—" }}</dd></div>
+        <div><dt>{% translate "Industrial specializations" %}</dt><dd>{{ company.specializations|default:"—" }}</dd></div>
+        <div><dt>{% translate "Company Description" %}</dt><dd>{{ company.description|default:"—"|linebreaksbr }}</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>{% translate "Contact information" %}</h2>
+      <dl>
+        <div><dt>{% translate "Contact Person" %}</dt><dd>{{ company.contact }}</dd></div>
+        <div><dt>{% translate "Company Email" %}</dt><dd>{{ company.email }}</dd></div>
+        <div><dt>{% translate "Phone Number" %}</dt><dd>{{ company.phone }}</dd></div>
+        <div><dt>{% translate "Website" %}</dt><dd>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer nofollow">{{ company.website }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>{% translate "Company Address" %}</dt><dd>{{ company.address }}{% if company.location %}, {{ company.location }}{% endif %}</dd></div>
+        <div><dt>{% translate "Account" %}</dt><dd>{{ company.user.name }} · {{ company.user.email }}
+          {% if company.user.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}
+          {% if not company.user.is_active %}<span class="badge bad">{% translate "Suspended" %}</span>{% endif %}</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>{% translate "Registration details" %}</h2>
+      <dl>
+        <div><dt>{% translate "Company Registration Number" %}</dt><dd>{{ company.reg_no }}</dd></div>
+        <div><dt>{% translate "Trade License Number" %}</dt><dd>{{ company.license_no|default:"—" }}</dd></div>
+        <div><dt>{% translate "CAAB Number" %}</dt><dd>{% if company.caab_applicable == "yes" %}{{ company.caab_no }}{% else %}{% translate "Declared not applicable" %}{% endif %}</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="card pad stack" aria-labelledby="docs-title">
+    <h2 id="docs-title">{% translate "Submitted documents" %}</h2>
+    <ul class="checks">
+      {% for type, label, ok in required_docs %}<li class="{% if ok %}ok{% endif %}">{% if ok %}✓{% else %}○{% endif %} {{ label }}</li>{% endfor %}
+    </ul>
+    {% if documents %}
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+        <tbody>
+        {% for d in documents %}
+          <tr>
+            <td>{{ d.get_doc_type_display }}{% if d.doc_type in required_types %} <small class="muted">· {% translate "required" %}</small>{% endif %}</td>
+            <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a>
+              <br><small class="muted">{{ d.uploaded_at|date:"j M Y" }} · {{ d.size|filesizeformat }} · <a href="{% url 'companies:document' d.pk %}?download=1">{% translate "Download" %}</a></small></td>
+            <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
+            <td>
+              {% if company.status == "under_review" %}
+              <div class="row nowrap">
+                {% if d.review != "accepted" %}
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="doc_accept"><input type="hidden" name="document" value="{{ d.pk }}">
+                  <button type="submit" class="btn ghost sm">{% translate "Accept" %}</button></form>
+                {% endif %}
+                {% if d.review != "rejected" %}
+                <details class="inline-form doc-reject">
+                  <summary class="btn ghost sm danger-text">{% translate "Reject" %}</summary>
+                  <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="doc_reject"><input type="hidden" name="document" value="{{ d.pk }}">
+                    <label><span>{% translate "Reason for rejecting this document" %}</span><textarea name="note" rows="2" required maxlength="2000"></textarea></label>
+                    <div><button type="submit" class="btn sm danger">{% translate "Reject document" %}</button></div>
+                  </form>
+                </details>
+                {% endif %}
+              </div>
+              {% endif %}
+              <form method="post">{% csrf_token %}<input type="hidden" name="action" value="doc_delete"><input type="hidden" name="document" value="{{ d.pk }}">
+                <button type="submit" class="btn ghost sm danger-text" data-confirm="{% translate 'Remove this file?' %}">{% translate "Remove" %}</button></form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if company.status == "pending" %}<p class="muted note">{% translate "Start the review to accept or reject single documents." %}</p>{% endif %}
+    {% else %}<p class="empty">{% translate "No documents uploaded" %}</p>{% endif %}
+    <details class="inline-form">
+      <summary class="btn ghost sm">+ {% translate "Upload a document for the company" %}</summary>
+      <form method="post" enctype="multipart/form-data" class="stack">{% csrf_token %}<input type="hidden" name="action" value="doc_upload">
+        <div class="fields two">
+          {% include "partials/field.html" with field=upload.doc_type %}
+          {% include "partials/field.html" with field=upload.file %}
+        </div>
+        <div><button type="submit" class="btn ghost">{% translate "Upload file" %}</button></div>
+      </form>
+    </details>
+  </section>
+
+  {% if decidable %}
+  <section class="card pad stack" aria-labelledby="decision-title">
+    <h2 id="decision-title">{% translate "Decision" %}</h2>
+    <p class="muted note">{% translate "Checks are manual. MAKRON is not connected to any government registry." %}</p>
+
+    {% if company.status == "pending" %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="review">
+      <button type="submit" class="btn ghost">{% translate "Mark Under Review" %}</button></form>
+    {% endif %}
+
+    {% if company.status == "pending" or company.status == "under_review" %}
+    <form method="post" class="stack">
+      {% csrf_token %}<input type="hidden" name="action" value="approve">
+      <fieldset class="checks-box">
+        <legend>{% translate "Verification checklist" %}</legend>
+        {% for key, label in checklist %}
+        <label class="check"><input type="checkbox" name="checks" value="{{ key }}" required><span>{{ label }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <label><span>{% translate "Admin note (optional)" %}</span><textarea name="note" rows="2" maxlength="2000"></textarea></label>
+      <div><button type="submit" class="btn">{% translate "Approve" %}</button></div>
+    </form>
+
+    <details class="inline-form">
+      <summary class="btn ghost">{% translate "Request Additional Information" %}</summary>
+      <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="info">
+        <label><span>{% translate "Which information is needed?" %}</span><textarea name="note" rows="3" required maxlength="2000"></textarea></label>
+        <div><button type="submit" class="btn">{% translate "Send request" %}</button></div>
+      </form>
+    </details>
+    {% endif %}
+
+    <details class="inline-form">
+      <summary class="btn ghost danger-text">{% if company.status == "verified" %}{% translate "Revoke" %}{% else %}{% translate "Reject" %}{% endif %}</summary>
+      <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="reject">
+        <label><span>{% if company.status == "verified" %}{% translate "Reason for removing verification" %}{% else %}{% translate "Reason for rejection" %}{% endif %} · {% translate "shared with the company" %}</span><textarea name="note" rows="3" required maxlength="2000"></textarea></label>
+        <div><button type="submit" class="btn danger">{% if company.status == "verified" %}{% translate "Remove verification" %}{% else %}{% translate "Reject request" %}{% endif %}</button></div>
+      </form>
+    </details>
+    <p class="muted note">{% translate "The company gets an email about each decision." %}</p>
+  </section>
+  {% endif %}
+
+  <section class="card pad">
+    {% include "companies/_history.html" with show_actor=True %}
+    {% if not events %}<p class="empty">{% translate "No history yet" %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
