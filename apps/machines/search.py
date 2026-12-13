@@ -1,5 +1,6 @@
 """Marketplace search: the prototype's filters and sort orders, done in the database."""
-from django.db.models import Case, Exists, IntegerField, OuterRef, Q, Value, When
+from django.db.models import Case, Exists, F, IntegerField, OuterRef, Q, Value, When
+from django.db.models.functions import Coalesce
 
 from .forms import to_paisa
 from .models import Block, Machine, MachinePhoto
@@ -10,7 +11,7 @@ TEXT_FIELDS = ["name", "brand", "model_no", "category__name", "category__name_bn
 
 
 def base():
-    return (Machine.objects.listed().with_day_price()
+    return (Machine.objects.listed().with_day_price().with_rating()
             .select_related("category__industry", "company__user").prefetch_related("photos"))
 
 
@@ -61,13 +62,16 @@ def order(queryset, sort):
         return queryset.order_by(no_price_last, "-day_price", "-created_at")
     if sort == "recent":
         return queryset.order_by("-created_at", "-pk")
-    # Recommended (as in the prototype): available first, then machines with a
-    # photo, then those open to both rental and partnership, newest first.
+    if sort == "rating":
+        return queryset.order_by(F("rating_avg").desc(nulls_last=True), "-review_count", "-created_at", "-pk")
+    # Recommended (as in the prototype): available first, then the renters' rating
+    # (up to 5 points), a photo, open to both rental and partnership, newest first.
     points = (Case(When(availability="available", then=Value(20)), When(availability="limited", then=Value(10)),
                    default=Value(0), output_field=IntegerField())
               + Case(When(Q(stock_photo__gt="") | Q(has_photo=True), then=Value(2)), default=Value(0),
                      output_field=IntegerField())
               + Case(When(fixed_on=True, partner_on=True, then=Value(1)), default=Value(0),
-                     output_field=IntegerField()))
+                     output_field=IntegerField())
+              + Coalesce(F("rating_avg"), Value(0.0)))
     return (queryset.alias(has_photo=Exists(MachinePhoto.objects.filter(machine=OuterRef("pk"))))
             .alias(rank=points).order_by("-rank", "-created_at", "-pk"))

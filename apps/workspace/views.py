@@ -2,13 +2,19 @@ from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 
-from apps.accounts.models import User
 from apps.accounts.sms import sms_enabled
 from apps.accounts.views import settings_section
 from apps.companies import review
 from apps.companies.views import company_of, profile_section
 from apps.machines import market, views as machines
-from apps.machines.models import Machine
+from apps.rentals import services as rental_services
+from apps.rentals import views as rentals
+from apps.partnerships import views as partnerships
+from apps.finance import views as finance
+from apps.analytics import stats as analytics_stats, views as analytics
+from apps.notifications.views import notifications_section
+from apps.assistant.views import admin_chat
+from apps.trust import views as trust
 from apps.machines import review as machine_review
 from apps.panel import views as panel
 
@@ -31,16 +37,17 @@ def overview(request, ctx):
     ctx["sms_enabled"] = sms_enabled()
     if user.is_platform_admin:
         ctx.update(review.overview_data())
-        ctx["machine_stats"] = machine_review.admin_stats()
-        ctx["recent_users"] = User.objects.exclude(role=User.Role.ADMIN).select_related("company") \
-            .order_by("-date_joined")[:8]
     else:
         ctx["company"] = company_of(user)
+        ctx["rental_stats"] = rental_services.overview(ctx["company"], user.is_provider)
+        ctx["partner_stats"] = partnerships.overview(ctx["company"], user.is_provider)
+        ctx["activity"] = analytics_stats.activity(user)
+        ctx["uses_charts"] = True
         if user.is_provider:
             ctx["machine_stats"] = machines.provider_stats(ctx["company"])
+            ctx["dash"] = analytics.provider_dashboard(ctx["company"])
         else:
-            ctx["saved_count"] = user.saved_machines.filter(machine__in=Machine.objects.listed()).count()
-            ctx["suggested"] = market.suggested(ctx["company"])
+            ctx["dash"] = analytics.renter_dashboard(user, ctx["company"])
     return render(request, "workspace/overview.html", ctx)
 
 
@@ -59,7 +66,7 @@ HANDLERS = {
     ("admin", "overview"): overview,
     ("owner", "settings"): account_settings,
     ("sme", "settings"): account_settings,
-    ("admin", "settings"): account_settings,
+    ("admin", "settings"): panel.settings_section,
     ("owner", "company-profile"): profile_section,
     ("sme", "profile"): profile_section,
     ("admin", "providers"): review.provider_queue,
@@ -68,13 +75,38 @@ HANDLERS = {
     ("admin", "users"): review.users_section,
     ("admin", "categories"): panel.catalog_section,
     ("admin", "machines"): machine_review.machines_section,
+    ("owner", "requests"): rentals.owner_requests,
+    ("owner", "active"): rentals.active_rentals,
+    ("sme", "requests"): partnerships.my_requests,
+    ("owner", "proposals"): partnerships.owner_proposals,
+    ("sme", "proposals"): partnerships.sme_proposals,
+    ("sme", "active"): rentals.active_rentals,
+    ("admin", "requests"): rentals.admin_requests,
     ("owner", "equipment"): machines.my_equipment,
     ("owner", "add-equipment"): machines.add_equipment,
     ("owner", "maintenance"): machines.maintenance_section,
     ("sme", "explore"): market.explore_section,
     ("sme", "saved"): market.saved_section,
     ("admin", "content"): panel.content_section,
-    ("admin", "platform"): panel.platform_section,
+    ("owner", "payments"): finance.payments_section,
+    ("sme", "payments"): finance.payments_section,
+    ("owner", "agreements"): finance.agreements_section,
+    ("sme", "agreements"): finance.agreements_section,
+    ("admin", "agreements"): finance.admin_agreements,
+    ("admin", "payments"): finance.admin_payments,
+    ("owner", "earnings"): finance.earnings_section,
+    ("owner", "depreciation"): finance.depreciation_section,
+    ("owner", "utilization"): analytics.utilization_section,
+    ("owner", "analytics"): analytics.analytics_section,
+    ("admin", "analytics"): analytics.admin_analytics,
+    ("owner", "notifications"): notifications_section,
+    ("sme", "notifications"): notifications_section,
+    ("admin", "notifications"): notifications_section,
+    ("owner", "reviews"): trust.reviews_section,
+    ("sme", "reviews"): trust.reviews_section,
+    ("admin", "reviews"): trust.admin_reviews,
+    ("admin", "disputes"): trust.admin_disputes,
+    ("admin", "chat"): admin_chat,
 }
 
 

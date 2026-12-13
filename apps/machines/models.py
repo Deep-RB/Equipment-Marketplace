@@ -45,6 +45,21 @@ class MachineQuerySet(models.QuerySet):
             When(rate_unit="month", then=F("rate") / 30),
             default=Value(None), output_field=models.BigIntegerField()))
 
+    def with_rating(self):
+        """Adds rating_avg and review_count: what renters said in visible reviews
+        (Phase 9; subqueries, so other joins cannot multiply them)."""
+        from django.apps import apps
+        from django.db.models import Avg, Count, IntegerField, OuterRef, Subquery
+        from django.db.models.functions import Coalesce
+
+        reviews = apps.get_model("trust", "Review").objects.filter(
+            machine=OuterRef("pk"), hidden=False, by_provider=False).order_by().values("machine")
+        return self.annotate(
+            rating_avg=Subquery(reviews.annotate(a=Avg("rating")).values("a")[:1],
+                                output_field=models.FloatField()),
+            review_count=Coalesce(Subquery(reviews.annotate(n=Count("pk")).values("n")[:1],
+                                           output_field=IntegerField()), 0))
+
 
 class Machine(models.Model):
     class Condition(models.TextChoices):
@@ -142,6 +157,7 @@ class Machine(models.Model):
     is_removed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    terms_updated_at = models.DateTimeField(null=True, blank=True)  # Adjust Terms on Asset Utilization
 
     objects = MachineQuerySet.as_manager()
 
@@ -170,6 +186,12 @@ class Machine(models.Model):
         if not self.fixed_on or not self.rate:
             return None
         return {"day": self.rate, "hour": self.rate * 8, "month": self.rate // 30}.get(self.rate_unit)
+
+    @property
+    def rating(self):
+        """The renters' average to one decimal (half up), when annotated by with_rating()."""
+        average = getattr(self, "rating_avg", None)
+        return None if average is None else int(average * 10 + 0.5) / 10
 
     @property
     def unit_word(self):

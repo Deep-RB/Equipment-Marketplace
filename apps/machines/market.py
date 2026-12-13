@@ -27,17 +27,6 @@ def saved_ids(user):
     return set()
 
 
-def suggested(company, limit=3):
-    """A few listed machines for a renter's overview, from their own industry first."""
-    ranked = order(base(), "recommended")
-    if company and company.industry_id:
-        same = list(ranked.filter(category__industry=company.industry_id)[:limit])
-        if len(same) >= limit:
-            return same
-        return same + list(ranked.exclude(pk__in=[m.pk for m in same])[:limit - len(same)])
-    return list(ranked[:limit])
-
-
 def home_machines(limit=6):
     """Listed machines for the home page."""
     return list(order(base(), "recommended")[:limit])
@@ -83,10 +72,12 @@ def machine_detail(request, pk):
     owner = user.is_authenticated and machine.company.user_id == user.pk
     if not (admin or (owner and not machine.is_removed) or machine.is_listed):
         raise Http404
-    more = (Machine.objects.listed().with_day_price().filter(company=machine.company).exclude(pk=machine.pk)
+    more = (Machine.objects.listed().with_day_price().with_rating().filter(company=machine.company).exclude(pk=machine.pk)
             .select_related("category__industry", "company__user").prefetch_related("photos")[:3])
     saved = saved_ids(user)
-    ctx = {"machine": machine, "owner": owner, "admin": admin, "more": more, "uses_calendar": True,
+    from apps.trust.views import machine_context  # reviews build on machines
+    ctx = {**machine_context(request, machine), "machine": machine, "owner": owner, "admin": admin, "more": more,
+           "uses_calendar": True,
            "events": calendar_events(machine), "records": machine.maintenance.all()[:10],
            "saved": machine.pk in saved, "saved_ids": saved,
            "renter": user.is_authenticated and user.is_renter}

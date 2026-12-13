@@ -1,16 +1,22 @@
 """The administrator's side: verification queues, the review page, the lists of
 all companies and all users (DataTables, server-side)."""
+import json
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, Q
+from django.core.paginator import Paginator
+from django.db.models import Count, Prefetch, Q
 from django.http import Http404, JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
-from django.utils.html import format_html
+from django.utils.html import escape, format_html
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.safestring import SafeData
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.accounts.models import User
@@ -19,7 +25,7 @@ from apps.workspace.shell import context_for, workspace_view, wrong_role
 
 from . import services
 from .forms import DocumentForm
-from .models import CHECKS, Company, Document
+from .models import CHECKS, Company, Document, Event
 
 S = Company.Status
 BUCKETS = {
@@ -35,6 +41,38 @@ def _day(value):
 
 def _badge(label, kind):
     return format_html('<span class="badge {}">{}</span>', kind, label)
+
+
+ROLE_WORDS = {User.Role.PROVIDER: _lazy("Provider"), User.Role.RENTER: _lazy("Renter"),
+              User.Role.ADMIN: _lazy("Administrator")}
+
+
+def check_labels():
+    return {key: str(label) for key, label in CHECKS.items()}
+
+
+def status_label(company):
+    """As the prototype shows it: Verified reads "Approved", Unverified "Not submitted"."""
+    return company.get_status_display()
+
+
+def actions(company):
+    """The prototype's row buttons: View Details, and while it waits Approve,
+    Request Additional Information and Reject (Revoke once approved). Each
+    decision opens a confirm dialog (companies/_dialogs.html)."""
+    url = reverse("companies:detail", args=[company.pk])
+    data = format_html('data-url="{}" data-name="{}" data-status="{}"', url, company.name, status_label(company))
+    parts = [format_html('<a class="btn ghost sm" href="{}">{}</a>', url, _("View Details"))]
+    if company.status in (S.PENDING, S.UNDER_REVIEW):
+        parts.append(format_html('<button type="button" class="btn sm" data-dialog="approve" {} data-checks="{}">{}</button>',
+                                 data, json.dumps(company.checklist()), _("Approve")))
+        parts.append(format_html('<button type="button" class="btn ghost sm" data-dialog="info" {}>{}</button>',
+                                 data, _("Request Additional Information")))
+    if company.status in (*Company.WAITING, S.VERIFIED):
+        verified = company.status == S.VERIFIED
+        parts.append(format_html('<button type="button" class="btn ghost sm danger-text" data-dialog="reject" {} data-verified="{}">{}</button>',
+                                 data, "1" if verified else "0", _("Revoke") if verified else _("Reject")))
+    return format_html('<div class="row nowrap">{}</div>', format_html("".join(["{}"] * len(parts)), *parts))
 
 
 # ---------- pages ----------
@@ -64,7 +102,7 @@ def queue(role):
         rows = Company.objects.filter(user__role=role).values("status").annotate(n=Count("id"))
         by_status = {r["status"]: r["n"] for r in rows}
         counts = {key: sum(by_status.get(s, 0) for s in statuses) for key, statuses in BUCKETS.items()}
-        ctx.update(role=role, tab=tab, counts=counts, uses_datatables=True,
+        ctx.update(role=role, tab=tab, counts=counts, uses_datatables=True, check_labels=check_labels(),
                    source=f"{reverse('companies:data')}?role={role}&bucket={tab}")
         return render(request, "companies/queue.html", ctx)
     return view
@@ -74,22 +112,41 @@ provider_queue = queue(User.Role.PROVIDER)
 renter_queue = queue(User.Role.RENTER)
 
 
+# The prototype's status menu on All companies.
+COMPANY_FILTERS = {
+    "queue": (_lazy("Waiting for a decision"), (S.PENDING, S.UNDER_REVIEW)),
+    "all": (_lazy("All companies"), None),
+    "verified": (S.VERIFIED.label, (S.VERIFIED,)),
+    "rejected": (S.REJECTED.label, (S.REJECTED,)),
+    "unverified": (S.UNVERIFIED.label, (S.UNVERIFIED,)),
+}
+
+
 def all_companies(request, ctx):
-    rows = Company.objects.values("status").annotate(n=Count("id"))
-    by_status = {r["status"]: r["n"] for r in rows}
-    ctx.update(statuses=[(value, label, by_status.get(value, 0)) for value, label in S.choices],
-               uses_datatables=True, uses_select2=True)
+    """/admin/companies/: as in the prototype, counts, one status menu and a
+    card per company that opens to review it in place."""
+    f = request.GET.get("f") if request.GET.get("f") in COMPANY_FILTERS else "queue"
+    by_status = dict(Company.objects.values_list("status").annotate(n=Count("id")))
+    companies = Company.objects.select_related("user", "industry").prefetch_related(
+        "documents", Prefetch("events", queryset=Event.objects.select_related("actor"))).order_by("-submitted_at", "name")
+    statuses = COMPANY_FILTERS[f][1]
+    if statuses:
+        companies = companies.filter(status__in=statuses)
+    page = Paginator(companies, 20).get_page(request.GET.get("page"))
+    try:
+        opened = int(request.GET.get("open", 0))
+    except ValueError:
+        opened = 0
+    ctx.update(
+        stats=[(S(s).label, by_status.get(s, 0)) for s in (S.PENDING, S.UNDER_REVIEW, S.VERIFIED, S.REJECTED)],
+        filters=[(key, label) for key, (label, _s) in COMPANY_FILTERS.items()], f=f, page=page, open=opened,
+        back=f"{request.path}?f={f}&page={page.number}", check_labels=check_labels(),
+    )
     return render(request, "companies/list.html", ctx)
 
 
 def users_section(request, ctx):
-    ctx.update(counts=User.objects.aggregate(
-        providers=Count("id", filter=Q(role=User.Role.PROVIDER)),
-        renters=Count("id", filter=Q(role=User.Role.RENTER)),
-        admins=Count("id", filter=Q(role=User.Role.ADMIN)),
-        unverified=Count("id", filter=Q(email_verified_at__isnull=True)),
-        suspended=Count("id", filter=Q(is_active=False)),
-    ), roles=User.Role.choices, uses_datatables=True, uses_select2=True)
+    ctx.update(uses_datatables=True)
     return render(request, "companies/users.html", ctx)
 
 
@@ -141,6 +198,9 @@ def company_detail(request, pk):
             if action in ("approve", "info", "reject"):
                 company.refresh_from_db()
                 services.notify(request, company)
+        back = request.POST.get("next", "")
+        if back.startswith("/admin/") and url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}):
+            return redirect(back)
         return redirect("companies:detail", pk=company.pk)
 
     labels = dict(Document.Type.choices)
@@ -212,8 +272,11 @@ def _datatable(request, queryset, columns, search_fields, row):
         draw = int(request.GET.get("draw", 0))
     except ValueError:
         draw = 0
-    return JsonResponse({"draw": draw, "recordsTotal": total, "recordsFiltered": filtered,
-                         "data": [row(obj) for obj in queryset[start:start + length]]})
+    # DataTables puts each cell in the page as HTML: escape plain text (names,
+    # emails…), keep what row() built with format_html.
+    data = [{key: value if isinstance(value, SafeData) else escape(value) for key, value in row(obj).items()}
+            for obj in queryset[start:start + length]]
+    return JsonResponse({"draw": draw, "recordsTotal": total, "recordsFiltered": filtered, "data": data})
 
 
 @workspace_view("admin", "companies")
@@ -229,22 +292,28 @@ def companies_data(request, ctx):
         queryset = queryset.filter(status=request.GET["status"])
 
     def row(c):
+        # Every column of the prototype's three queue tabs; each tab shows its own.
         url = reverse("companies:detail", args=[c.pk])
         return {
-            "company": format_html('<a href="{}"><b>{}</b></a><br><small class="muted">{}</small>', url, c.name, c.reg_no),
-            "role": str(c.user.get_role_display()),
-            "contact": format_html("{}<br><small class=\"muted\">{} · {}</small>", c.contact, c.phone, c.email),
+            "company": format_html("<b>{}</b>", c.name),
+            "contact": c.contact,
+            "email": c.email,
+            "phone": c.phone,
             "location": c.location or "—",
-            "industry": format_html("{}<br><small class=\"muted\">{}</small>", c.industry.label, c.business_category),
+            "category": c.business_category or c.industry.label,
+            "registration": format_html("<small>{}<br>{}</small>", c.reg_no, c.license_no),
             "submitted": _day(c.submitted_at),
-            "reviewed": _day(c.reviewed_at),
-            "status": _badge(c.get_status_display(), c.badge),
-            "open": format_html('<a class="btn ghost sm" href="{}">{}</a>', url, _("View Details")),
+            "approved": _day(c.reviewed_at),
+            "status": _badge(status_label(c), c.badge),
+            "reason": c.review_note or "—",
+            "actions": actions(c),
+            "details": format_html('<a class="btn ghost sm" href="{}">{}</a>', url, _("View Details")),
         }
 
     return _datatable(request, queryset,
-                      {"company": "name", "role": "user__role", "contact": "contact", "location": "district",
-                       "industry": "industry__name", "submitted": "submitted_at", "reviewed": "reviewed_at", "status": "status"},
+                      {"company": "name", "contact": "contact", "email": "email", "phone": "phone", "location": "district",
+                       "category": "business_category", "submitted": "submitted_at", "approved": "reviewed_at",
+                       "status": "status"},
                       ["name", "reg_no", "license_no", "contact", "email", "phone", "district", "city", "user__email"],
                       row)
 
@@ -255,8 +324,6 @@ def users_data(request, ctx):
     queryset = User.objects.select_related("company")
     if request.GET.get("role") in User.Role.values:
         queryset = queryset.filter(role=request.GET["role"])
-    if request.GET.get("account") in ("active", "suspended"):
-        queryset = queryset.filter(is_active=request.GET["account"] == "active")
     token = get_token(request)
     back = reverse("workspace:admin", args=["users"])
 
@@ -270,22 +337,19 @@ def users_data(request, ctx):
             action = format_html(
                 '<form method="post" action="{}"><input type="hidden" name="csrfmiddlewaretoken" value="{}">'
                 '<input type="hidden" name="next" value="{}">'
-                '<button class="btn ghost sm{}" data-confirm="{}">{}</button></form>',
-                reverse("companies:user_active", args=[u.pk]), token, back,
-                "" if not u.is_active else " danger-text", question, label)
+                '<button class="btn ghost sm" data-confirm="{}">{}</button></form>',
+                reverse("companies:user_active", args=[u.pk]), token, back, question, label)
         return {
-            "name": format_html('<a href="{}"><b>{}</b></a>{}', reverse("panel:user", args=[u.pk]), u.name,
-                                format_html(' <span class="tag">{}</span>', _("Demo")) if u.is_demo else ""),
-            "email": format_html("{}<br>{}", u.email, _badge(_("Verified"), "ok") if u.email_verified else _badge(_("Not verified"), "mid")),
-            "role": str(u.get_role_display()),
-            "company": format_html('<a href="{}">{}</a>', reverse("companies:detail", args=[company.pk]), company.name) if company else "—",
-            "joined": _day(u.date_joined),
-            "account": _badge(_("Active"), "ok") if u.is_active else _badge(_("Suspended"), "bad"),
+            "name": format_html('<a href="{}">{}</a>', reverse("panel:user", args=[u.pk]), u.name),
+            "email": u.email,
+            "role": str(ROLE_WORDS[u.role]),
+            "company": company.name if company else "—",
+            "account": str(_("Active") if u.is_active else _("Suspended")),
             "action": action,
         }
 
     return _datatable(request, queryset,
                       {"name": "name", "email": "email", "role": "role", "company": "company__name",
-                       "joined": "date_joined", "account": "is_active"},
+                       "account": "is_active"},
                       ["name", "email", "phone", "company__name"],
                       row)

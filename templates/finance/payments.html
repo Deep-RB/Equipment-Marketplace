@@ -1,0 +1,51 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Payments (makron/web/src/dash.tsx: Payments). The forms post to the request page, which does the work. #}
+{% block workspace %}
+<div class="stack">
+  {% if DEMO_MODE %}<p class="banner">{% translate "DEMO PAYMENT — No real money will be charged." %}</p>{% endif %}
+  <div class="stats">
+    <div class="card stat"><b>{{ paid|money }}</b><span>{% if DEMO_MODE %}{% translate "Paid (demo)" %}{% else %}{% translate "Paid" %}{% endif %}</span></div>
+    <div class="card stat"><b>{{ due|money }}</b><span>{% translate "Due now" %}</span></div>
+    <div class="card stat"><b>{{ scheduled|money }}</b><span>{% translate "Due after work" %}</span></div>
+  </div>
+  {% if payments %}
+  <div class="card pad">
+    <table class="dt-client" id="payments">
+      <thead><tr><th>{% translate "Request" %}</th><th>{% translate "Type" %}</th><th>{% translate "Amount" %}</th><th>{% translate "Status" %}</th><th>{% translate "Reference" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>
+      {% for p in payments %}
+        <tr>
+          <td data-order="{{ p.rental_id }}"><a href="{{ p.rental.get_absolute_url }}">{{ p.rental.code }}</a><br><small class="muted">{{ p.rental.machine.name }}</small></td>
+          <td>{{ p.get_kind_display }}</td>
+          <td data-order="{{ p.amount }}">{{ p.amount|money }}</td>
+          <td><span class="badge {{ p.badge }}">{{ p.get_state_display }}</span>{% if p.paid_at %}<br><small class="muted">{{ p.paid_at|date:"j M Y"|num }}</small>{% endif %}</td>
+          <td>{% if p.reference %}{{ p.reference }}{% elif p.method %}{% translate p.method %}{% else %}—{% endif %}</td>
+          <td>
+            {% if p.state == "paid" %}<a class="btn ghost sm" href="{% url 'finance:receipt' p.pk %}">{% translate "Download receipt" %}</a>
+            {% elif p.state == "due" and is_provider %}
+            <details class="inline-form ask"><summary class="btn ghost sm">{% translate "Confirm payment received" %}</summary>
+              <form method="post" action="{{ p.rental.get_absolute_url }}" class="row">{% csrf_token %}<input type="hidden" name="action" value="receive"><input type="hidden" name="payment" value="{{ p.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <select name="method" aria-label="{% translate 'Method' %}">{% for m in methods %}<option value="{{ m }}">{% translate m %}</option>{% endfor %}</select>
+                <input name="reference" maxlength="60" placeholder="{% translate 'Reference (optional)' %}" aria-label="{% translate 'Reference (optional)' %}">
+                <button type="submit" class="btn sm">{% translate "Confirm" %}</button></form>
+            </details>
+            {% elif p.state == "due" and DEMO_MODE %}
+            <details class="inline-form ask"><summary class="btn sm">{% translate "Pay (demo)" %}</summary>
+              <form method="post" action="{{ p.rental.get_absolute_url }}" class="row">{% csrf_token %}<input type="hidden" name="action" value="pay"><input type="hidden" name="payment" value="{{ p.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <select name="method" aria-label="{% translate 'Method' %}">{% for m in methods %}<option value="{{ m }}">{% translate "Demo" %} {% translate m %}</option>{% endfor %}</select>
+                <button type="submit" class="btn sm">{% translate "Record demo payment" %} {{ p.amount|money }}</button></form>
+            </details>
+            {% elif p.state == "due" %}<small class="muted">{% translate "Pay the provider directly; they confirm it here." %}</small>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card pad empty"><p>{% translate "No payments yet. They appear after both parties accept an agreement." %}</p></div>
+  {% endif %}
+</div>
+{% endblock %}

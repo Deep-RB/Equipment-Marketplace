@@ -133,11 +133,14 @@ class MachinePageTests(TestCase):
         self.client.force_login(self.company.user)
         self.assertEqual(self.client.get(self.url).status_code, 404)
 
-    def test_request_buttons_wait_for_later_phases(self):
+    def test_request_buttons_follow_the_access_models(self):
         self.client.force_login(make_user(User.Role.RENTER, email="r@example.com"))
         response = self.client.get(self.url)
-        self.assertContains(response, "Sending rental requests arrives in Phase 5.")
+        self.assertContains(response, reverse("rentals:rent", args=[self.machine.pk]))
         self.assertContains(response, "The owner has not opened this machine for production partnerships.")
+        self.assertNotContains(response, reverse("partnerships:propose", args=[self.machine.pk]))
+        Machine.objects.filter(pk=self.machine.pk).update(partner_on=True, share_model="either")
+        self.assertContains(self.client.get(self.url), reverse("partnerships:propose", args=[self.machine.pk]))
 
     def test_home_page_shows_listed_machines(self):
         response = self.client.get(reverse("core:home"))

@@ -1,5 +1,5 @@
-/* Machine pages: marketplace filters, photo gallery, availability calendar
-   (FullCalendar, loaded only on pages that show one) and the listing form. */
+/* Machine pages: marketplace filters, photo gallery and the listing form.
+   The availability calendar is set up by ui.js. */
 (function () {
   "use strict";
 
@@ -46,38 +46,4 @@
     });
   });
 
-  // Availability calendar.
-  function iso(date) {
-    var local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return local.toISOString().slice(0, 10);
-  }
-  function startCalendars() {
-    if (!window.FullCalendar) return;
-    document.querySelectorAll("[data-calendar]").forEach(function (el) {
-      var source = document.getElementById(el.getAttribute("data-events"));
-      var events = source ? JSON.parse(source.textContent) : [];
-      var startField = document.getElementById(el.getAttribute("data-select-start") || "");
-      var endField = document.getElementById(el.getAttribute("data-select-end") || "");
-      var calendar = new window.FullCalendar.Calendar(el, {
-        initialView: "dayGridMonth",
-        locale: { code: el.getAttribute("data-locale") || "en", buttonText: { today: el.getAttribute("data-today") || "Today" } },
-        headerToolbar: { left: "prev,next", center: "title", right: "today" },
-        height: "auto",
-        fixedWeekCount: false,
-        events: events,
-        eventDisplay: "block",
-        selectable: !!(startField && endField),
-        select: function (info) {
-          if (!startField || !endField) return;
-          var last = new Date(info.end.getTime() - 86400000); // FullCalendar's end is the day after
-          startField.value = iso(info.start);
-          endField.value = iso(last);
-          startField.focus();
-        }
-      });
-      calendar.render();
-    });
-  }
-  if (document.readyState === "complete") startCalendars();
-  else window.addEventListener("load", startCalendars);
 })();

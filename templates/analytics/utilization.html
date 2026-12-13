@@ -1,0 +1,62 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Asset Utilization (makron/web/src/owner.tsx: Utilization and AdjustTerms). #}
+{% block workspace %}
+{% if not rows %}
+<div class="card pad empty"><p>{% translate "You have not listed a machine yet" %}</p><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a></div>
+{% else %}
+<div class="stack">
+  <div class="banner notice" role="note"><b>{% translate "Utilization from bookings — no live machine monitoring is connected." %}</b> <span>{% translate "No sensors, telemetry or IoT devices are connected. Each machine's figure is its booked days (confirmed, active or completed rentals) over the last 90 days." %}</span></div>
+  <div class="stats">
+    <div class="card stat"><b>{{ average|num }}%</b><span>{% translate "Average utilization" %}</span></div>
+    <div class="card stat"><b>{{ highest.util|num }}%</b><span>{% translate "Highest utilization" %}: {{ highest_name }}</span></div>
+    <div class="card stat"><b>{{ idlest.idle|num }}% {% translate "idle" %}</b><span>{% translate "Most potential idle capacity" %}: {{ idlest_name }}</span></div>
+    <div class="card stat"><b>{{ rows|length|num }}</b><span>{% translate "Machines tracked" %}</span></div>
+  </div>
+  {% translate "Machine-by-machine utilization" as util_title %}
+  {% include "analytics/_util_chart.html" with rows=rows title=util_title %}
+  <div class="card pad stack">
+    <h2>{% translate "Utilization interpretation" %}</h2>
+    <p>{% if high %}{% translate "Higher utilization" %}: <b>{% for r in high %}{{ r.machine.name }} ({{ r.util|num }}%){% if not forloop.last %}, {% endif %}{% endfor %}</b>. {% translate "These machines are busy most of the time; keep rates firm and plan maintenance windows early." %}{% else %}{% translate "No machine is above 60% utilization." %}{% endif %}</p>
+    <p>{% if idle %}{% translate "Greater potential idle capacity" %}: <b>{% for r in idle %}{{ r.machine.name }} ({{ r.idle|num }}% {% translate "idle" %}){% if not forloop.last %}, {% endif %}{% endfor %}</b>. {% translate "Consider a lower daily rate, a shorter minimum period or opening a production partnership to attract more use." %}{% else %}{% translate "No machine is below 40% utilization." %}{% endif %}</p>
+    <p class="muted note">{% translate "Interpretation is generated from the percentages above using fixed thresholds (60% and 40%). It is not a forecast." %}</p>
+  </div>
+  <div class="card pad">
+    <h2>{% translate "Machine-by-machine breakdown" %}</h2>
+    <table class="dt-client" id="utilization">
+      <thead><tr><th>{% translate "Machine" %}</th><th>{% translate "Utilization" %}</th><th>{% translate "Potential idle share" %}</th><th>{% translate "Availability" %}</th><th>{% translate "Daily rental rate" %}</th><th>{% translate "Partnership" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>
+      {% for r in rows %}{% with machine=r.machine %}
+        <tr>
+          <td><span class="mcell">{% include "machines/_thumb.html" %}<a href="{{ machine.get_absolute_url }}">{{ machine.name }}</a></span></td>
+          <td data-order="{{ r.util }}"><b>{{ r.util|num }}%</b></td>
+          <td data-order="{{ r.idle }}">{{ r.idle|num }}%</td>
+          <td><span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span></td>
+          <td data-order="{{ machine.per_day|default:0 }}">{% if machine.per_day %}{{ machine.per_day|money }}{% else %}<small class="muted">{% translate "Not offered" %}</small>{% endif %}</td>
+          <td>{% if machine.partner_on %}{{ machine.share_display|num }}%{% else %}—{% endif %}</td>
+          <td><button type="button" class="btn ghost sm" data-dialog="terms-{{ machine.pk }}">{% translate "Adjust Terms" %}</button></td>
+        </tr>
+      {% endwith %}{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% for r in rows %}{% with machine=r.machine form=r.form %}
+<dialog class="dialog card" id="dlg-terms-{{ machine.pk }}" aria-labelledby="dlg-terms-{{ machine.pk }}-title"{% if failed == machine.pk %} data-open{% endif %}>
+  <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="machine" value="{{ machine.pk }}">
+    <div class="row between dialog-head"><h2 id="dlg-terms-{{ machine.pk }}-title">{% translate "Adjust Terms" %}: {{ machine.name }}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      {% include "partials/form_errors.html" %}
+      {% include "partials/field.html" with field=form.availability %}
+      {% if form.rate %}{% include "partials/field.html" with field=form.rate %}{% endif %}
+      {% include "partials/field.html" with field=form.min_days %}
+      {% include "partials/field.html" with field=form.partner_on %}
+      <div id="terms-share-{{ machine.pk }}">{% include "partials/field.html" with field=form.share_pct %}</div>
+      <p class="muted note">{% translate "The marketplace, request forms and this dashboard use the new terms right away." %}</p>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn">{% translate "Save terms" %}</button></div>
+    </div>
+  </form>
+</dialog>
+{% endwith %}{% endfor %}
+{% endif %}
+{% endblock %}

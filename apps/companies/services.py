@@ -11,6 +11,9 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop as N_
 
+from apps.notifications.services import Kind, admins, queue_link, wants
+from apps.notifications.services import notify as notify_in_app
+
 from .models import Company, Document, Event
 
 log = logging.getLogger("makron")
@@ -76,6 +79,7 @@ def submit(company, actor):
     company.status, company.review_note, company.submitted_at = S.PENDING, "", timezone.now()
     company.save(update_fields=["status", "review_note", "submitted_at", "updated_at"])
     _log(company, S.PENDING, actor, N_("Submitted for verification"))
+    admins(N_("A company is waiting for verification"), queue_link(company))
     return company
 
 
@@ -156,6 +160,10 @@ def review_document(document, admin, accepted, note=""):
     document.review = Document.Review.ACCEPTED if accepted else Document.Review.REJECTED
     document.note = "" if accepted else note
     document.save(update_fields=["review", "note"])
+    user = company.user
+    notify_in_app(user, N_("A verification document was reviewed"),
+                  reverse(f"workspace:{user.space}", args=["company-profile" if user.is_provider else "profile"]),
+                  Kind.VERIFICATION)
     return document
 
 
@@ -165,8 +173,11 @@ def notify(request, company):
     """Email the company's account about its new status. A failed email is
     logged, not shown: the decision itself is already saved."""
     user = company.user
-    url = request.build_absolute_uri(reverse(f"workspace:{user.space}",
-                                             args=["company-profile" if user.is_provider else "profile"]))
+    link = reverse(f"workspace:{user.space}", args=["company-profile" if user.is_provider else "profile"])
+    notify_in_app(user, N_("Your company verification status changed"), link, Kind.VERIFICATION)
+    if not wants(user, Kind.VERIFICATION):
+        return
+    url = request.build_absolute_uri(link)
     with translation.override(translation.get_language()):
         context = {"company": company, "user": user, "url": url, "site": settings.SITE_NAME}
         subject = render_to_string("companies/email/status_subject.txt", context).strip()

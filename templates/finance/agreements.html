@@ -1,0 +1,26 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Agreements (makron/web/src/dash.tsx: Agreements): the latest version of each. #}
+{% block workspace %}
+{% if agreements %}
+<div class="card pad">
+  <table class="dt-client" id="agreements">
+    <thead><tr><th>{% translate "Request" %}</th><th>{% translate "Machine" %}</th><th>{% translate "Version" %}</th><th>{% translate "Provider" %}</th><th>{% translate "Renter" %}</th><th data-orderable="false"><span class="sr-only">PDF</span></th></tr></thead>
+    <tbody>
+    {% for a in agreements %}
+      <tr>
+        <td data-order="{{ a.rental_id }}"><a href="{{ a.rental.get_absolute_url }}#agreement">{{ a.rental.code }}</a>{% if a.rental.is_partnership %}<br><small class="muted">{% translate "Partnership" %}</small>{% endif %}</td>
+        <td>{{ a.rental.machine.name }}</td>
+        <td>{{ a.version|num }}</td>
+        <td>{% if a.provider_at %}<span class="badge ok">{% translate "Accepted" %}</span>{% else %}<span class="badge mid">{% translate "Pending" %}</span>{% endif %}</td>
+        <td>{% if a.renter_at %}<span class="badge ok">{% translate "Accepted" %}</span>{% else %}<span class="badge mid">{% translate "Pending" %}</span>{% endif %}</td>
+        <td><a class="btn ghost sm" href="{% url 'rentals:pdf' a.rental_id %}">PDF</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card pad empty"><p>{% translate "No agreements yet" %}</p></div>
+{% endif %}
+{% endblock %}

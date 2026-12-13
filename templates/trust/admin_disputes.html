@@ -1,0 +1,32 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's admin Disputes (makron/web/src/admin.tsx): open ones unfolded, each with its decision. #}
+{% block workspace %}
+{% if not disputes %}
+<div class="card pad empty"><p>{% translate "No disputes or complaints" %}</p></div>
+{% else %}
+<div class="stack">
+  {% for d in disputes %}{% with form=d.form %}
+  <details class="more card pad" id="dispute-{{ d.pk }}"{% if d.status == "open" or form.errors %} open{% endif %}>
+    <summary>{{ d.rental.code }} · {{ d.get_category_display }} · <span class="badge {{ d.badge }}">{{ d.get_status_display }}</span> <small class="muted">{{ d.created_at|date:"j M Y"|num }}</small></summary>
+    <div class="stack">
+      <p><b>{% if d.author %}{{ d.author.name }}{% else %}—{% endif %}</b>: {{ d.details|linebreaksbr }}</p>
+      <p class="row"><a href="{% url 'rentals:detail' d.rental_id %}">{% translate "Open" %}: {{ d.rental.machine.name }} · {{ d.rental.renter.name }} → {{ d.rental.provider.name }}</a>
+        {% if d.evidence %}<a href="{% url 'trust:evidence' d.pk %}" target="_blank" rel="noopener">{% translate "Evidence" %}</a>{% endif %}
+        <span class="badge {{ d.rental.badge }}">{{ d.rental.get_status_display }}</span></p>
+      <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="id" value="{{ d.pk }}">
+        {% include "partials/form_errors.html" %}
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.status %}
+          {% include "partials/field.html" with field=form.refund %}
+          {% include "partials/field.html" with field=form.resolution wide=True %}
+          {% if form.cancel_booking %}{% include "partials/field.html" with field=form.cancel_booking wide=True %}{% endif %}
+        </div>
+        <div><button type="submit" class="btn">{% translate "Save decision" %}</button></div>
+      </form>
+    </div>
+  </details>
+  {% endwith %}{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

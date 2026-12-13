@@ -1,8 +1,7 @@
 {% extends "base.html" %}
-{% load i18n makron static %}
+{% load i18n l10n makron static %}
 {% block title %}{{ machine.name }} · {{ SITE_NAME }}{% endblock %}
 {% block description %}{{ machine.description|truncatechars:150 }}{% endblock %}
-{% block head %}{% include "partials/vendor.html" with part="css" %}{% endblock %}
 {% block content %}
 {% get_current_language as LANG %}
 {% with company=machine.company %}
@@ -17,6 +16,7 @@
         {% if company.is_verified %}<span class="verified">✓ {% translate "Verified company" %}</span>{% endif %}
         <span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span>
         <small class="muted">{{ machine.code }}</small>
+        <a class="link tight" href="#reviews">{% include "trust/_rating.html" with average=review_average count=review_total %}</a>
       </p>
     </div>
     <div class="row">
@@ -98,9 +98,9 @@
       <div class="card pad">
         <h2>{% translate "Maintenance History" %}</h2>
         {% if records %}
-        <div class="scroll"><table>
+        <div class="scroll"><table class="dt-client">
           <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Description" %}</th></tr></thead>
-          <tbody>{% for r in records %}<tr><td>{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for r in records %}<tr><td data-order="{{ r.date|date:'Y-m-d' }}">{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td></tr>{% endfor %}</tbody>
         </table></div>
         {% else %}<p class="empty">{% translate "No maintenance recorded yet" %}</p>{% endif %}
       </div>
@@ -115,6 +115,29 @@
           <div><dt>{% translate "Damage Responsibility" %}</dt><dd>{% translate machine.t_damage %}</dd></div>
           <div><dt>{% translate "Machine Return Responsibility" %}</dt><dd>{% translate machine.t_return %}</dd></div>
         </dl>
+      </div>
+
+      {# The prototype's MachineReviews (trust.tsx). #}
+      <div class="card pad" id="reviews">
+        <form method="get" action="#reviews" class="row between">
+          <h2>{% translate "Reviews and Ratings" %}</h2>
+          <select name="reviews" aria-label="{% translate 'Sort reviews' %}" data-autosubmit>
+            <option value="recent"{% if review_sort == "recent" %} selected{% endif %}>{% translate "Most Recent" %}</option>
+            <option value="high"{% if review_sort == "high" %} selected{% endif %}>{% translate "Highest Rated" %}</option>
+            <option value="low"{% if review_sort == "low" %} selected{% endif %}>{% translate "Lowest Rated" %}</option>
+          </select>
+          <noscript><button type="submit" class="btn ghost sm">{% translate "Sort" %}</button></noscript>
+        </form>
+        <p class="muted note">{% translate "Only renters who completed a rental of this machine can review it." %}</p>
+        {% if review_waiting %}<p><a class="btn sm" href="{% url 'rentals:detail' review_waiting.pk %}#rate">{% translate "Review your completed rental" %}</a></p>{% endif %}
+        {% if not review_total %}<p class="empty">{% translate "No reviews yet" %}</p>
+        {% else %}
+        <div class="summary">
+          <div><b class="avg">{{ review_average|floatformat:1|num }}<small> / {{ 5|num }}</small></b>{% include "trust/_rating.html" with average=review_average count=review_total %}</div>
+          <ul class="bars">{% for bar in review_bars %}<li><span>{{ bar.stars|num }} ★</span><div><i style="width: {{ bar.width|unlocalize }}%"></i></div><b>{{ bar.count|num }}</b></li>{% endfor %}</ul>
+        </div>
+        {% for review in review_list %}{% include "trust/_review.html" %}{% endfor %}
+        {% endif %}
       </div>
     </div>
 
@@ -131,14 +154,17 @@
           <div><dt>{% translate "Usage" %}</dt><dd>{{ machine.get_mode_display }}</dd></div>
         </dl>
         {% endif %}
+        {% if machine.fixed_on and machine.availability != "unavailable" and renter and machine.is_listed %}
+        <a class="btn block" href="{% url 'rentals:rent' machine.pk %}">{% translate "Request Fixed Rental" %}</a>
+        {% else %}
         <button type="button" class="btn block" disabled>{% translate "Request Fixed Rental" %}</button>
         <p class="muted note">
           {% if not machine.fixed_on %}{% translate "The owner offers this machine only as a production partnership." %}
           {% elif machine.availability == "unavailable" %}{% translate "The owner has marked this machine as currently unavailable." %}
           {% elif not user.is_authenticated %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in as a renter to continue" %}</a>
-          {% elif not user.is_renter %}{% translate "Only renter accounts can send rental requests." %}
-          {% else %}{% blocktranslate with n=5|num %}Sending rental requests arrives in Phase {{ n }}.{% endblocktranslate %}{% endif %}
+          {% elif not user.is_renter %}{% translate "Only renter accounts can send rental requests." %}{% endif %}
         </p>
+        {% endif %}
       </div>
 
       <div class="card pad access{% if not machine.partner_on %} disabled{% endif %}">
@@ -151,14 +177,17 @@
           <div><dt>{% translate "Owner's preferred share" %}</dt><dd>{{ machine.share_display|num }}%</dd></div>
           {% endif %}
         </dl>
+        {% if machine.partner_on and machine.availability != "unavailable" and renter and machine.is_listed %}
+        <a class="btn block" href="{% url 'partnerships:propose' machine.pk %}">{% translate "Submit Proposal" %}</a>
+        {% else %}
         <button type="button" class="btn block" disabled>{% translate "Submit Proposal" %}</button>
         <p class="muted note">
           {% if not machine.partner_on %}{% translate "The owner has not opened this machine for production partnerships." %}
           {% elif machine.availability == "unavailable" %}{% translate "The owner has marked this machine as currently unavailable." %}
           {% elif not user.is_authenticated %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in as a renter to continue" %}</a>
-          {% elif not user.is_renter %}{% translate "Only renter accounts can submit proposals." %}
-          {% else %}{% blocktranslate with n=6|num %}Partnership proposals arrive in Phase {{ n }}.{% endblocktranslate %}{% endif %}
+          {% elif not user.is_renter %}{% translate "Only renter accounts can submit proposals." %}{% endif %}
         </p>
+        {% endif %}
       </div>
 
       <details class="more">
@@ -172,7 +201,7 @@
       <div class="card pad">
         <h2>{% translate "Availability Calendar" %}</h2>
         <div class="calendar" data-calendar data-events="cal-events" data-locale="{{ LANG }}" data-today="{% translate 'Today' %}"></div>
-        <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
+        <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d pending"></i>{% translate "pending" %}</span><span><i class="d reserved"></i>{% translate "reserved" %}</span><span><i class="d active"></i>{% translate "active" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
         <noscript><p class="muted">{% translate "The calendar needs JavaScript." %}</p></noscript>
       </div>
 
@@ -196,4 +225,4 @@
 {% endwith %}
 {{ events|json_script:"cal-events" }}
 {% endblock %}
-{% block scripts %}{% include "partials/vendor.html" with part="js" %}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

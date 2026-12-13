@@ -1,0 +1,6 @@
+{% load i18n makron %}
+{# Accept / negotiate / reject buttons for one open proposal; the dialogs are in _dialogs.html. #}
+<button type="button" class="btn sm" data-dialog="proposal-accept" data-url="{{ p.get_absolute_url }}" data-name="{{ p.code }} · {{ p.project }}"
+        data-share="{{ p.get_model_display }} · {{ p.pct_display|num }}% → {{ p.owner_share|money }}">{% translate "Accept Proposal" %}</button>
+<button type="button" class="btn ghost sm" data-dialog="proposal-negotiate" data-url="{{ p.get_absolute_url }}" data-name="{{ p.code }} · {{ p.project }}">{% translate "Request Negotiation" %}</button>
+<button type="button" class="btn ghost sm danger-text" data-dialog="proposal-reject" data-url="{{ p.get_absolute_url }}" data-name="{{ p.code }} · {{ p.project }}">{% translate "Reject" %}</button>

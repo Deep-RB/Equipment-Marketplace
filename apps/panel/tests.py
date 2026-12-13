@@ -34,7 +34,7 @@ class AccessTests(PanelTestCase):
         self.assertEqual(self.client.get("/django-admin/").status_code, 404)
 
     def test_panel_pages_load_for_administrators(self):
-        for section in ("categories", "content", "platform", "users"):
+        for section in ("categories", "content", "settings", "users"):
             self.assertEqual(self.client.get(f"/admin/{section}/").status_code, 200, section)
         for tab in ("pills", "features", "steps", "reasons", "faq", "banners"):
             self.assertEqual(self.client.get(f"/admin/content/?tab={tab}").status_code, 200, tab)
@@ -44,7 +44,7 @@ class AccessTests(PanelTestCase):
     def test_other_roles_are_kept_out(self):
         self.client.force_login(self.provider)
         faq = Faq.objects.first()
-        for url in ("/admin/content/", "/admin/platform/", reverse("panel:item", args=["faq", faq.pk]),
+        for url in ("/admin/content/", "/admin/settings/", reverse("panel:item", args=["faq", faq.pk]),
                     reverse("panel:user_new"), reverse("panel:user", args=[self.admin.pk])):
             self.assertEqual(self.client.get(url).status_code, 403, url)
         self.client.post(reverse("panel:item_delete", args=["faq", faq.pk]))
@@ -111,11 +111,35 @@ class ContentTests(PanelTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(PageBanner.objects.get(pk=banner.pk).photo)
 
+    def test_admin_settings_page_has_account_and_platform_settings(self):
+        page = self.client.get("/admin/settings/")
+        for text in ("Account information", "Platform settings", "New listings need admin approval",
+                     "Cancellation Policy", "Contact email", "Save changes"):
+            self.assertContains(page, text)
+        self.assertContains(page, "No refund is automatic or guaranteed.")
+
+    def test_platform_settings_need_a_cancellation_policy(self):
+        response = self.client.post("/admin/settings/", {"form": "platform", "machines_need_approval": "False",
+                                                         "cancellation_policy": " "})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(SiteSettings.load().machines_need_approval)
+        self.client.post("/admin/settings/", {"form": "platform", "machines_need_approval": "False",
+                                              "cancellation_policy": "Ask first."})
+        self.assertFalse(SiteSettings.load().machines_need_approval)
+        self.assertEqual(SiteSettings.load().cancellation_policy, "Ask first.")
+
+    def test_account_form_on_the_settings_page_still_works(self):
+        self.client.post("/admin/settings/", {"form": "profile", "name": "Chief Admin", "phone": self.admin.phone or ""})
+        self.admin.refresh_from_db()
+        self.assertEqual(self.admin.name, "Chief Admin")
+
     def test_platform_settings_change_the_footer_and_contact_page(self):
-        response = self.client.post("/admin/platform/", {"contact_email": "hello@factory.example",
+        response = self.client.post("/admin/settings/", {"form": "platform", "machines_need_approval": "True",
+                                                         "cancellation_policy": "Agreed terms apply.",
+                                                         "contact_email": "hello@factory.example",
                                                          "contact_phone": "+880 1700-000000",
                                                          "footer_text": "Machines for everyone."})
-        self.assertRedirects(response, "/admin/platform/")
+        self.assertRedirects(response, "/admin/settings/#platform", fetch_redirect_response=False)
         self.assertEqual(SiteSettings.load().contact_email, "hello@factory.example")
         page = self.client.get("/contact/")
         self.assertContains(page, "hello@factory.example")
@@ -134,6 +158,21 @@ class CatalogTests(PanelTestCase):
         page = self.client.get("/industries/")
         self.assertContains(page, "Leather")
         self.assertContains(page, "Tanning")
+
+    def test_categories_page_adds_a_subcategory_like_the_prototype(self):
+        plastics = Industry.objects.get(name="Plastics")
+        page = self.client.get("/admin/categories/")
+        self.assertContains(page, "Add category")
+        self.assertContains(page, "Subcategory")
+        response = self.client.post("/admin/categories/", {"action": "add_category", "industry": plastics.pk,
+                                                           "name": "Blow Moulding"})
+        self.assertRedirects(response, "/admin/categories/")
+        self.assertTrue(Category.objects.filter(industry=plastics, name="Blow Moulding").exists())
+        response = self.client.post("/admin/categories/", {"action": "add_category", "industry": plastics.pk,
+                                                           "name": "blow moulding"})
+        self.assertContains(response, "This industry already has that category.")
+        response = self.client.post("/admin/categories/", {"action": "add_category", "industry": "", "name": ""})
+        self.assertContains(response, "This field is required.", count=2)
 
     def test_an_industry_in_use_cannot_be_deleted_but_can_be_hidden(self):
         plastics = Industry.objects.get(name="Plastics")

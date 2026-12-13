@@ -1,40 +1,106 @@
 {% extends "workspace/base.html" %}
-{% load i18n makron %}
+{% load i18n makron static %}
+{# The prototype's All companies (makron/web/src/admin.tsx: Companies, Company). #}
 {% block workspace %}
 <div class="stack">
   <div class="stats">
-    {% for value, label, n in statuses %}
-    <div class="card stat"><b>{{ n|num }}</b><span>{{ label }}</span></div>
-    {% endfor %}
+    {% for label, n in stats %}<div class="card stat"><b>{{ n|num }}</b><span>{{ label }}</span></div>{% endfor %}
   </div>
-  <div class="card pad stack">
-    <div class="fields filters">
-      <label><span>{% translate "Status" %}</span>
-        <select name="status" class="select2" data-dt-filter="companies-table">
-          <option value="">{% translate "All companies" %}</option>
-          {% for value, label, n in statuses %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-        </select>
-      </label>
-      <label><span>{% translate "Role" %}</span>
-        <select name="role" class="select2" data-dt-filter="companies-table">
-          <option value="">{% translate "Providers and renters" %}</option>
-          <option value="provider">{% translate "Providers" %}</option>
-          <option value="renter">{% translate "Renters" %}</option>
-        </select>
-      </label>
+  <form method="get" class="row">
+    <select name="f" aria-label="{% translate 'Status' %}" data-autosubmit>
+      {% for value, label in filters %}<option value="{{ value }}"{% if value == f %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <noscript><button type="submit" class="btn ghost sm">{% translate "Show" %}</button></noscript>
+  </form>
+
+  {% for c in page %}
+  {% url 'companies:detail' c.pk as url %}
+  <details class="more company-review"{% if c.pk == open %} open{% endif %} id="company-{{ c.pk }}">
+    <summary>{{ c.name }} · {{ c.get_status_display }}</summary>
+    <div class="stack">
+      <p>{% if c.is_verified %}<span class="verified">✓ {% translate "Verified" %}</span>{% else %}<span class="badge {{ c.badge }}">{{ c.get_status_display }}</span>{% endif %}
+        · {% if c.user.is_provider %}{% translate "Provider" %}{% else %}{% translate "Renter" %}{% endif %} · {{ c.documents.all|length|num }} {% translate "documents" %}
+        · <a href="{{ url }}">{% translate "View Details" %}</a></p>
+      <dl>
+        <div><dt>{% translate "Registered Company Name" %}</dt><dd>{{ c.name }}</dd></div>
+        <div><dt>{% translate "Company Registration Number" %}</dt><dd>{{ c.reg_no|default:"—" }}</dd></div>
+        <div><dt>{% translate "Trade License Number" %}</dt><dd>{{ c.license_no|default:"—" }}</dd></div>
+        <div><dt>{% translate "CAAB Number" %}</dt><dd>{% if c.caab_applicable == "yes" %}{{ c.caab_no|default:"—" }}{% elif c.caab_applicable == "no" %}{% translate "Declared not applicable" %}{% else %}{% translate "Not declared" %}{% endif %}</dd></div>
+        <div><dt>{% translate "Company Address" %}</dt><dd>{{ c.address }}{% if c.district %}, {{ c.district }}{% endif %}</dd></div>
+        <div><dt>{% translate "Contact Person" %}</dt><dd>{{ c.contact|default:"—" }}</dd></div>
+        <div><dt>{% translate "Phone Number" %}</dt><dd>{{ c.phone|default:"—" }}</dd></div>
+        <div><dt>{% translate "Company Email" %}</dt><dd>{{ c.email|default:"—" }}</dd></div>
+        <div><dt>{% translate "Industry" %}</dt><dd>{{ c.industry.label|default:"—" }}</dd></div>
+      </dl>
+      {% if c.review_note %}<p class="banner">{% translate "Reason" %}: {{ c.review_note }}</p>{% endif %}
+
+      <div class="scroll"><table class="dt-client">
+        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th data-orderable="false">{% translate "Actions" %}</th></tr></thead>
+        <tbody>
+        {% for d in c.documents.all %}
+          <tr>
+            <td>{{ d.get_doc_type_display }}{% if d.doc_type in c.required_doc_types %} <small>· {% translate "required" %}</small>{% endif %}</td>
+            <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a></td>
+            <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
+            <td>{% if c.status == "under_review" %}
+              <div class="row">
+                <form method="post" action="{{ url }}">{% csrf_token %}<input type="hidden" name="next" value="{{ back }}#company-{{ c.pk }}"><input type="hidden" name="action" value="doc_accept"><input type="hidden" name="document" value="{{ d.pk }}">
+                  <button type="submit" class="btn ghost sm">{% translate "Accept" %}</button></form>
+                <details class="inline-form ask">
+                  <summary class="btn ghost sm">{% translate "Reject" %}</summary>
+                  <form method="post" action="{{ url }}" class="row">{% csrf_token %}<input type="hidden" name="next" value="{{ back }}#company-{{ c.pk }}"><input type="hidden" name="action" value="doc_reject"><input type="hidden" name="document" value="{{ d.pk }}">
+                    <input name="note" required maxlength="500" placeholder="{% translate 'Reason for rejecting this document' %}" aria-label="{% translate 'Reason for rejecting this document' %}">
+                    <button type="submit" class="btn sm">{% translate "Confirm" %}: {% translate "Reject" %}</button></form>
+                </details>
+              </div>
+            {% else %}—{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="empty">{% translate "No documents uploaded" %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+
+      {% if c.status == "pending" %}
+      <form method="post" action="{{ url }}">{% csrf_token %}<input type="hidden" name="next" value="{{ back }}#company-{{ c.pk }}"><input type="hidden" name="action" value="review">
+        <button type="submit" class="btn">{% translate "Start review" %}</button></form>
+      {% endif %}
+
+      {% if c.status == "under_review" %}
+      <form method="post" action="{{ url }}" class="stack">{% csrf_token %}<input type="hidden" name="next" value="{{ back }}#company-{{ c.pk }}"><input type="hidden" name="action" value="approve">
+        <h3>{% translate "Verification checklist" %}</h3>
+        <p class="muted note">{% translate "Checks are manual. MAKRON is not connected to any government registry." %}</p>
+        {% for key in c.checklist %}<label class="check"><input type="checkbox" name="checks" value="{{ key }}" required><span>{{ check_labels|lookup:key }}</span></label>{% endfor %}
+        <div><button type="submit" class="btn">{% translate "Approve and verify" %}</button></div>
+      </form>
+      {% endif %}
+
+      {% if c.status == "pending" or c.status == "under_review" or c.status == "verified" %}
+      <form method="post" action="{{ url }}" class="reject stack">{% csrf_token %}<input type="hidden" name="next" value="{{ back }}#company-{{ c.pk }}"><input type="hidden" name="action" value="reject">
+        <label><span>{% if c.status == "verified" %}{% translate "Reason for removing verification" %}{% else %}{% translate "Reason for rejection" %}{% endif %}</span><textarea name="note" rows="2" required maxlength="2000"></textarea></label>
+        <div><button type="submit" class="btn ghost">{% if c.status == "verified" %}{% translate "Remove verification" %}{% else %}{% translate "Reject request" %}{% endif %}</button></div>
+      </form>
+      {% endif %}
+
+      {% with events=c.events.all %}{% if events %}
+      <h3>{% translate "Status history" %}</h3>
+      <ol class="timeline">
+        {% for e in events %}<li><b>{{ e.get_status_display }}</b><small>{{ e.at|date:"j M Y"|num }}{% if e.actor %} · {{ e.actor.name }}{% endif %}</small>{% if e.note %}<span>{% translate e.note %}</span>{% endif %}</li>{% endfor %}
+      </ol>
+      {% endif %}{% endwith %}
     </div>
-    <table id="companies-table" class="dt" data-source="{% url 'companies:data' %}" data-order='[[0, "asc"]]'>
-      <thead><tr>
-        <th data-name="company">{% translate "Company" %}</th>
-        <th data-name="role">{% translate "Role" %}</th>
-        <th data-name="contact">{% translate "Contact person" %}</th>
-        <th data-name="location">{% translate "Business location" %}</th>
-        <th data-name="submitted">{% translate "Submitted" %}</th>
-        <th data-name="status">{% translate "Status" %}</th>
-        <th data-name="open" data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
-      </tr></thead>
-    </table>
-    <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
-  </div>
+  </details>
+  {% empty %}
+  <p class="empty">{% translate "No companies in this list" %}</p>
+  {% endfor %}
+
+  {% if page.has_other_pages %}
+  <nav class="pager row" aria-label="{% translate 'Pages' %}">
+    {% if page.has_previous %}<a class="btn ghost sm" href="?f={{ f }}&amp;page={{ page.previous_page_number }}">‹ {% translate "Previous" %}</a>{% endif %}
+    <span class="muted">{% blocktranslate with n=page.number|num total=page.paginator.num_pages|num %}Page {{ n }} of {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="btn ghost sm" href="?f={{ f }}&amp;page={{ page.next_page_number }}">{% translate "Next" %} ›</a>{% endif %}
+  </nav>
+  {% endif %}
 </div>
 {% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

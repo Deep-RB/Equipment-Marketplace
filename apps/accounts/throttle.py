@@ -5,6 +5,8 @@ further attempts are refused until the window passes. Counts live in the cache.
 """
 from django.core.cache import cache
 
+from apps.core import ratelimit
+
 WINDOW = 15 * 60
 PER_ACCOUNT = 5
 PER_IP = 30
@@ -15,7 +17,7 @@ def _keys(email, ip):
 
 
 def client_ip(request):
-    return request.META.get("REMOTE_ADDR", "")
+    return ratelimit.client_ip(request)
 
 
 def is_blocked(email, ip):

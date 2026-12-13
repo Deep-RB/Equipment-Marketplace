@@ -1,0 +1,17 @@
+{% load i18n makron %}
+{% if rental_stats.recent %}
+<div class="card pad">
+  <div class="row between"><h2>{% if user.is_provider %}{% translate "Recent rental requests" %}{% else %}{% translate "Recent requests" %}{% endif %}</h2>
+    <a href="{% if user.is_provider %}{% url 'workspace:owner' 'requests' %}{% else %}{% url 'workspace:sme' 'requests' %}{% endif %}">{% translate "View all" %}</a></div>
+  <div class="scroll"><table class="dt-client">
+    <thead><tr><th>{% translate "Request ID" %}</th><th>{% if user.is_provider %}{% translate "Renter" %}{% else %}{% translate "Provider" %}{% endif %}</th><th>{% translate "Machine" %}</th><th>{% translate "Submitted" %}</th><th>{% translate "Estimated amount" %}</th><th>{% translate "Status" %}</th></tr></thead>
+    <tbody>
+    {% for r in rental_stats.recent %}
+      <tr><td><a href="{{ r.get_absolute_url }}">{{ r.code }}</a></td><td>{% if user.is_provider %}{{ r.renter.name }}{% else %}{{ r.provider.name }}{% endif %}</td>
+        <td>{% include "rentals/_machine_cell.html" %}</td><td data-order="{{ r.created_at|date:'c' }}">{{ r.created_at|date:"j M Y"|num }}</td><td data-order="{{ r.total }}">{{ r.total|money }}</td>
+        <td><span class="badge {{ r.badge }}">{{ r.get_status_display }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endif %}

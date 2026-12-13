@@ -148,10 +148,17 @@ class PageBanner(Pictured):
         return self.get_page_display()
 
 
-class SiteSettings(models.Model):
-    """One row: contact details and site-wide text."""
+DEFAULT_CANCELLATION_POLICY = ("Cancellation requests are reviewed against the terms agreed by both parties. "
+                               "No refund is automatic or guaranteed.")
+DEFAULT_CANCELLATION_POLICY_BN = ("বাতিলের অনুরোধ দুই পক্ষের সম্মত শর্ত অনুযায়ী পর্যালোচনা করা হয়। "
+                                  "কোনো ফেরত স্বয়ংক্রিয় বা নিশ্চিত নয়।")
 
-    contact_email = models.EmailField(_("Support email"), blank=True,
+
+class SiteSettings(models.Model):
+    """One row: the prototype's platform settings (approval, cancellation
+    policy, contact email) plus contact details and site-wide text."""
+
+    contact_email = models.EmailField(_("Contact email"), blank=True,
                                       help_text=_("Shown on the site. Empty: the CONTACT_EMAIL setting is used."))
     contact_phone = models.CharField(_("Support phone"), max_length=30, blank=True)
     address = models.CharField(_("Office address (English)"), max_length=255, blank=True)
@@ -167,8 +174,12 @@ class SiteSettings(models.Model):
     linkedin_url = models.URLField(_("LinkedIn page"), blank=True)
     youtube_url = models.URLField(_("YouTube channel"), blank=True)
     machines_need_approval = models.BooleanField(
-        _("New machine listings need administrator approval"), default=True,
+        _("New listings need admin approval"), default=True,
         help_text=_("When off, a verified provider's new listing appears in the marketplace at once."))
+    cancellation_policy = models.TextField(_("Cancellation Policy"), default=DEFAULT_CANCELLATION_POLICY,
+                                           help_text=_("Shown with rental requests and agreements."))
+    cancellation_policy_bn = models.TextField(_("Cancellation Policy (Bangla)"), blank=True,
+                                              default=DEFAULT_CANCELLATION_POLICY_BN)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

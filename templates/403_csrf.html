@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This form has expired" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad empty stack">
+    <h1>{% translate "This form has expired" %}</h1>
+    <p>{% translate "For your security, forms stop working after a while or when cookies are blocked. Go back, reload the page and send it again. If it keeps happening, allow cookies for this site." %}</p>
+    <div class="row">
+      {% if back %}<a href="{{ back }}" class="btn">{% translate "Go back and reload" %}</a>{% endif %}
+      <a href="{% url 'core:home' %}" class="btn ghost">{% translate "Home" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

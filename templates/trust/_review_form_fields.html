@@ -1,0 +1,1 @@
+{% for field in form %}{% if field.name == "body" %}{% include "partials/field.html" with wide=True %}{% else %}{% include "partials/field.html" %}{% endif %}{% endfor %}

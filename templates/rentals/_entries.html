@@ -1,0 +1,24 @@
+{% load i18n makron %}
+{# Requests and proposals as one table (sme.tsx: EntryTable). entries come from partnerships.views.entries(). #}
+<table{% if table_id %} class="dt-client" id="{{ table_id }}"{% endif %}>
+  <thead><tr>
+    <th>{% translate "Request ID" %}</th><th>{% translate "Equipment" %}</th><th>{% translate "Request type" %}</th>
+    <th>{% translate "Submitted" %}</th><th>{% translate "Estimated amount" %}</th><th>{% translate "Status" %}</th>
+    <th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+  </tr></thead>
+  <tbody>
+  {% for e in entries %}
+    <tr>
+      <td><a href="{{ e.url }}">{{ e.code }}</a></td>
+      <td>{% include "rentals/_machine_cell.html" with r=e %}</td>
+      <td>{% if e.kind == "partner" %}{% translate "Partnership" %}<br><small class="muted">{{ e.project }}</small>{% else %}{% translate "Fixed Rental" %}{% endif %}</td>
+      <td data-order="{{ e.at|date:'c' }}">{{ e.at|date:"j M Y"|num }}</td>
+      <td data-order="{{ e.amount }}">{{ e.amount|money }}{% if e.kind == "partner" %} <small class="muted">{% translate "owner share" %}</small>{% endif %}</td>
+      <td><span class="badge {{ e.badge }}">{{ e.status_label }}</span></td>
+      <td><a class="btn ghost sm" href="{{ e.url }}">{% translate "View Details" %}</a></td>
+    </tr>
+  {% empty %}
+    {% if not table_id %}<tr><td colspan="7" class="muted">{% translate "No requests yet. Explore equipment to send one." %}</td></tr>{% endif %}
+  {% endfor %}
+  </tbody>
+</table>

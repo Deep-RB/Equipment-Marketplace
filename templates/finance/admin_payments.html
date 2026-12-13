@@ -1,0 +1,22 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{# The prototype's admin Payments table (makron/web/src/admin.tsx). #}
+{% block workspace %}
+<div class="stack">
+  {% if DEMO_MODE %}<p class="banner">{% translate "DEMO PAYMENT — No real money will be charged." %}</p>{% endif %}
+  <div class="card pad">
+    <table id="admin-payments" class="dt" data-source="{% url 'finance:payments_data' %}" data-order='[[0, "desc"]]'>
+      <thead><tr>
+        <th data-name="request">{% translate "Request" %}</th>
+        <th data-name="machine">{% translate "Machine" %}</th>
+        <th data-name="kind">{% translate "Type" %}</th>
+        <th data-name="amount">{% translate "Amount" %}</th>
+        <th data-name="state">{% translate "Status" %}</th>
+        <th data-name="reference">{% translate "Reference" %}</th>
+        <th data-name="receipt" data-orderable="false"><span class="sr-only">{% translate "Receipt" %}</span></th>
+      </tr></thead>
+    </table>
+    <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+  </div>
+</div>
+{% endblock %}

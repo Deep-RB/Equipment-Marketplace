@@ -6,6 +6,7 @@
     <h3><a href="{{ m.get_absolute_url }}">{{ m.name }}</a></h3>
     <p class="muted">{{ m.company.name }} · {{ m.place }}</p>
     <p class="muted">{{ m.brand }} · {{ m.capacity_display|num }}</p>
+    {% if m.review_count is not None %}<p>{% include "trust/_rating.html" with average=m.rating count=m.review_count %}</p>{% endif %}
     <p class="row tags">
       <span class="avail {{ m.availability_class }}">{{ m.get_availability_display }}</span>
       {% if m.fixed_on %}<span class="tag">{% translate "Fixed rental" %}</span>{% endif %}

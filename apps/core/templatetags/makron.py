@@ -1,4 +1,5 @@
 from django import template
+from django.utils.html import format_html_join
 from django.utils.translation import get_language
 
 register = template.Library()
@@ -46,6 +47,25 @@ def group_digits(whole):
 
 
 @register.filter
+def count(value):
+    """A whole number grouped like money (10792 -> 10,792), in Bangla digits on Bangla pages."""
+    if value is None or value == "":
+        return "—"
+    value = int(value)
+    return num(("-" if value < 0 else "") + group_digits(abs(value)))
+
+
+@register.filter
+def todate(value):
+    """An ISO date string (as stored in JSON) as a date, for the date filter."""
+    from datetime import date
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return value
+
+
+@register.filter
 def money(paisa):
     """Amounts are stored in paisa: {{ 450000|money }} -> ৳4,500 (Bangla digits on Bangla pages)."""
     if paisa is None or paisa == "":
@@ -55,3 +75,16 @@ def money(paisa):
     whole, cents = divmod(abs(paisa), 100)
     text = f"{sign}৳{group_digits(whole)}" + (f".{cents:02d}" if cents else "")
     return num(text)
+
+
+@register.simple_tag(takes_context=True)
+def vendor(context, part):
+    """The <link> or <script> tags of the libraries this view asked for (apps/core/vendor.py)."""
+    from apps.core.vendor import wanted
+
+    files = [f for lib in wanted(context) for f in lib.get(part, [])]
+    if part == "css":
+        return format_html_join("", '<link rel="stylesheet" href="{}" integrity="{}" crossorigin="anonymous" '
+                                    'referrerpolicy="no-referrer">', files)
+    return format_html_join("", '<script src="{}" integrity="{}" crossorigin="anonymous" referrerpolicy="no-referrer" '
+                                'defer></script>', files)

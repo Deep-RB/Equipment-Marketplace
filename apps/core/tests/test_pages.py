@@ -3,8 +3,6 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
 
-from apps.accounts.models import User
-from apps.accounts.tests.helpers import make_user
 from apps.catalog.models import Industry
 from apps.core.templatetags.makron import num
 
@@ -65,10 +63,12 @@ class LanguageTests(TestCase):
         self.assertContains(response, ">বাংলা</button>")
 
     def test_bangla_digits_and_blocktranslate(self):
-        self.client.force_login(make_user(User.Role.RENTER))
-        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "bn"
-        response = self.client.get(reverse("workspace:sme", args=["requests"]))
-        self.assertContains(response, "এটি ধাপ ৫-এ আসবে।")
+        # Every workspace page is built now, so render the "coming in Phase N" line on its own.
+        from django.template import Context, Template
+        line = Template("{% load i18n makron %}{% blocktranslate with phase=10|num %}This page is being built. "
+                        "It arrives in Phase {{ phase }}.{% endblocktranslate %}")
+        with translation.override("bn"):
+            self.assertIn("এটি ধাপ ১০-এ আসবে।", line.render(Context()))
 
     def test_num_filter(self):
         translation.activate("bn")

@@ -52,12 +52,21 @@ class AccessTests(TestCase):
         self.client.force_login(self.users["owner"])
         self.assertEqual(self.client.get("/owner/nothing-here/").status_code, 404)
 
-    def test_admin_users_page_counts_accounts(self):
-        make_user(User.Role.RENTER, email="second@example.com", is_active=False)
+    def test_admin_menu_follows_the_prototype(self):
+        from apps.workspace.menus import WORKSPACES
+        admin = WORKSPACES["admin"]
+        self.assertEqual([i.section for i in admin.nav], ["overview", "providers", "renters", "settings"])
+        self.assertEqual([i.section for i in admin.more][:5], ["analytics", "companies", "users", "machines", "categories"])
         self.client.force_login(self.users["admin"])
-        self.assertContains(self.client.get("/admin/overview/"), "second@example.com")
-        counts = self.client.get("/admin/users/").context["counts"]
-        self.assertEqual((counts["providers"], counts["renters"], counts["admins"], counts["suspended"]), (1, 2, 1, 1))
+        self.assertEqual(self.client.get("/admin/platform/").status_code, 404)
+
+    def test_admin_overview_shows_the_prototype_numbers(self):
+        self.client.force_login(self.users["admin"])
+        page = self.client.get("/admin/overview/")
+        for label in ("Total Providers", "Total Renters", "Pending Provider Applications",
+                      "Approved Renters", "Recent verification activity"):
+            self.assertContains(page, label)
+        self.assertNotContains(page, "Recent sign-ups")
 
 
 class SettingsTests(TestCase):

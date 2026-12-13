@@ -4622,9 +4622,6 @@ msgstr "আপনি এটি আশা না করে থাকলে এই
 msgid "Industries & categories"
 msgstr "শিল্পখাত ও শ্রেণি"
 
-msgid "Industries group the machine categories. Companies choose an industry; machines get a category from Phase 3. An industry that companies use cannot be deleted, but it can be hidden."
-msgstr "শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয়; ধাপ ৩ থেকে মেশিনের শ্রেণি দেওয়া হবে। কোম্পানি ব্যবহার করছে এমন শিল্পখাত মোছা যায় না, তবে লুকানো যায়।"
-
 msgid "JPG, PNG or WebP. Replaces the picture chosen above."
 msgstr "JPG, PNG বা WebP। উপরে বেছে নেওয়া ছবির জায়গায় বসবে।"
 
@@ -5407,3 +5404,951 @@ msgstr "মেশিন"
 
 msgid "machines"
 msgstr "মেশিন"
+
+msgid "Approval date"
+msgstr "অনুমোদনের তারিখ"
+
+msgid "Cancellation Policy (Bangla)"
+msgstr "বাতিল নীতি (বাংলা)"
+
+msgid "Category added."
+msgstr "ক্যাটাগরি যোগ হয়েছে।"
+
+msgid "Reason (shared with the provider)"
+msgstr "কারণ (প্রদানকারীকে জানানো হবে)"
+
+msgid "Registration (illustrative)"
+msgstr "নিবন্ধন (উদাহরণমূলক)"
+
+msgid "Reject this application?"
+msgstr "এই আবেদন প্রত্যাখ্যান করবেন?"
+
+msgid "Revoke this approval?"
+msgstr "এই অনুমোদন প্রত্যাহার করবেন?"
+
+msgid "Show"
+msgstr "দেখান"
+
+msgid "Shown with rental requests and agreements."
+msgstr "ভাড়ার অনুরোধ ও চুক্তির সাথে দেখানো হয়।"
+
+msgid "This field is required."
+msgstr "এই ঘরটি পূরণ করা আবশ্যক।"
+
+msgid "This industry already has that category."
+msgstr "এই শিল্পখাতে এই ক্যাটাগরি আগে থেকেই আছে।"
+
+msgid "the Approved status. Confirm each manual check first."
+msgstr "অনুমোদিত অবস্থা দেবে। আগে প্রতিটি যাচাই নিশ্চিত করুন।"
+
+msgid "Required payment is not complete."
+msgstr "প্রয়োজনীয় পেমেন্ট সম্পন্ন হয়নি"
+
+msgid "Start date cannot be in the past."
+msgstr "শুরুর তারিখ অতীতে হতে পারে না"
+
+msgid "The agreement changed. Reload and review the latest version."
+msgstr "চুক্তি বদলেছে। পুনরায় লোড করে সর্বশেষ সংস্করণ দেখুন"
+
+msgid "The machine is not available on these dates."
+msgstr "এই তারিখে মেশিন প্রাপ্য নয়"
+
+msgid "There is no proposal to answer."
+msgstr "উত্তর দেওয়ার মতো প্রস্তাব নেই"
+
+msgid "This action is not allowed at the current status."
+msgstr "বর্তমান অবস্থায় এই কাজ করা যাবে না"
+
+msgid "This machine has an approved or active rental. Mark it Currently Unavailable instead of removing it."
+msgstr "এই মেশিনের একটি অনুমোদিত বা চলমান ভাড়া আছে। সরানোর বদলে \"এখন পাওয়া যাচ্ছে না\" চিহ্নিত করুন"
+
+msgid "This payment is not due."
+msgstr "এই পেমেন্ট এখন প্রদেয় নয়"
+
+msgid "Unknown action."
+msgstr "অজানা কাজ"
+
+msgid "Updated."
+msgstr "হালনাগাদ হয়েছে"
+
+msgid "Waiting for the renter to answer your proposal."
+msgstr "প্রস্তাবে ভাড়াটিয়ার উত্তরের অপেক্ষা"
+
+msgid "You already accepted this version."
+msgstr "আপনি এই সংস্করণ আগেই গ্রহণ করেছেন"
+
+msgid "You do not have access to this action."
+msgstr "এই কাজের অনুমতি আপনার নেই"
+
+msgid "Add your company profile before sending a request."
+msgstr "অনুরোধ পাঠানোর আগে আপনার কোম্পানির প্রোফাইল যোগ করুন।"
+
+msgid "Advance"
+msgstr "অগ্রিম"
+
+msgid "After completion"
+msgstr "কাজ শেষে"
+
+msgid "After payment only an administrator can cancel a rental. Write to %(email)s and explain why."
+msgstr "পেমেন্টের পর শুধু অ্যাডমিন ভাড়া বাতিল করতে পারেন। %(email)s-এ লিখে কারণ জানান।"
+
+msgid "Agreed total"
+msgstr "সম্মত মোট"
+
+msgid "Approved Requests"
+msgstr "অনুমোদিত অনুরোধ"
+
+msgid "Approved by provider"
+msgstr "প্রদানকারী অনুমোদন করেছেন"
+
+msgid "Approved or active rentals"
+msgstr "অনুমোদিত বা চলমান ভাড়া"
+
+msgid "As an administrator you can cancel at any stage before completion. Refunds are not automatic."
+msgstr "অ্যাডমিন হিসেবে আপনি কাজ শেষ হওয়ার আগে যেকোনো ধাপে বাতিল করতে পারেন। ফেরত স্বয়ংক্রিয় নয়।"
+
+msgid "Bank transfer"
+msgstr "ব্যাংক ট্রান্সফার"
+
+msgid "Before payment it cancels immediately. Refunds are not automatic."
+msgstr "পেমেন্টের আগে সঙ্গে সঙ্গে বাতিল হয়। ফেরত স্বয়ংক্রিয় নয়।"
+
+msgid "Before start"
+msgstr "শুরুর আগে"
+
+msgid "Both parties accepted the agreement. Payment is now due"
+msgstr "দুই পক্ষই চুক্তি গ্রহণ করেছে। এখন পেমেন্ট প্রদেয়"
+
+msgid "Cancel rental"
+msgstr "ভাড়া বাতিল করুন"
+
+msgid "Card"
+msgstr "কার্ড"
+
+msgid "Cash"
+msgstr "নগদ"
+
+msgid "Confirm payment received"
+msgstr "পেমেন্ট পাওয়া নিশ্চিত করুন"
+
+msgid "Duration"
+msgstr "মেয়াদ"
+
+msgid "End"
+msgstr "শেষ"
+
+msgid "Estimated amount"
+msgstr "আনুমানিক পরিমাণ"
+
+msgid "Full payment"
+msgstr "সম্পূর্ণ পেমেন্ট"
+
+msgid "Hello %(name)s,"
+msgstr "হ্যালো %(name)s,"
+
+msgid "It prepares the agreement for both companies to accept. Nothing is booked until both accept and the advance is paid."
+msgstr "এতে দুই কোম্পানির গ্রহণের জন্য চুক্তি তৈরি হয়। দুই পক্ষ গ্রহণ ও অগ্রিম পরিশোধ না করা পর্যন্ত কিছু বুক হয় না।"
+
+msgid "Nagad"
+msgstr "নগদ (Nagad)"
+
+msgid "No actual reservation, contract or payment is made in this demo."
+msgstr "এই ডেমোতে কোনো প্রকৃত বুকিং, চুক্তি বা পেমেন্ট হয় না।"
+
+msgid "Online payment is not available yet. Pay the provider directly; they confirm it here."
+msgstr "অনলাইন পেমেন্ট এখনো চালু হয়নি। সরাসরি প্রদানকারীকে পরিশোধ করুন; তিনি এখানে নিশ্চিত করবেন।"
+
+msgid "Open the request"
+msgstr "অনুরোধটি খুলুন"
+
+msgid "Pay the provider directly; they confirm it here."
+msgstr "সরাসরি প্রদানকারীকে পরিশোধ করুন; তিনি এখানে নিশ্চিত করবেন।"
+
+msgid "Payment received by provider"
+msgstr "প্রদানকারী পেমেন্ট পেয়েছেন"
+
+msgid "Payment terms in the agreement: on-site 40% advance and 60% after work; off-site 100% before collection."
+msgstr "চুক্তিতে পেমেন্টের শর্ত: অন-সাইটে ৪০% অগ্রিম ও কাজ শেষে ৬০%; অফ-সাইটে নেওয়ার আগে ১০০%।"
+
+msgid "Pending Rental Requests"
+msgstr "অপেক্ষমাণ ভাড়ার অনুরোধ"
+
+msgid "Pending Requests"
+msgstr "অপেক্ষমাণ অনুরোধ"
+
+msgid "Please fill in every required field."
+msgstr "প্রতিটি আবশ্যক ঘর পূরণ করুন।"
+
+msgid "Reference (optional)"
+msgstr "রেফারেন্স (ঐচ্ছিক)"
+
+msgid "Reject this request"
+msgstr "এই অনুরোধ প্রত্যাখ্যান করুন"
+
+msgid "Remaining balance"
+msgstr "বাকি টাকা"
+
+msgid "Rental duration must be between %(a)s and %(b)s days."
+msgstr "ভাড়ার মেয়াদ %(a)s থেকে %(b)s দিনের মধ্যে হতে হবে।"
+
+msgid "Rented"
+msgstr "ভাড়ায় আছে"
+
+msgid "Requested"
+msgstr "অনুরোধ করা"
+
+msgid "Reserved"
+msgstr "সংরক্ষিত"
+
+msgid "Send the owner your dates and business details. The estimate updates as you type."
+msgstr "মালিককে আপনার তারিখ ও ব্যবসার তথ্য পাঠান। লেখার সঙ্গে সঙ্গে হিসাব বদলায়।"
+
+msgid "Sending a request books nothing yet. The owner approves it, then both companies accept the agreement."
+msgstr "অনুরোধ পাঠালে এখনই কিছু বুক হয় না। মালিক অনুমোদন করলে দুই কোম্পানি চুক্তি গ্রহণ করে।"
+
+msgid "Start"
+msgstr "শুরু"
+
+msgid "Statuses update as soon as the equipment owner acts."
+msgstr "যন্ত্রের মালিক পদক্ষেপ নিলেই অবস্থা হালনাগাদ হয়।"
+
+msgid "Submitting creates a demo request. No actual reservation or payment is made."
+msgstr "জমা দিলে একটি ডেমো অনুরোধ তৈরি হয়। কোনো প্রকৃত বুকিং বা পেমেন্ট হয় না।"
+
+msgid "The owner removed this listing"
+msgstr "মালিক এই তালিকা সরিয়ে দিয়েছেন"
+
+msgid "The provider confirmed your payment"
+msgstr "প্রদানকারী আপনার পেমেন্ট নিশ্চিত করেছেন"
+
+msgid "The renter accepted your proposal. Please accept the agreement"
+msgstr "ভাড়াটিয়া আপনার প্রস্তাব গ্রহণ করেছেন। অনুগ্রহ করে চুক্তি গ্রহণ করুন"
+
+msgid "This machine is not in the marketplace."
+msgstr "এই মেশিনটি মার্কেটপ্লেসে নেই।"
+
+msgid "This machine is offered only as a production partnership."
+msgstr "এই মেশিনটি শুধু উৎপাদন অংশীদারিত্বে দেওয়া হয়।"
+
+msgid "Total Requests"
+msgstr "মোট অনুরোধ"
+
+msgid "View machine"
+msgstr "মেশিন দেখুন"
+
+msgid "When"
+msgstr "কখন"
+
+msgid "Your company must be verified before you can accept a rental agreement."
+msgstr "ভাড়ার চুক্তি গ্রহণের আগে আপনার কোম্পানি যাচাই হতে হবে।"
+
+msgid "bKash"
+msgstr "বিকাশ"
+
+msgid "maximum"
+msgstr "সর্বোচ্চ"
+
+msgid "A production report needs your confirmation"
+msgstr "একটি উৎপাদন রিপোর্ট আপনার নিশ্চিতকরণের অপেক্ষায়"
+
+msgid "A proposal books nothing. If the owner accepts it, both companies review and accept a partnership agreement."
+msgstr "প্রস্তাবে কিছু বুক হয় না। মালিক গ্রহণ করলে দুই কোম্পানি অংশীদারিত্ব চুক্তি দেখে গ্রহণ করে।"
+
+msgid "Accepted by the equipment owner"
+msgstr "যন্ত্রের মালিক গ্রহণ করেছেন"
+
+msgid "Active Partnerships"
+msgstr "সক্রিয় অংশীদারিত্ব"
+
+msgid "Active partnerships"
+msgstr "সক্রিয় অংশীদারিত্ব"
+
+msgid "An accepted proposal leads to a partnership agreement that both companies accept."
+msgstr "গৃহীত প্রস্তাব থেকে একটি অংশীদারিত্ব চুক্তি হয়, যা দুই কোম্পানিই গ্রহণ করে।"
+
+msgid "Approved production partnerships"
+msgstr "অনুমোদিত উৎপাদন অংশীদারিত্ব"
+
+msgid "Approved, confirmed or active"
+msgstr "অনুমোদিত, নিশ্চিত বা সক্রিয়"
+
+msgid "Ask for a correction"
+msgstr "সংশোধনের অনুরোধ করুন"
+
+msgid "Both parties accepted the agreement"
+msgstr "দুই পক্ষই চুক্তি গ্রহণ করেছে"
+
+msgid "Completion"
+msgstr "সমাপ্তি"
+
+msgid "Direct costs"
+msgstr "সরাসরি খরচ"
+
+msgid "Electricity and operating costs"
+msgstr "বিদ্যুৎ ও পরিচালন খরচ"
+
+msgid "Enter a production quantity of at least 1."
+msgstr "উৎপাদনের পরিমাণ কমপক্ষে ১ লিখুন।"
+
+msgid "Equipment owner"
+msgstr "যন্ত্রের মালিক"
+
+msgid "Estimated owner share (open + active)"
+msgstr "মালিকের আনুমানিক অংশ (খোলা + সক্রিয়)"
+
+msgid "Estimated total direct costs"
+msgstr "আনুমানিক মোট সরাসরি খরচ"
+
+msgid "Estimated total revenue"
+msgstr "আনুমানিক মোট রাজস্ব"
+
+msgid "Explain what you would like to change."
+msgstr "কী পরিবর্তন চান তা লিখুন।"
+
+msgid "Figures are the renter's estimates until the final production report."
+msgstr "চূড়ান্ত উৎপাদন রিপোর্টের আগ পর্যন্ত অঙ্কগুলো ভাড়াটের অনুমান।"
+
+msgid "Fixed rental requests and partnership proposals"
+msgstr "নির্দিষ্ট ভাড়ার অনুরোধ ও অংশীদারিত্ব প্রস্তাব"
+
+msgid "Illustrative estimates from the proposals"
+msgstr "প্রস্তাবগুলো থেকে উদাহরণমূলক অনুমান"
+
+msgid "Instead of paying a fixed rent, submit your production plan and propose sharing the project's revenue or profit with the equipment owner."
+msgstr "নির্দিষ্ট ভাড়া না দিয়ে আপনার উৎপাদন পরিকল্পনা জমা দিন এবং প্রকল্পের রাজস্ব বা মুনাফা যন্ত্রের মালিকের সাথে ভাগ করার প্রস্তাব দিন।"
+
+msgid "It prepares the partnership agreement for both companies to review and accept."
+msgstr "এটি দুই কোম্পানির দেখা ও গ্রহণের জন্য অংশীদারিত্ব চুক্তি তৈরি করে।"
+
+msgid "Labour cost"
+msgstr "শ্রম খরচ"
+
+msgid "Live calculation"
+msgstr "তাৎক্ষণিক হিসাব"
+
+msgid "No advance was agreed. Start when the machine is ready for production."
+msgstr "কোনো অগ্রিম সম্মত হয়নি। মেশিন উৎপাদনের জন্য প্রস্তুত হলে শুরু করুন।"
+
+msgid "Notes"
+msgstr "নোট"
+
+msgid "Other agreed direct costs"
+msgstr "অন্যান্য সম্মত সরাসরি খরচ"
+
+msgid "Owner %"
+msgstr "মালিকের %"
+
+msgid "Owner gets a percentage of revenue minus agreed direct costs."
+msgstr "মালিক রাজস্ব থেকে সম্মত সরাসরি খরচ বাদ দিয়ে তার একটি শতাংশ পান।"
+
+msgid "Owner gets a percentage of total revenue. Simple; costs do not matter."
+msgstr "মালিক মোট রাজস্বের একটি শতাংশ পান। সহজ; খরচের প্রভাব নেই।"
+
+msgid "Owner percentage"
+msgstr "মালিকের শতাংশ"
+
+msgid "Owner share"
+msgstr "মালিকের অংশ"
+
+msgid "Owner's share"
+msgstr "মালিকের অংশ"
+
+msgid "Partnership agreement"
+msgstr "অংশীদারিত্ব চুক্তি"
+
+msgid "Partnership proposal accepted"
+msgstr "অংশীদারিত্ব প্রস্তাব গৃহীত"
+
+msgid "Pending, under review or in negotiation"
+msgstr "অপেক্ষমাণ, পর্যালোচনাধীন বা আলোচনায়"
+
+msgid "Planned period"
+msgstr "পরিকল্পিত সময়কাল"
+
+msgid "Product"
+msgstr "পণ্য"
+
+msgid "Production partnership. The owner's share is settled after the final production report"
+msgstr "উৎপাদন অংশীদারিত্ব। চূড়ান্ত উৎপাদন রিপোর্টের পরে মালিকের অংশ পরিশোধ হয়"
+
+msgid "Production report"
+msgstr "উৎপাদন রিপোর্ট"
+
+msgid "Production report submitted"
+msgstr "উৎপাদন রিপোর্ট জমা হয়েছে"
+
+msgid "Profit share: the agreed percentage of (revenue minus agreed direct costs: raw materials, labour, electricity and operating, other agreed costs). Overheads are not deducted unless agreed"
+msgstr "মুনাফা ভাগ: (রাজস্ব বাদ সম্মত সরাসরি খরচ: কাঁচামাল, শ্রম, বিদ্যুৎ ও পরিচালন, অন্যান্য সম্মত খরচ)-এর সম্মত শতাংশ। সম্মতি ছাড়া ওভারহেড বাদ যায় না"
+
+msgid "Project"
+msgstr "প্রকল্প"
+
+msgid "Project duration"
+msgstr "প্রকল্পের সময়কাল"
+
+msgid "Proposal revised"
+msgstr "প্রস্তাব সংশোধিত"
+
+msgid "Proposal submitted"
+msgstr "প্রস্তাব জমা হয়েছে"
+
+msgid "Proposed owner percentage"
+msgstr "প্রস্তাবিত মালিকের শতাংশ"
+
+msgid "Quantity"
+msgstr "পরিমাণ"
+
+msgid "Quantity produced and how you worked it out"
+msgstr "উৎপাদিত পরিমাণ এবং কীভাবে হিসাব করেছেন"
+
+msgid "Raw material cost"
+msgstr "কাঁচামালের খরচ"
+
+msgid "Report confirmed. Owner's share calculated"
+msgstr "রিপোর্ট নিশ্চিত হয়েছে। মালিকের অংশ হিসাব করা হয়েছে"
+
+msgid "Report returned for correction"
+msgstr "রিপোর্ট সংশোধনের জন্য ফেরত পাঠানো হয়েছে"
+
+msgid "Reported revenue"
+msgstr "রিপোর্টকৃত রাজস্ব"
+
+msgid "Revenue share: the agreed percentage of the gross sales value of the finished products"
+msgstr "রাজস্ব ভাগ: তৈরি পণ্যের মোট বিক্রয়মূল্যের সম্মত শতাংশ"
+
+msgid "Revenue under the agreed method (BDT)"
+msgstr "সম্মত পদ্ধতিতে রাজস্ব (টাকা)"
+
+msgid "Send back to the renter"
+msgstr "ভাড়াটের কাছে ফেরত পাঠান"
+
+msgid "Submitting creates a demo proposal. It does not create a legal contract."
+msgstr "জমা দিলে একটি ডেমো প্রস্তাব তৈরি হয়। কোনো আইনি চুক্তি হয় না।"
+
+msgid "The accepted proposal has a partnership agreement for both parties to review."
+msgstr "গৃহীত প্রস্তাবের জন্য দুই পক্ষের দেখার মতো একটি অংশীদারিত্ব চুক্তি আছে।"
+
+msgid "The owner asked you to correct the production report"
+msgstr "মালিক আপনাকে উৎপাদন রিপোর্ট সংশোধন করতে বলেছেন"
+
+msgid "The owner confirmed your report"
+msgstr "মালিক আপনার রিপোর্ট নিশ্চিত করেছেন"
+
+msgid "The owner confirmed your report. The owner's share is now due"
+msgstr "মালিক আপনার রিপোর্ট নিশ্চিত করেছেন। এখন মালিকের অংশ প্রদেয়"
+
+msgid "The renter reports quantity produced, sales and agreed direct costs at completion"
+msgstr "কাজ শেষে ভাড়াটে উৎপাদিত পরিমাণ, বিক্রি ও সম্মত সরাসরি খরচ জানাবেন"
+
+msgid "The renter reports the profit: revenue minus the agreed direct costs. The owner's share is the agreed percentage of it."
+msgstr "ভাড়াটে মুনাফা জানান: রাজস্ব বাদ সম্মত সরাসরি খরচ। মালিকের অংশ তার সম্মত শতাংশ।"
+
+msgid "The renter reports the revenue from the finished products. The owner's share is the agreed percentage of it."
+msgstr "ভাড়াটে তৈরি পণ্য থেকে পাওয়া রাজস্ব জানান। মালিকের অংশ তার সম্মত শতাংশ।"
+
+msgid "The report is already confirmed."
+msgstr "রিপোর্ট ইতিমধ্যে নিশ্চিত হয়েছে।"
+
+msgid "There is no report waiting for confirmation."
+msgstr "নিশ্চিত করার মতো কোনো রিপোর্ট নেই।"
+
+msgid "This agreement comes from an accepted partnership proposal."
+msgstr "এই চুক্তি একটি গৃহীত অংশীদারিত্ব প্রস্তাব থেকে এসেছে।"
+
+msgid "Update report"
+msgstr "রিপোর্ট হালনাগাদ করুন"
+
+msgid "Waiting for the renter's production report."
+msgstr "ভাড়াটের উৎপাদন রিপোর্টের অপেক্ষায়।"
+
+msgid "What needs correcting?"
+msgstr "কী সংশোধন করতে হবে?"
+
+msgid "Within 15 days of the final production report"
+msgstr "চূড়ান্ত উৎপাদন রিপোর্টের ১৫ দিনের মধ্যে"
+
+msgid "estimate"
+msgstr "আনুমানিক"
+
+msgid "kg"
+msgstr "কেজি"
+
+msgid "metres"
+msgstr "মিটার"
+
+msgid "packs"
+msgstr "প্যাক"
+
+msgid "pieces"
+msgstr "পিস"
+
+msgid "sets"
+msgstr "সেট"
+
+msgid "tonnes"
+msgstr "টন"
+
+msgid "units"
+msgstr "ইউনিট"
+
+msgid "Add this machine's purchase price, purchase date and useful life below to see its depreciation."
+msgstr "এই মেশিনের অবচয় দেখতে নিচে এর ক্রয়মূল্য, ক্রয়ের তারিখ ও ব্যবহারযোগ্য আয়ু যোগ করুন।"
+
+msgid "Daily × 26"
+msgstr "দৈনিক × ২৬"
+
+msgid "Daily ÷ 8"
+msgstr "দৈনিক ÷ ৮"
+
+msgid "Payments and earnings"
+msgstr "পেমেন্ট ও আয়"
+
+msgid "Payments received in the period"
+msgstr "এই সময়ে পাওয়া পেমেন্ট"
+
+msgid "Receipt"
+msgstr "রসিদ"
+
+msgid "Suggested daily rate"
+msgstr "প্রস্তাবিত দৈনিক ভাড়া"
+
+msgid "Suggested hourly rate"
+msgstr "প্রস্তাবিত ঘণ্টাপ্রতি ভাড়া"
+
+msgid "Suggested monthly rate"
+msgstr "প্রস্তাবিত মাসিক ভাড়া"
+
+msgid "All figures come from records on MAKRON. Hours assume 8 working hours per rental day. Economic value is the sum of charges on completed rentals. No environmental or carbon figures are claimed."
+msgstr "সব সংখ্যা MAKRON-এর রেকর্ড থেকে নেওয়া। প্রতি ভাড়ার দিনে ৮ কর্মঘণ্টা ধরা হয়েছে। অর্থনৈতিক মূল্য হলো সম্পন্ন ভাড়ার চার্জের যোগফল। কোনো পরিবেশগত বা কার্বন সংখ্যা দাবি করা হয় না।"
+
+msgid "Approved / in progress"
+msgstr "অনুমোদিত / চলমান"
+
+msgid "Available Equipment"
+msgstr "প্রাপ্য যন্ত্রপাতি"
+
+msgid "Average utilization"
+msgstr "গড় ব্যবহার"
+
+msgid "Awaiting review"
+msgstr "পর্যালোচনার অপেক্ষায়"
+
+msgid "Calculated from the records on MAKRON."
+msgstr "MAKRON-এর রেকর্ড থেকে হিসাব করা।"
+
+msgid "Daily rental rate"
+msgstr "দৈনিক ভাড়া"
+
+msgid "Dashboards and analytics"
+msgstr "ড্যাশবোর্ড ও বিশ্লেষণ"
+
+msgid "Each bar is 100% of the machine's time over the last 90 days, from its bookings."
+msgstr "প্রতিটি বার গত ৯০ দিনে মেশিনের সময়ের ১০০%, বুকিং থেকে হিসাব করা।"
+
+msgid "Illustrative Rental Revenue"
+msgstr "উদাহরণমূলক ভাড়া আয়"
+
+msgid "Interpretation is generated from the percentages above using fixed thresholds (60% and 40%). It is not a forecast."
+msgstr "ব্যাখ্যাটি ওপরের শতাংশ থেকে নির্দিষ্ট সীমা (৬০% ও ৪০%) ধরে তৈরি। এটি কোনো পূর্বাভাস নয়।"
+
+msgid "Listings that are published and not marked Currently Unavailable"
+msgstr "যে তালিকাগুলো প্রকাশিত এবং \"বর্তমানে অপ্রাপ্য\" চিহ্নিত নয়"
+
+msgid "Machines tracked"
+msgstr "পর্যবেক্ষিত মেশিন"
+
+msgid "New machine listed"
+msgstr "নতুন মেশিন তালিকাভুক্ত"
+
+msgid "No recent activity"
+msgstr "সাম্প্রতিক কোনো কার্যক্রম নেই"
+
+msgid "No sensors, telemetry or IoT devices are connected. Each machine's figure is its booked days (confirmed, active or completed rentals) over the last 90 days."
+msgstr "কোনো সেন্সর, টেলিমেট্রি বা আইওটি ডিভাইস যুক্ত নেই। প্রতিটি মেশিনের সংখ্যা গত ৯০ দিনে তার বুক করা দিন (নিশ্চিত, চলমান বা সম্পন্ন ভাড়া) থেকে নেওয়া।"
+
+msgid "Partnership agreement prepared"
+msgstr "অংশীদারিত্ব চুক্তি প্রস্তুত"
+
+msgid "Partnership cancelled"
+msgstr "অংশীদারিত্ব বাতিল"
+
+msgid "Partnership completed"
+msgstr "অংশীদারিত্ব সম্পন্ন"
+
+msgid "Partnership proposal revised"
+msgstr "অংশীদারিত্ব প্রস্তাব সংশোধিত"
+
+msgid "Rental terms adjusted"
+msgstr "ভাড়ার শর্ত পরিবর্তিত"
+
+msgid "Sum of approved, active and completed fixed-rental requests. Illustrative only"
+msgstr "অনুমোদিত, চলমান ও সম্পন্ন নির্দিষ্ট ভাড়ার অনুরোধের যোগফল। শুধু উদাহরণমূলক"
+
+msgid "Terms updated. The marketplace and dashboard use the new terms"
+msgstr "শর্ত হালনাগাদ হয়েছে। মার্কেটপ্লেস ও ড্যাশবোর্ড নতুন শর্ত ব্যবহার করে"
+
+msgid "The marketplace, request forms and this dashboard use the new terms right away."
+msgstr "মার্কেটপ্লেস, অনুরোধ ফর্ম ও এই ড্যাশবোর্ড সঙ্গে সঙ্গে নতুন শর্ত ব্যবহার করে।"
+
+msgid "Total Listed Equipment"
+msgstr "মোট তালিকাভুক্ত যন্ত্রপাতি"
+
+msgid "Utilization from bookings — no live machine monitoring is connected."
+msgstr "বুকিং থেকে ব্যবহার — কোনো লাইভ মেশিন পর্যবেক্ষণ যুক্ত নেই।"
+
+msgid "Verification status changed"
+msgstr "যাচাই অবস্থা বদলেছে"
+
+msgid "Your rental requests and partnership proposals by stage."
+msgstr "ধাপ অনুযায়ী আপনার ভাড়ার অনুরোধ ও অংশীদারিত্ব প্রস্তাব।"
+
+msgid "idle"
+msgstr "অলস"
+
+msgid "per %(unit)s"
+msgstr "প্রতি %(unit)s"
+
+msgid "After a rental is completed, both companies can review it from the rental page."
+msgstr "ভাড়া সম্পন্ন হওয়ার পর দুই কোম্পানিই ভাড়ার পাতা থেকে রিভিউ দিতে পারে।"
+
+msgid "An administrator hid this review, so it cannot be changed."
+msgstr "একজন প্রশাসক এই রিভিউটি লুকিয়েছেন, তাই এটি বদলানো যাবে না।"
+
+msgid "Cancellation requested. An administrator will review it"
+msgstr "বাতিলের অনুরোধ পাঠানো হয়েছে। একজন প্রশাসক এটি পর্যালোচনা করবেন"
+
+msgid "Decision saved"
+msgstr "সিদ্ধান্ত সংরক্ষিত হয়েছে"
+
+msgid "Dispute submitted"
+msgstr "বিরোধ জমা দেওয়া হয়েছে"
+
+msgid "Each switch covers the notification in MAKRON and the email about it."
+msgstr "প্রতিটি সুইচ MAKRON-এর নোটিফিকেশন ও তার ইমেইল দুটোই নিয়ন্ত্রণ করে।"
+
+msgid "Give a reason for hiding the review."
+msgstr "রিভিউ লুকানোর কারণ লিখুন।"
+
+msgid "Hidden by privacy setting"
+msgstr "গোপনীয়তা সেটিংয়ের কারণে লুকানো"
+
+msgid "New messages"
+msgstr "নতুন বার্তা"
+
+msgid "PDF, PNG or JPG, up to 5 MB"
+msgstr "PDF, PNG বা JPG, সর্বোচ্চ ৫ MB"
+
+msgid "Partnership proposal updates"
+msgstr "অংশীদারিত্ব প্রস্তাবের হালনাগাদ"
+
+msgid "Preferences saved"
+msgstr "পছন্দসমূহ সংরক্ষিত হয়েছে"
+
+msgid "Refunded"
+msgstr "রিফান্ড হয়েছে"
+
+msgid "Remove this review for good?"
+msgstr "এই রিভিউটি স্থায়ীভাবে মুছে ফেলবেন?"
+
+msgid "Rental request updates"
+msgstr "ভাড়ার অনুরোধের হালনাগাদ"
+
+msgid "Review hidden"
+msgstr "রিভিউ লুকানো হয়েছে"
+
+msgid "Review not found."
+msgstr "রিভিউ পাওয়া যায়নি।"
+
+msgid "Review removed"
+msgstr "রিভিউ মুছে ফেলা হয়েছে"
+
+msgid "Review restored"
+msgstr "রিভিউ আবার দেখানো হচ্ছে"
+
+msgid "Review submitted"
+msgstr "রিভিউ জমা দেওয়া হয়েছে"
+
+msgid "Reviews and disputes"
+msgstr "রিভিউ ও বিরোধ"
+
+msgid "Save preferences"
+msgstr "পছন্দসমূহ সংরক্ষণ করুন"
+
+msgid "Show my phone number to the other party in requests and proposals"
+msgstr "অনুরোধ ও প্রস্তাবে অপর পক্ষকে আমার ফোন নম্বর দেখান"
+
+msgid "Something went wrong. Please try again."
+msgstr "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।"
+
+msgid "Sort"
+msgstr "সাজান"
+
+msgid "Unread notifications"
+msgstr "না-পড়া নোটিফিকেশন"
+
+msgid "Verification status changes"
+msgstr "যাচাই অবস্থার পরিবর্তন"
+
+msgid "You already reviewed this rental."
+msgstr "আপনি এই ভাড়ার রিভিউ আগেই দিয়েছেন।"
+
+msgid "Choose a date"
+msgstr "তারিখ বেছে নিন"
+
+msgid "Clear"
+msgstr "মুছুন"
+
+msgid "List"
+msgstr "তালিকা"
+
+msgid "Loading more…"
+msgstr "আরও লোড হচ্ছে…"
+
+msgid "Month"
+msgstr "মাস"
+
+msgid "Nothing booked this month"
+msgstr "এই মাসে কোনো বুকিং নেই"
+
+msgid "Remove all items"
+msgstr "সব মুছে ফেলুন"
+
+msgid "Remove item"
+msgstr "মুছে ফেলুন"
+
+msgid "The results could not be loaded."
+msgstr "ফলাফল লোড করা যায়নি।"
+
+msgid "more"
+msgstr "আরও"
+
+msgid "All day"
+msgstr "সারাদিন"
+
+msgid "Withdraw %(code)s?"
+msgstr "%(code)s প্রত্যাহার করবেন?"
+
+msgid "Hey there, welcome to MAKRON,"
+msgstr "হ্যালো, MAKRON-এ স্বাগতম,"
+
+msgid "shared manufacturing infrastructure"
+msgstr "শেয়ার্ড উৎপাদন অবকাঠামো"
+
+msgid "Check the address, or go back and try again."
+msgstr "ঠিকানাটি দেখুন, অথবা ফিরে গিয়ে আবার চেষ্টা করুন।"
+
+msgid "For your security, forms stop working after a while or when cookies are blocked. Go back, reload the page and send it again. If it keeps happening, allow cookies for this site."
+msgstr "আপনার নিরাপত্তার জন্য কিছুক্ষণ পর বা কুকি বন্ধ থাকলে ফর্ম আর কাজ করে না। ফিরে যান, পাতাটি আবার লোড করুন এবং আবার পাঠান। বারবার এমন হলে এই সাইটের জন্য কুকি চালু করুন।"
+
+msgid "Go back and reload"
+msgstr "ফিরে গিয়ে আবার লোড করুন"
+
+msgid "It belongs to another account, or your account does not have access to it."
+msgstr "এটি অন্য কোনো অ্যাকাউন্টের, অথবা এই পাতায় আপনার অ্যাকাউন্টের প্রবেশাধিকার নেই।"
+
+msgid "Something is wrong with this request"
+msgstr "এই অনুরোধে কিছু ভুল আছে"
+
+msgid "This form has expired"
+msgstr "এই ফর্মের মেয়াদ শেষ হয়ে গেছে"
+
+msgid "Too many messages. Please wait a minute and try again."
+msgstr "অনেক বেশি বার্তা পাঠানো হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+
+msgid "Too many new accounts from your network. Please try again in an hour."
+msgstr "আপনার নেটওয়ার্ক থেকে অনেক বেশি নতুন অ্যাকাউন্ট খোলা হয়েছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।"
+
+msgid "You can't open this page"
+msgstr "আপনি এই পাতাটি খুলতে পারবেন না"
+
+msgid ": Activate to sort"
+msgstr ": সাজাতে চাপুন"
+
+msgid ": Activate to invert sorting"
+msgstr ": উল্টো ক্রমে সাজাতে চাপুন"
+
+msgid ": Activate to remove sorting"
+msgstr ": সাজানো তুলে দিতে চাপুন"
+
+msgid "100%% of the agreed rental charge before collecting the machine"
+msgstr "মেশিন সংগ্রহের আগে সম্মত ভাড়ার ১০০%%"
+
+msgid "40%% advance before usage, remaining 60%% after the work is finished"
+msgstr "ব্যবহারের আগে ৪০%% অগ্রিম, কাজ শেষে বাকি ৬০%%"
+
+msgid "At the provider's factory: 40%% advance and 60%% after the work. At the renter's factory: 100%% of the rental charge before collection. It is never the purchase price of the machine."
+msgstr "প্রদানকারীর কারখানায়: ৪০%% অগ্রিম ও কাজ শেষে ৬০%%। ভাড়াটিয়ার কারখানায়: সংগ্রহের আগে ভাড়ার ১০০%%। এটি কখনোই মেশিনের ক্রয়মূল্য নয়।"
+
+msgid "Desired profit margin (%%)"
+msgstr "কাঙ্ক্ষিত মুনাফা (%%)"
+
+msgid "On-site: 40%% advance, 60%% after work. Off-site: 100%% of the rental charge before collection."
+msgstr "অন-সাইট: ৪০%% অগ্রিম, কাজ শেষে ৬০%%। অফ-সাইট: সংগ্রহের আগে ভাড়ার ১০০%%।"
+
+msgid "The percentage, calculation method, payment date, advance and reporting are agreed first. The 40%% and 100%% rules do not apply."
+msgstr "শতাংশ, হিসাব পদ্ধতি, পেমেন্ট তারিখ, অগ্রিম ও রিপোর্টিং আগে ঠিক হয়। ৪০%% ও ১০০%% নিয়ম প্রযোজ্য নয়।"
+
+msgid "Utilization by machine (%%)"
+msgstr "মেশিনভিত্তিক ব্যবহার (%%)"
+
+msgid "Provider percentage (%%)"
+msgstr "প্রদানকারীর শতাংশ (%%)"
+
+msgid "Interpretation is generated from the illustrative percentages above using fixed thresholds (60%% and 40%%). It is not a forecast."
+msgstr "ব্যাখ্যাটি উপরের উদাহরণমূলক শতাংশ থেকে নির্দিষ্ট সীমা (৬০%% ও ৪০%%) দিয়ে তৈরি। এটি কোনো পূর্বাভাস নয়।"
+
+msgid "No machine is above 60%% utilization."
+msgstr "কোনো মেশিনের ব্যবহার ৬০%% এর বেশি নয়।"
+
+msgid "No machine is below 40%% utilization."
+msgstr "কোনো মেশিনের ব্যবহার ৪০%% এর কম নয়।"
+
+msgid "Owner share = (Revenue − Direct costs) × Owner %%"
+msgstr "মালিকের অংশ = (রাজস্ব − সরাসরি খরচ) × মালিকের %%"
+
+msgid "Owner share = Revenue × Owner %%"
+msgstr "মালিকের অংশ = রাজস্ব × মালিকের %%"
+
+msgid "Owner share must be between 0 and 100%%"
+msgstr "মালিকের অংশ ০ থেকে ১০০%% এর মধ্যে হতে হবে"
+
+msgid "Payment terms in the demo agreement: on-site 40%% advance and 60%% after work; off-site 100%% before collection."
+msgstr "ডেমো চুক্তির পেমেন্ট শর্ত: অন-সাইটে ৪০%% অগ্রিম ও কাজ শেষে ৬০%%; অফ-সাইটে নেওয়ার আগে ১০০%%।"
+
+msgid "Preferred owner share (%%)"
+msgstr "মালিকের পছন্দের অংশ (%%)"
+
+msgid "Proposed owner share (%%)"
+msgstr "প্রস্তাবিত মালিকের অংশ (%%)"
+
+msgid "Share of available time (%%)"
+msgstr "উপলব্ধ সময়ের অংশ (%%)"
+
+msgid "This page is being built. It arrives in Phase %%(phase)s."
+msgstr "এই পেজটি তৈরি হচ্ছে। এটি ধাপ %%(phase)s-এ আসবে।"
+
+msgid "Account created. We sent a code to %%(email)s."
+msgstr "অ্যাকাউন্ট তৈরি হয়েছে। %%(email)s ঠিকানায় একটি কোড পাঠানো হয়েছে।"
+
+msgid "It expires in %%(minutes)s minutes."
+msgstr "এটি %%(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।"
+
+msgid "MAKRON verification code: %%(code)s. It expires in %%(minutes)s minutes."
+msgstr "MAKRON যাচাই কোড: %%(code)s। এটি %%(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।"
+
+msgid "Phase %%(phase)s"
+msgstr "ধাপ %%(phase)s"
+
+msgid "Please wait %%(seconds)s seconds before asking for a new code."
+msgstr "নতুন কোড চাওয়ার আগে %%(seconds)s সেকেন্ড অপেক্ষা করুন।"
+
+msgid "We sent a new code to %%(target)s."
+msgstr "%%(target)s-এ নতুন কোড পাঠানো হয়েছে।"
+
+msgid "Welcome, %%(name)s"
+msgstr "স্বাগতম, %%(name)s"
+
+msgid "Your MAKRON verification code: %%(code)s"
+msgstr "আপনার MAKRON যাচাই কোড: %%(code)s"
+
+msgid "%%(name)s and their company records were deleted."
+msgstr "%%(name)s এবং তাঁর কোম্পানির সব রেকর্ড মুছে ফেলা হয়েছে।"
+
+msgid "%%(name)s approved."
+msgstr "%%(name)s অনুমোদিত হয়েছে।"
+
+msgid "%%(name)s restored."
+msgstr "%%(name)s পুনর্বহাল করা হয়েছে।"
+
+msgid "%%(name)s suspended."
+msgstr "%%(name)s স্থগিত করা হয়েছে।"
+
+msgid "%%(name)s: verification %%(status)s"
+msgstr "%%(name)s: যাচাই — %%(status)s"
+
+msgid "A %%(site_name)s administrator opened or updated your account. Choose your password here:"
+msgstr "%%(site_name)s-এর একজন প্রশাসক আপনার অ্যাকাউন্ট খুলেছেন বা হালনাগাদ করেছেন। এখানে আপনার পাসওয়ার্ড বেছে নিন:"
+
+msgid "Account created. We emailed %%(email)s a link to set a password."
+msgstr "অ্যাকাউন্ট তৈরি হয়েছে। পাসওয়ার্ড ঠিক করার লিংক %%(email)s ঠিকানায় পাঠানো হয়েছে।"
+
+msgid "Account: %%(name)s (%%(email)s). You are editing on the company's behalf; the change is recorded in its history and the verification status stays as it is."
+msgstr "অ্যাকাউন্ট: %%(name)s (%%(email)s)। আপনি কোম্পানির পক্ষে সম্পাদনা করছেন; পরিবর্তনটি এর ইতিহাসে লেখা থাকবে এবং যাচাইয়ের অবস্থা যেমন আছে তেমনই থাকবে।"
+
+msgid "Delete %%(name)s and all their records for good?"
+msgstr "%%(name)s এবং তাঁর সব রেকর্ড চিরতরে মুছবেন?"
+
+msgid "Required documents are missing or were rejected: %%(docs)s"
+msgstr "আবশ্যক নথি নেই বা প্রত্যাখ্যাত হয়েছে: %%(docs)s"
+
+msgid "Set your %%(site_name)s password"
+msgstr "আপনার %%(site_name)s পাসওয়ার্ড ঠিক করুন"
+
+msgid "The verification status of %%(company)s is now: %%(status)s."
+msgstr "%%(company)s-এর যাচাইয়ের অবস্থা এখন: %%(status)s।"
+
+msgid "Upload these documents before submitting: %%(docs)s"
+msgstr "জমা দেওয়ার আগে এই নথিগুলো আপলোড করুন: %%(docs)s"
+
+msgid "We emailed %%(email)s a link to set a password."
+msgstr "পাসওয়ার্ড ঠিক করার লিংক %%(email)s ঠিকানায় পাঠানো হয়েছে।"
+
+msgid "Change availability: %%(name)s"
+msgstr "প্রাপ্যতা বদলান: %%(name)s"
+
+msgid "Owner share must be between 0 and 100%%."
+msgstr "মালিকের ভাগ ০ থেকে ১০০%%-এর মধ্যে হতে হবে।"
+
+msgid "Page %%(n)s of %%(total)s"
+msgstr "পৃষ্ঠা %%(n)s / %%(total)s"
+
+msgid "Partnership proposals arrive in Phase %%(n)s."
+msgstr "অংশীদারিত্বের প্রস্তাব ধাপ %%(n)s-এ আসবে।"
+
+msgid "Photo %%(n)s"
+msgstr "ছবি %%(n)s"
+
+msgid "Saved machines not in the marketplace at the moment: %%(n)s"
+msgstr "এই মুহূর্তে মার্কেটপ্লেসে নেই এমন সংরক্ষিত মেশিন: %%(n)s"
+
+msgid "Sending rental requests arrives in Phase %%(n)s."
+msgstr "ভাড়ার অনুরোধ পাঠানো ধাপ %%(n)s-এ আসবে।"
+
+msgid "Since %%(year)s"
+msgstr "%%(year)s সাল থেকে"
+
+msgid "Your listing \"%%(name)s\" was approved."
+msgstr "আপনার তালিকা \"%%(name)s\" অনুমোদিত হয়েছে।"
+
+msgid "Your listing \"%%(name)s\" was not approved."
+msgstr "আপনার তালিকা \"%%(name)s\" অনুমোদিত হয়নি।"
+
+msgid "Your listing %%(name)s: %%(status)s"
+msgstr "আপনার তালিকা %%(name)s: %%(status)s"
+
+msgid "After payment only an administrator can cancel a rental. Write to %%(email)s and explain why."
+msgstr "পেমেন্টের পর শুধু অ্যাডমিন ভাড়া বাতিল করতে পারেন। %%(email)s-এ লিখে কারণ জানান।"
+
+msgid "Hello %%(name)s,"
+msgstr "হ্যালো %%(name)s,"
+
+msgid "Payment terms in the agreement: on-site 40%% advance and 60%% after work; off-site 100%% before collection."
+msgstr "চুক্তিতে পেমেন্টের শর্ত: অন-সাইটে ৪০%% অগ্রিম ও কাজ শেষে ৬০%%; অফ-সাইটে নেওয়ার আগে ১০০%%।"
+
+msgid "Rental duration must be between %%(a)s and %%(b)s days."
+msgstr "ভাড়ার মেয়াদ %%(a)s থেকে %%(b)s দিনের মধ্যে হতে হবে।"
+
+msgid "Owner %%"
+msgstr "মালিকের %%"
+
+msgid "Each bar is 100%% of the machine's time over the last 90 days, from its bookings."
+msgstr "প্রতিটি বার গত ৯০ দিনে মেশিনের সময়ের ১০০%%, বুকিং থেকে হিসাব করা।"
+
+msgid "Interpretation is generated from the percentages above using fixed thresholds (60%% and 40%%). It is not a forecast."
+msgstr "ব্যাখ্যাটি ওপরের শতাংশ থেকে নির্দিষ্ট সীমা (৬০%% ও ৪০%%) ধরে তৈরি। এটি কোনো পূর্বাভাস নয়।"
+
+msgid "per %%(unit)s"
+msgstr "প্রতি %%(unit)s"
+
+msgid "Withdraw %%(code)s?"
+msgstr "%%(code)s প্রত্যাহার করবেন?"

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n makron static %}
+{# The prototype's "Request a Fixed Rental" (makron/web/src/partner.tsx: RentForm). #}
+{% block title %}{% translate "Request a Fixed Rental" %} · {{ machine.name }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="flow-head">
+    {% with url=machine.photo_url %}{% if url %}<img class="thumb big" src="{{ url }}" alt="">{% else %}<span class="thumb art big" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="{{ machine.category.industry.icon_path }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}{% endwith %}
+    <div>
+      <small><a href="{% url 'machines:detail' machine.pk %}">← {{ machine.name }}</a></small>
+      <h1>{% translate "Request a Fixed Rental" %}</h1>
+      <p class="muted">{% translate "Send the owner your dates and business details. The estimate updates as you type." %}</p>
+      <p class="row"><span>{{ machine.company.name }} · {{ machine.place }}</span><span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span></p>
+    </div>
+  </div>
+
+  {% if problem %}
+  <div class="card pad stack">
+    <p>{{ problem }}</p>
+    <div><a class="btn ghost" href="{% url 'machines:detail' machine.pk %}">{% translate "Back to the machine" %}</a></div>
+  </div>
+  {% else %}
+  <div class="split rev">
+    <form method="post" class="stack" novalidate id="rent-form">
+      {% csrf_token %}
+      {% include "partials/form_errors.html" with form=form %}
+      <div class="card pad stack">
+        <h2>{% translate "Rental period" %}</h2>
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.start %}
+          {% include "partials/field.html" with field=form.end %}
+          {% include "partials/field.html" with field=form.mode %}
+          {% include "partials/field.html" with field=form.location %}
+        </div>
+        <p class="err" role="alert" id="range-error" hidden>{% blocktranslate with a=machine.min_days|num b=machine.max_days|num %}Rental duration must be between {{ a }} and {{ b }} days.{% endblocktranslate %}</p>
+        <p class="muted note">{% translate "Minimum" %} {{ machine.min_days|num }} · {% translate "maximum" %} {{ machine.max_days|num }} {% translate "days" %}. {% translate "Earliest start" %}: {{ today|date:"j M Y"|num }}.</p>
+      </div>
+      <div class="card pad stack">
+        <h2>{% translate "Business information" %}</h2>
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.business %}
+          {% include "partials/field.html" with field=form.contact %}
+          {% include "partials/field.html" with field=form.phone %}
+        </div>
+      </div>
+      <div class="card pad stack">
+        <h2>{% translate "Intended use" %}</h2>
+        <div class="fields">
+          {% include "partials/field.html" with field=form.usage wide=True %}
+          {% include "partials/field.html" with field=form.notes wide=True %}
+        </div>
+      </div>
+      {% if DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Simulated Request" %}</b> <span>{% translate "Submitting creates a demo request. No actual reservation or payment is made." %}</span></div>
+      {% else %}<p class="muted note">{% translate "Sending a request books nothing yet. The owner approves it, then both companies accept the agreement." %}</p>{% endif %}
+      <div><button type="submit" class="btn">{% translate "Submit rental request" %}</button></div>
+    </form>
+
+    <aside class="card pad sticky estimate" aria-live="polite" id="estimate"
+           data-unit="{{ estimate.unit }}" data-rate="{{ estimate.rate }}" data-hours="{{ estimate.hours }}"
+           data-min="{{ estimate.min }}" data-max="{{ estimate.max }}"
+           data-day="{% translate 'day' %}" data-days="{% translate 'days' %}">
+      <h2>{% translate "Estimate" %}</h2>
+      <dl>
+        <div><dt>{% translate "Equipment" %}</dt><dd>{{ machine.name }}</dd></div>
+        <div><dt>{% translate "Rental duration" %}</dt><dd data-out="duration">—</dd></div>
+        <div><dt>{% if machine.rate_unit == "day" %}{% translate "Daily rental price" %}{% elif machine.rate_unit == "hour" %}{% translate "Hourly rate (8 hours a day)" %}{% else %}{% translate "Monthly rate" %}{% endif %}</dt><dd>{{ machine.rate|money }}</dd></div>
+        <div class="total"><dt>{% translate "Estimated total cost" %}</dt><dd data-out="total">—</dd></div>
+      </dl>
+      <p class="muted note">{% if machine.rate_unit == "day" %}{% translate "Estimated Rental Cost = Daily Rental Price × Number of Rental Days." %}{% elif machine.rate_unit == "hour" %}{% translate "Estimate = hourly rate × 8 hours × days." %}{% else %}{% translate "Estimate = monthly rate × each started 30-day block." %}{% endif %}</p>
+      <p class="muted note">{% translate "Payment terms in the agreement: on-site 40% advance and 60% after work; off-site 100% before collection." %}</p>
+    </aside>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/rental.js' %}" defer></script>{% endblock %}

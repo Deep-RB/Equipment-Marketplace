@@ -1,0 +1,49 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's admin Reviews (makron/web/src/admin.tsx): ratings by machine, then every review. #}
+{% block workspace %}
+<div class="stack">
+  <div class="card pad">
+    <h2>{% translate "Ratings by machine" %}</h2>
+    {% if rated %}
+    <table class="dt-client" id="ratings">
+      <thead><tr><th>{% translate "Machine" %}</th><th>{% translate "Provider" %}</th><th>{% translate "Rating" %}</th></tr></thead>
+      <tbody>{% for m in rated %}<tr><td><a href="{{ m.get_absolute_url }}">{{ m.name }}</a></td><td>{{ m.company.name }}</td>
+        <td data-order="{{ m.rating_avg }}">{% include "trust/_rating.html" with average=m.rating count=m.review_count %}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% else %}<p class="empty">{% translate "No reviews yet" %}</p>{% endif %}
+  </div>
+  <div class="card pad">
+    <h2>{% translate "All reviews" %}</h2>
+    {% if reviews %}
+    <table class="dt-client" id="all-reviews">
+      <thead><tr><th>{% translate "Machine" %}</th><th>{% translate "Written by" %}</th><th>{% translate "Rating" %}</th><th>{% translate "Review" %}</th><th>{% translate "Status" %}</th><th data-orderable="false">{% translate "Actions" %}</th></tr></thead>
+      <tbody>{% for r in reviews %}<tr>
+        <td><a href="{{ r.machine.get_absolute_url }}">{{ r.machine.name }}</a><br><small><a href="{% url 'rentals:detail' r.rental_id %}">{{ r.rental.code }}</a></small></td>
+        <td>{{ r.company_name }}<br><small class="muted">{% if r.by_provider %}{% translate "Provider" %}{% else %}{% translate "Renter" %}{% endif %} · {{ r.created_at|date:"j M Y"|num }}</small></td>
+        <td data-order="{{ r.rating }}">{% include "trust/_stars.html" with value=r.rating %}</td>
+        <td>{{ r.body|default:"—"|truncatechars:240 }}</td>
+        <td><span class="badge {% if r.hidden %}bad{% else %}ok{% endif %}">{% if r.hidden %}{% translate "Hidden" %}{% else %}{% translate "Visible" %}{% endif %}</span>{% if r.hidden_reason %}<p class="note">{{ r.hidden_reason }}</p>{% endif %}</td>
+        <td><div class="row">
+          {% if r.hidden %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}"><button type="submit" name="action" value="restore" class="btn ghost sm">{% translate "Restore" %}</button></form>
+          {% else %}
+          <details class="inline-form ask"><summary class="btn ghost sm">{% translate "Hide" %}</summary>
+            <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}">
+              <label><span>{% translate "Reason for hiding this review" %} <em aria-hidden="true">*</em></span><textarea name="reason" rows="2" maxlength="300" required></textarea></label>
+              <div><button type="submit" name="action" value="hide" class="btn sm">{% translate "Hide" %}</button></div>
+            </form>
+          </details>
+          {% endif %}
+          <details class="inline-form ask"><summary class="btn ghost sm">{% translate "Remove" %}</summary>
+            <form method="post" class="row">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}">
+              <span>{% translate "Remove this review for good?" %}</span><button type="submit" name="action" value="remove" class="btn danger sm">{% translate "Remove" %}</button>
+            </form>
+          </details>
+        </div></td>
+      </tr>{% endfor %}</tbody>
+    </table>
+    {% else %}<p class="empty">{% translate "No reviews yet" %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

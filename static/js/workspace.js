@@ -1,21 +1,23 @@
-/* Workspace pages: confirm buttons, searchable dropdowns (Select2) and
-   server-side tables (DataTables). The libraries are loaded only on pages
-   that need them; everything here works without them too. */
+/* Workspace pages: confirm buttons, dialogs, auto-submitting pickers and
+   fields that show or hide others. Dropdowns, tables and calendars are set up
+   by ui.js on every page. Everything here works without JavaScript too. */
 (function () {
   "use strict";
-  var textNode = document.getElementById("ui-text");
-  var T = textNode ? JSON.parse(textNode.textContent) : {};
-  var bangla = (document.documentElement.lang || "").indexOf("bn") === 0;
-  function digits(value) {
-    var s = String(value);
-    return bangla ? s.replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }) : s;
-  }
 
   // <button data-confirm="Question?"> asks before its form is sent.
   document.addEventListener("submit", function (e) {
     var button = e.submitter;
     var question = (button && button.getAttribute("data-confirm")) || e.target.getAttribute("data-confirm");
     if (question && !window.confirm(question)) e.preventDefault();
+  });
+
+  // <form data-autosubmit> (a period or machine picker) reloads as soon as a
+  // value changes; without JavaScript its Show button does the same.
+  document.querySelectorAll("form[data-autosubmit]").forEach(function (form) {
+    form.addEventListener("change", function (e) {
+      if (e.target.type === "date" && e.target.value && !e.target.checkValidity()) return;
+      form.submit();
+    });
   });
 
   // Show the CAAB number field only when CAAB applies.
@@ -27,65 +29,71 @@
     sync();
   });
 
-  var $ = window.jQuery;
-  if (!$) return;
-
-  if ($.fn.select2) {
-    $("select.select2").each(function () {
-      var $select = $(this);
-      $select.select2({
-        width: "100%",
-        minimumResultsForSearch: 6,
-        dropdownParent: $select.parent(),
-        language: {
-          noResults: function () { return T.noResults || "No results found"; },
-          searching: function () { return T.searching || "Searching…"; }
-        }
-      });
-    });
+  // Confirm dialogs, as in the prototype: a button with data-dialog="kind" opens
+  // <dialog id="dlg-kind">, sends its form to data-url and fills [data-fill] from
+  // the button's data-* values. The submit button waits until every check is
+  // ticked and every required note is written.
+  var labelsNode = document.getElementById("check-labels");
+  var CHECK_LABELS = labelsNode ? JSON.parse(labelsNode.textContent) : {};
+  function ready(dialog) {
+    var form = dialog.querySelector("form");
+    var ok = Array.prototype.every.call(form.querySelectorAll('input[type="checkbox"]'), function (b) { return b.checked; })
+      && Array.prototype.every.call(form.querySelectorAll("[required]"), function (f) { return f.value.trim() !== ""; });
+    var submit = form.querySelector("[data-submit]");
+    if (submit) submit.disabled = !ok;
   }
-
-  if (window.DataTable) {
-    // Short lists rendered by the page: sort and search in the browser, keep the page's order at first.
-    document.querySelectorAll("table.dt-client").forEach(function (table) {
-      var rows = table.tBodies[0] ? table.tBodies[0].rows.length : 0;
-      new window.DataTable(table, {
-        order: [],
-        paging: rows > 25,
-        pageLength: 25,
-        info: rows > 25,
-        searching: rows > 8,
-        autoWidth: false,
-        language: T.dt,
-        formatNumber: digits  // th data-orderable="false" is read by DataTables itself
-      });
+  function openDialog(button) {
+    var dialog = document.getElementById("dlg-" + button.getAttribute("data-dialog"));
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    var form = dialog.querySelector("form");
+    form.reset();
+    // setAttribute: the form has an input named "action", which hides form.action.
+    if (button.getAttribute("data-url")) form.setAttribute("action", button.getAttribute("data-url"));
+    dialog.querySelectorAll("[data-fill]").forEach(function (el) {
+      el.textContent = button.getAttribute("data-" + el.getAttribute("data-fill")) || "";
     });
-
-    document.querySelectorAll("table[data-source]").forEach(function (table) {
-      var columns = Array.prototype.map.call(table.querySelectorAll("thead th"), function (th) {
-        return { data: th.getAttribute("data-name"), orderable: th.getAttribute("data-orderable") !== "false" };
-      });
-      var filters = document.querySelectorAll('[data-dt-filter="' + table.id + '"]');
-      var dt = new window.DataTable(table, {
-        serverSide: true,
-        processing: true,
-        searchDelay: 350,
-        pageLength: 25,
-        lengthMenu: [10, 25, 50, 100],
-        autoWidth: false,
-        order: JSON.parse(table.getAttribute("data-order") || "[]"),
-        columns: columns,
-        language: T.dt,
-        formatNumber: digits,
-        ajax: {
-          url: table.getAttribute("data-source"),
-          data: function (d) { filters.forEach(function (f) { d[f.name] = f.value; }); }
-        }
-      });
-      filters.forEach(function (f) {
-        f.addEventListener("change", function () { dt.ajax.reload(); });
-        if ($) $(f).on("select2:select select2:clear", function () { dt.ajax.reload(); });
-      });
+    dialog.querySelectorAll("[data-value]").forEach(function (el) {
+      el.value = button.getAttribute("data-" + el.getAttribute("data-value")) || "";
     });
+    var verified = button.getAttribute("data-verified") === "1";
+    dialog.querySelectorAll("[data-if-verified]").forEach(function (el) { el.hidden = !verified; });
+    dialog.querySelectorAll("[data-if-not-verified]").forEach(function (el) { el.hidden = verified; });
+    var box = dialog.querySelector("[data-checks]");
+    if (box) {
+      box.textContent = "";
+      JSON.parse(button.getAttribute("data-checks") || "[]").forEach(function (key) {
+        var label = document.createElement("label"), input = document.createElement("input"), text = document.createElement("span");
+        label.className = "check";
+        input.type = "checkbox"; input.name = "checks"; input.value = key;
+        text.textContent = CHECK_LABELS[key] || key;
+        label.appendChild(input); label.appendChild(text); box.appendChild(label);
+      });
+    }
+    ready(dialog);
+    dialog.showModal();
+    var first = form.querySelector('input[type="checkbox"], textarea, select');
+    if (first) first.focus();
   }
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-dialog]");
+    if (opener) { e.preventDefault(); openDialog(opener); return; }
+    var closer = e.target.closest("[data-close]");
+    if (closer && closer.closest("dialog")) { closer.closest("dialog").close(); return; }
+    if (e.target.tagName === "DIALOG") e.target.close();  // a click on the backdrop
+  });
+  document.querySelectorAll("dialog.dialog").forEach(function (dialog) {
+    dialog.addEventListener("input", function () { ready(dialog); });
+    dialog.addEventListener("change", function () { ready(dialog); });
+    // A dialog whose form came back with errors opens again by itself.
+    if (dialog.hasAttribute("data-open") && typeof dialog.showModal === "function") dialog.showModal();
+  });
+
+  // <input type="checkbox" data-shows="id"> shows the element with that id only while ticked.
+  document.querySelectorAll("input[data-shows]").forEach(function (box) {
+    var target = document.getElementById(box.getAttribute("data-shows"));
+    function sync() { if (target) target.hidden = !box.checked; }
+    box.addEventListener("change", sync);
+    box.form && box.form.addEventListener("reset", function () { setTimeout(sync, 0); });
+    sync();
+  });
 })();

@@ -1,0 +1,16 @@
+{% load i18n makron %}
+{% if partner_stats.recent %}
+<div class="card pad">
+  <div class="row between"><h2>{% translate "Recent partnership proposals" %}</h2><a href="{% url 'workspace:owner' 'proposals' %}">{% translate "View all" %}</a></div>
+  <div class="scroll"><table class="dt-client">
+    <thead><tr><th>{% translate "Proposal ID" %}</th><th>{% translate "Renter" %}</th><th>{% translate "Project" %}</th><th>{% translate "Equipment" %}</th><th>{% translate "Sharing model" %}</th><th>{% translate "Owner share" %}</th><th>{% translate "Status" %}</th></tr></thead>
+    <tbody>
+    {% for p in partner_stats.recent %}
+      <tr><td><a href="{{ p.get_absolute_url }}">{{ p.code }}</a></td><td>{{ p.renter.name }}</td><td>{{ p.project }}</td>
+        <td>{% include "rentals/_machine_cell.html" with r=p %}</td><td>{{ p.get_model_display }}</td>
+        <td>{{ p.pct_display|num }}% · {{ p.owner_share|money }}</td><td><span class="badge {{ p.badge }}">{{ p.get_status_display }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endif %}

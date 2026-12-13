@@ -1,0 +1,17 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{# The prototype's admin Rental Requests table (makron/web/src/admin.tsx). #}
+{% block workspace %}
+<div class="card pad">
+  <table id="admin-requests" class="dt" data-source="{% url 'rentals:data' %}" data-order='[[0, "desc"]]'>
+    <thead><tr>
+      <th data-name="request">{% translate "Request" %}</th>
+      <th data-name="machine">{% translate "Machine" %}</th>
+      <th data-name="provider">{% translate "Provider" %}</th>
+      <th data-name="renter">{% translate "Renter" %}</th>
+      <th data-name="status">{% translate "Status" %}</th>
+    </tr></thead>
+  </table>
+  <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+</div>
+{% endblock %}

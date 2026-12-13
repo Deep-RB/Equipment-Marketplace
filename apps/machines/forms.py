@@ -197,7 +197,8 @@ class BlockForm(forms.ModelForm):
                 self.add_error("end", _("End date must be on or after start date."))
             elif start < timezone.localdate():
                 self.add_error("start", _("Choose today or a later date."))
-            elif Block.objects.filter(machine=self.machine, start__lte=end, end__gte=start).exists():
+            elif Block.objects.filter(machine=self.machine, start__lte=end, end__gte=start).exists() or \
+                    self.machine.rentals.filter(status__in=("confirmed", "active"), start__lte=end, end__gte=start).exists():
                 raise forms.ValidationError(_("These dates already have a booking or block."))
         return data
 
@@ -230,7 +231,7 @@ class MaintenanceForm(forms.ModelForm):
 
 
 SORTS = [("recommended", _("Recommended")), ("low", _("Price: Low to High")), ("high", _("Price: High to Low")),
-         ("recent", _("Recently Added"))]
+         ("recent", _("Recently Added")), ("rating", _("Highest Rated"))]
 
 
 class ExploreForm(forms.Form):

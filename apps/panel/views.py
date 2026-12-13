@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
 from django.db.models import ProtectedError
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
@@ -17,6 +17,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.accounts.models import User
+from apps.catalog.models import Category, Industry
+from apps.accounts.views import settings_section as account_forms
 from apps.companies import services
 from apps.companies.forms import CompanyForm
 from apps.companies.models import Company
@@ -39,22 +41,48 @@ def content_section(request, ctx):
 
 
 def catalog_section(request, ctx):
-    """/admin/categories/: industries and machine categories."""
-    ctx.update(lists=[(MANAGED[k], MANAGED[k].rows()) for k in ("industries", "categories")], uses_datatables=True)
+    """/admin/categories/: the prototype's Categories page (add a subcategory to
+    an industry, list, remove), with MAKRON's industries list below."""
+    errors, posted = {}, {}
+    if request.method == "POST" and request.POST.get("action") == "add_category":
+        posted = {"industry": request.POST.get("industry", ""), "name": request.POST.get("name", "").strip()[:80]}
+        industry = Industry.objects.filter(pk=posted["industry"]).first() if posted["industry"].isdigit() else None
+        if industry is None:
+            errors["industry"] = _("This field is required.")
+        if not posted["name"]:
+            errors["name"] = _("This field is required.")
+        elif industry and Category.objects.filter(industry=industry, name__iexact=posted["name"]).exists():
+            errors["name"] = _("This industry already has that category.")
+        if not errors:
+            Category.objects.create(industry=industry, name=posted["name"])
+            messages.success(request, _("Category added."))
+            return redirect(request.path)
+    industries = MANAGED["industries"]
+    ctx.update(industries=Industry.objects.order_by("order", "name"),
+               categories=Category.objects.select_related("industry"),
+               industries_managed=industries, industry_rows=industries.rows(),
+               errors=errors, posted=posted, uses_datatables=True, uses_select2=True)
     return render(request, "panel/catalog.html", ctx)
 
 
-def platform_section(request, ctx):
-    """/admin/platform/: contact details and site-wide text."""
-    form = SiteSettingsForm(request.POST or None, request.FILES or None, instance=SiteSettings.load())
-    if request.method == "POST":
-        if form.is_valid():
-            form.save()
+def settings_section(request, ctx):
+    """/admin/settings/: as in the prototype, the administrator's account
+    settings and below them the platform settings."""
+    platform_form = SiteSettingsForm(instance=SiteSettings.load())
+    if request.method == "POST" and request.POST.get("form") == "platform":
+        platform_form = SiteSettingsForm(request.POST, instance=SiteSettings.load())
+        if platform_form.is_valid():
+            platform_form.save()
             messages.success(request, _("Platform settings saved."))
-            return redirect(request.path)
+            return redirect(reverse("workspace:admin", args=["settings"]) + "#platform")
         messages.error(request, _("Please correct the highlighted fields."))
-    ctx.update(form=form)
-    return render(request, "panel/platform.html", ctx)
+        account = account_forms(request, "admin", bound=False)
+    else:
+        account = account_forms(request, "admin")
+        if isinstance(account, HttpResponse):
+            return account
+    ctx.update(account, platform_form=platform_form, uses_select2=True)
+    return render(request, "panel/settings.html", ctx)
 
 
 # ---------- one form for every managed list ----------

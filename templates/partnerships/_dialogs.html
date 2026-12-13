@@ -1,0 +1,35 @@
+{% load i18n %}
+{# The owner's decisions (owner.tsx: ProposalActions): opened by buttons with data-dialog, data-url and data-name. #}
+<dialog class="dialog card" id="dlg-proposal-accept" aria-labelledby="dlg-proposal-accept-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="accept"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-proposal-accept-title">{% translate "Accept this partnership proposal?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p><span data-fill="name"></span><br><span data-fill="share"></span> ({% translate "estimate" %})<br>
+        <small class="muted">{% if DEMO_MODE %}{% translate "A simulated decision, not a legally binding agreement. A demo agreement is prepared for both parties to review." %}{% else %}{% translate "It prepares the partnership agreement for both companies to review and accept." %}{% endif %}</small></p>
+      <label><span>{% translate "Note to the renter (optional)" %}</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Accept Proposal" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-proposal-negotiate" aria-labelledby="dlg-proposal-negotiate-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="negotiate"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-proposal-negotiate-title">{% translate "Request negotiation" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p data-fill="name"></p>
+      <label><span>{% translate "What would you like to change?" %}<em> *</em></span><textarea name="note" rows="3" maxlength="1000" required></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Send request" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-proposal-reject" aria-labelledby="dlg-proposal-reject-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reject"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-proposal-reject-title">{% translate "Reject this proposal?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p data-fill="name"></p>
+      <label><span>{% translate "Reason (shared with the renter)" %}</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn danger" data-submit>{% translate "Reject" %}</button></div>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,25 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Reviews (makron/web/src/dash.tsx): written by you, and about you. #}
+{% block workspace %}
+{% if not written and not about %}
+<div class="card pad empty"><p>{% translate "No reviews yet" %}</p><p class="muted">{% translate "After a rental is completed, both companies can review it from the rental page." %}</p></div>
+{% else %}
+<div class="stack">
+  {% if written %}
+  <div class="card pad">
+    <h2>{% translate "Written by you" %}</h2>
+    {% for review in written %}{% include "trust/_review.html" with title=review.machine.name %}
+      <p class="note"><a href="{% url 'rentals:detail' review.rental_id %}">{{ review.rental.code }}</a> · <a href="{{ review.machine.get_absolute_url }}">{% translate "View machine and reviews" %}</a></p>{% endfor %}
+  </div>
+  {% endif %}
+  {% if about %}
+  <div class="card pad">
+    <h2>{% translate "About you" %}</h2>
+    {% for review in about %}{% with title=review.machine.name|add:" · "|add:review.company_name %}{% include "trust/_review.html" %}{% endwith %}
+      <p class="note"><a href="{% url 'rentals:detail' review.rental_id %}">{{ review.rental.code }}</a></p>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

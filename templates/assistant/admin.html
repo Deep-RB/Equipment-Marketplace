@@ -1,0 +1,29 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's admin Chat Assistant (makron/web/src/admin.tsx: chat). #}
+{% block workspace %}
+<div class="stack">
+  <p class="banner">{% translate "Rule-based assistant. No AI service is connected." %}</p>
+  <div class="stats"><div class="card stat"><b>{{ total|count }}</b><span>{% translate "Questions asked" %}</span></div></div>
+  <div class="card pad">
+    <h2>{% translate "Outcomes" %}</h2>
+    {% if outcomes %}<ul class="bars">{% for b in outcomes %}{% include "finance/_bars.html" with label=b.label width=b.width value=b.value|num %}{% endfor %}</ul>
+    {% else %}<p class="empty">{% translate "No questions yet" %}</p>{% endif %}
+  </div>
+  <div class="card pad">
+    <h2>{% translate "Sectors asked about" %}</h2>
+    {% if sectors %}<ul class="bars">{% for b in sectors %}{% include "finance/_bars.html" with label=b.label width=b.width value=b.value|num %}{% endfor %}</ul>
+    {% else %}<p class="empty">{% translate "No questions yet" %}</p>{% endif %}
+  </div>
+  <div class="card pad">
+    <h2>{% translate "Recent questions" %}</h2>
+    <p class="muted note">{% translate "No account or network address is stored. Emails and long numbers are masked." %}</p>
+    {% if recent %}
+    <div class="scroll"><table class="dt-client">
+      <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Question" %}</th><th>{% translate "Sector" %}</th><th>{% translate "Results" %}</th><th>{% translate "Engine" %}</th></tr></thead>
+      <tbody>{% for q in recent %}<tr><td data-order="{{ q.created_at|date:'c' }}">{{ q.created_at|date:"j M Y"|num }}</td><td>{{ q.query }}</td><td>{{ q.sector|default:"—" }}</td><td>{{ q.results|num }}</td><td>{% translate "Rules" %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="empty">{% translate "No questions yet" %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -21,7 +21,7 @@
         <div><dt>{% translate "Registered Company Name" %}</dt><dd>{{ company.name }}</dd></div>
         <div><dt>{% translate "Industry" %}</dt><dd>{{ company.industry.label }}</dd></div>
         <div><dt>{% translate "Business category" %}</dt><dd>{{ company.business_category|default:"—" }}</dd></div>
-        <div><dt>{% translate "Year established" %}</dt><dd>{{ company.founded|default:"—" }}</dd></div>
+        <div><dt>{% translate "Year established" %}</dt><dd>{{ company.founded|default:"—"|num }}</dd></div>
         <div><dt>{% translate "Industrial specializations" %}</dt><dd>{{ company.specializations|default:"—" }}</dd></div>
         <div><dt>{% translate "Company Description" %}</dt><dd>{{ company.description|default:"—"|linebreaksbr }}</dd></div>
       </dl>
@@ -56,14 +56,14 @@
     </ul>
     {% if documents %}
     <div class="scroll">
-      <table>
-        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <table class="dt-client">
+        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
         <tbody>
         {% for d in documents %}
           <tr>
             <td>{{ d.get_doc_type_display }}{% if d.doc_type in required_types %} <small class="muted">· {% translate "required" %}</small>{% endif %}</td>
             <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a>
-              <br><small class="muted">{{ d.uploaded_at|date:"j M Y"|num }} · {{ d.size|filesizeformat }} · <a href="{% url 'companies:document' d.pk %}?download=1">{% translate "Download" %}</a></small></td>
+              <br><small class="muted">{{ d.uploaded_at|date:"j M Y"|num }} · {{ d.size|filesizeformat|num }} · <a href="{% url 'companies:document' d.pk %}?download=1">{% translate "Download" %}</a></small></td>
             <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
             <td>
               {% if company.status == "under_review" %}

@@ -36,5 +36,21 @@
     </form>
     {% endif %}
   </div>
+  {# The prototype's Notification preferences and Privacy (settings.tsx). #}
+  <form method="post" class="card pad stack" id="preferences" novalidate>
+    {% csrf_token %}<input type="hidden" name="form" value="prefs">
+    <h2>{% translate "Notification preferences" %}</h2>
+    <p class="muted note">{% translate "Each switch covers the notification in MAKRON and the email about it." %}</p>
+    {% if prefs_form.notify_requests %}{% include "partials/field.html" with field=prefs_form.notify_requests %}{% endif %}
+    {% if prefs_form.notify_proposals %}{% include "partials/field.html" with field=prefs_form.notify_proposals %}{% endif %}
+    {% include "partials/field.html" with field=prefs_form.notify_verification %}
+    {% if prefs_form.notify_messages %}{% include "partials/field.html" with field=prefs_form.notify_messages %}{% endif %}
+    {% if prefs_form.show_phone %}
+    <h2>{% translate "Privacy" %}</h2>
+    {% include "partials/field.html" with field=prefs_form.show_phone %}
+    {% endif %}
+    <div><button type="submit" class="btn ghost">{% translate "Save preferences" %}</button></div>
+  </form>
+  {% block after_account %}{% endblock %}
 </div>
 {% endblock %}

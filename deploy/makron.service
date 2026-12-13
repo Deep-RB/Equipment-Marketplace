@@ -1,0 +1,31 @@
+# /etc/systemd/system/makron.service: runs MAKRON with gunicorn behind nginx.
+# Paths assume the app lives in /srv/makron and runs as the user "makron" (docs/DEPLOY.md).
+[Unit]
+Description=MAKRON (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+Type=notify
+User=makron
+Group=www-data
+WorkingDirectory=/srv/makron
+# Settings come from /srv/makron/.env (read by config/settings.py).
+ExecStart=/srv/makron/.venv/bin/gunicorn config.wsgi:application \
+    --bind unix:/run/makron/gunicorn.sock --umask 007 \
+    --workers 3 --timeout 60 --max-requests 1000 --max-requests-jitter 100 \
+    --access-logfile - --error-logfile -
+ExecReload=/bin/kill -s HUP $MAINPID
+RuntimeDirectory=makron
+Restart=on-failure
+KillMode=mixed
+
+# Hardening: the app may only write its database folder (SQLite: DB_NAME=data/db.sqlite3),
+# uploads, company documents and logs. Everything else, its own code included, is read-only.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/makron/data /srv/makron/media /srv/makron/private /srv/makron/logs
+
+[Install]
+WantedBy=multi-user.target

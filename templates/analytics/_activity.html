@@ -1,0 +1,10 @@
+{% load i18n makron %}{# The prototype's activity feed (ui.tsx: Activity). #}
+{% if items %}
+<ol class="activity">
+  {% for a in items %}
+  <li class="k-{{ a.kind }}"><i aria-hidden="true"></i>
+    <div>{% if a.url %}<a href="{{ a.url }}">{% translate a.title %}</a>{% else %}<b>{% translate a.title %}</b>{% endif %}<small>{{ a.detail }}</small></div>
+    <small class="at">{{ a.at|date:"j M Y"|num }}</small></li>
+  {% endfor %}
+</ol>
+{% else %}<p class="muted">{% translate "No recent activity" %}</p>{% endif %}

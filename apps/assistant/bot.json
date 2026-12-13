@@ -1,0 +1,612 @@
+{
+ "sectors": {
+  "Garments & Textile": [
+   "garment",
+   "textile",
+   "apparel",
+   "clothing",
+   "clothes",
+   "fabric",
+   "shirt",
+   "t-shirt",
+   "tshirt",
+   "knitwear",
+   "denim",
+   "tailoring",
+   "rmg",
+   "পোশাক",
+   "গার্মেন্টস",
+   "গার্মেন্ট",
+   "টেক্সটাইল",
+   "কাপড়",
+   "বস্ত্র",
+   "kapor",
+   "poshak"
+  ],
+  "Steel & Re-rolling (Rod)": [
+   "steel",
+   "rod",
+   "re-rolling",
+   "rerolling",
+   "iron",
+   "metal",
+   "billet",
+   "rebar",
+   "sheet metal",
+   "fabrication",
+   "ইস্পাত",
+   "স্টিল",
+   "রড",
+   "লোহা",
+   "ধাতু"
+  ],
+  "Cement": [
+   "cement",
+   "clinker",
+   "সিমেন্ট"
+  ],
+  "Pharmaceuticals": [
+   "pharma",
+   "pharmaceutical",
+   "medicine",
+   "drug",
+   "tablet",
+   "capsule",
+   "syrup",
+   "ওষুধ",
+   "ঔষধ",
+   "ফার্মা",
+   "ট্যাবলেট",
+   "ক্যাপসুল"
+  ],
+  "Food & Agro-processing": [
+   "food",
+   "agro",
+   "agriculture",
+   "grain",
+   "rice",
+   "wheat",
+   "flour",
+   "spice",
+   "snack",
+   "fruit",
+   "vegetable",
+   "crop",
+   "farm",
+   "খাদ্য",
+   "খাবার",
+   "কৃষি",
+   "চাল",
+   "ধান",
+   "গম",
+   "মসলা",
+   "ফল",
+   "সবজি"
+  ],
+  "Pulp & Paper": [
+   "paper",
+   "pulp",
+   "carton",
+   "cardboard",
+   "printing press",
+   "notebook",
+   "tissue",
+   "কাগজ",
+   "পেপার",
+   "কার্টন"
+  ],
+  "Plastics": [
+   "plastic",
+   "polymer",
+   "pvc",
+   "polythene",
+   "mould",
+   "mold",
+   "moulding",
+   "molding",
+   "প্লাস্টিক",
+   "পলিথিন"
+  ],
+  "Construction": [
+   "construction",
+   "building work",
+   "civil work",
+   "road",
+   "site work",
+   "infrastructure",
+   "builder",
+   "নির্মাণ",
+   "কনস্ট্রাকশন",
+   "রাস্তা",
+   "ভবন"
+  ],
+  "Other": []
+ },
+ "categories": [
+  {
+   "industry": "Garments & Textile",
+   "name": "Industrial Sewing",
+   "terms": [
+    "sewing",
+    "sew",
+    "stitch",
+    "stitching",
+    "lockstitch",
+    "overlock",
+    "সেলাই"
+   ]
+  },
+  {
+   "industry": "Garments & Textile",
+   "name": "Knitting",
+   "terms": [
+    "knitting",
+    "knit",
+    "বুনন",
+    "নিটিং"
+   ]
+  },
+  {
+   "industry": "Garments & Textile",
+   "name": "Fabric Cutting",
+   "terms": [
+    "fabric cutting",
+    "cloth cutting",
+    "cutting table",
+    "কাপড় কাটা"
+   ]
+  },
+  {
+   "industry": "Garments & Textile",
+   "name": "Embroidery",
+   "terms": [
+    "embroidery",
+    "এমব্রয়ডারি",
+    "সূচিকর্ম"
+   ]
+  },
+  {
+   "industry": "Garments & Textile",
+   "name": "Dyeing",
+   "terms": [
+    "dyeing",
+    "dye",
+    "ডাইং",
+    "রং করা"
+   ]
+  },
+  {
+   "industry": "Garments & Textile",
+   "name": "Printing",
+   "terms": [
+    "screen printing",
+    "fabric printing",
+    "printing"
+   ]
+  },
+  {
+   "industry": "Steel & Re-rolling (Rod)",
+   "name": "Rolling Machines",
+   "terms": [
+    "rolling mill",
+    "re-rolling",
+    "rerolling",
+    "rod rolling",
+    "রোলিং"
+   ]
+  },
+  {
+   "industry": "Steel & Re-rolling (Rod)",
+   "name": "Metal Cutting",
+   "terms": [
+    "metal cutting",
+    "shearing",
+    "shear",
+    "ধাতু কাটা"
+   ]
+  },
+  {
+   "industry": "Steel & Re-rolling (Rod)",
+   "name": "Metal Processing",
+   "terms": [
+    "press brake",
+    "bending",
+    "metal processing"
+   ]
+  },
+  {
+   "industry": "Cement",
+   "name": "Grinding",
+   "terms": [
+    "grinding",
+    "grinder",
+    "ball mill"
+   ]
+  },
+  {
+   "industry": "Cement",
+   "name": "Mixing",
+   "terms": [
+    "mixing",
+    "mixer"
+   ]
+  },
+  {
+   "industry": "Cement",
+   "name": "Packaging",
+   "terms": [
+    "packaging",
+    "packing",
+    "bagging",
+    "প্যাকেজিং",
+    "প্যাকিং"
+   ]
+  },
+  {
+   "industry": "Pharmaceuticals",
+   "name": "Tablet Processing",
+   "terms": [
+    "tablet press",
+    "tablet",
+    "ট্যাবলেট"
+   ]
+  },
+  {
+   "industry": "Pharmaceuticals",
+   "name": "Capsule Processing",
+   "terms": [
+    "capsule",
+    "ক্যাপসুল"
+   ]
+  },
+  {
+   "industry": "Pharmaceuticals",
+   "name": "Liquid Processing",
+   "terms": [
+    "syrup",
+    "liquid filling",
+    "bottling",
+    "সিরাপ"
+   ]
+  },
+  {
+   "industry": "Pharmaceuticals",
+   "name": "Packaging",
+   "terms": [
+    "packaging",
+    "packing",
+    "blister",
+    "প্যাকেজিং",
+    "প্যাকিং"
+   ]
+  },
+  {
+   "industry": "Food & Agro-processing",
+   "name": "Food Processing",
+   "terms": [
+    "food processor",
+    "food mixer"
+   ]
+  },
+  {
+   "industry": "Food & Agro-processing",
+   "name": "Sorting",
+   "terms": [
+    "sorting",
+    "sorter",
+    "grading",
+    "বাছাই"
+   ]
+  },
+  {
+   "industry": "Food & Agro-processing",
+   "name": "Drying",
+   "terms": [
+    "drying",
+    "dry",
+    "dryer",
+    "drier",
+    "শুকানো",
+    "ড্রায়ার"
+   ]
+  },
+  {
+   "industry": "Food & Agro-processing",
+   "name": "Packaging",
+   "terms": [
+    "packaging",
+    "packing",
+    "pouch",
+    "প্যাকেজিং",
+    "প্যাকিং"
+   ]
+  },
+  {
+   "industry": "Pulp & Paper",
+   "name": "Paper Production",
+   "terms": [
+    "paper production",
+    "paper making",
+    "কাগজ উৎপাদন"
+   ]
+  },
+  {
+   "industry": "Pulp & Paper",
+   "name": "Paper Cutting",
+   "terms": [
+    "paper cutting",
+    "guillotine",
+    "কাগজ কাটা"
+   ]
+  },
+  {
+   "industry": "Pulp & Paper",
+   "name": "Paper Rolling",
+   "terms": [
+    "rewinder",
+    "slitter",
+    "paper rolling",
+    "paper roll"
+   ]
+  },
+  {
+   "industry": "Plastics",
+   "name": "Injection Molding",
+   "terms": [
+    "injection molding",
+    "injection moulding",
+    "injection",
+    "ইনজেকশন"
+   ]
+  },
+  {
+   "industry": "Plastics",
+   "name": "Extrusion",
+   "terms": [
+    "extrusion",
+    "extruder"
+   ]
+  },
+  {
+   "industry": "Plastics",
+   "name": "Blow Molding",
+   "terms": [
+    "blow molding",
+    "blow moulding",
+    "bottle making",
+    "plastic bottle",
+    "বোতল"
+   ]
+  },
+  {
+   "industry": "Construction",
+   "name": "Concrete Mixing",
+   "terms": [
+    "concrete",
+    "concrete mixer",
+    "কংক্রিট",
+    "ঢালাই"
+   ]
+  },
+  {
+   "industry": "Construction",
+   "name": "Earthmoving",
+   "terms": [
+    "excavator",
+    "bulldozer",
+    "earthmoving",
+    "digging",
+    "backhoe",
+    "এক্সকাভেটর",
+    "মাটি কাটা"
+   ]
+  },
+  {
+   "industry": "Construction",
+   "name": "Lifting",
+   "terms": [
+    "crane",
+    "hoist",
+    "lifting",
+    "forklift",
+    "ক্রেন"
+   ]
+  },
+  {
+   "industry": "Construction",
+   "name": "Compaction",
+   "terms": [
+    "road roller",
+    "compactor",
+    "compaction",
+    "রোলার"
+   ]
+  }
+ ],
+ "sectorBn": {
+  "Garments & Textile": "পোশাক ও টেক্সটাইল",
+  "Steel & Re-rolling (Rod)": "ইস্পাত ও রি-রোলিং (রড)",
+  "Cement": "সিমেন্ট",
+  "Pharmaceuticals": "ওষুধ শিল্প",
+  "Food & Agro-processing": "খাদ্য ও কৃষি প্রক্রিয়াজাতকরণ",
+  "Pulp & Paper": "পাল্প ও কাগজ",
+  "Plastics": "প্লাস্টিক",
+  "Construction": "নির্মাণ",
+  "Other": "অন্যান্য"
+ },
+ "categoryBn": {
+  "Industrial Sewing": "শিল্প সেলাই",
+  "Knitting": "নিটিং",
+  "Fabric Cutting": "কাপড় কাটা",
+  "Embroidery": "এমব্রয়ডারি",
+  "Dyeing": "ডাইং",
+  "Printing": "প্রিন্টিং",
+  "Rolling Machines": "রোলিং মেশিন",
+  "Metal Cutting": "ধাতু কাটা",
+  "Metal Processing": "ধাতু প্রক্রিয়াজাতকরণ",
+  "Grinding": "গ্রাইন্ডিং",
+  "Mixing": "মিক্সিং",
+  "Packaging": "প্যাকেজিং",
+  "Tablet Processing": "ট্যাবলেট প্রক্রিয়াজাতকরণ",
+  "Capsule Processing": "ক্যাপসুল প্রক্রিয়াজাতকরণ",
+  "Liquid Processing": "তরল প্রক্রিয়াজাতকরণ",
+  "Food Processing": "খাদ্য প্রক্রিয়াজাতকরণ",
+  "Sorting": "বাছাই",
+  "Drying": "শুকানো",
+  "Paper Production": "কাগজ উৎপাদন",
+  "Paper Cutting": "কাগজ কাটা",
+  "Paper Rolling": "কাগজ রোলিং",
+  "Injection Molding": "ইনজেকশন মোল্ডিং",
+  "Extrusion": "এক্সট্রুশন",
+  "Blow Molding": "ব্লো মোল্ডিং",
+  "Concrete Mixing": "কংক্রিট মিক্সিং",
+  "Earthmoving": "মাটি খনন",
+  "Lifting": "উত্তোলন (ক্রেন)",
+  "Compaction": "কম্প্যাকশন"
+ },
+ "places": {
+  "Dhaka": "ঢাকা",
+  "Gazipur": "গাজীপুর",
+  "Narayanganj": "নারায়ণগঞ্জ",
+  "Chattogram": "চট্টগ্রাম",
+  "Khulna": "খুলনা",
+  "Rajshahi": "রাজশাহী",
+  "Sylhet": "সিলেট",
+  "Bogura": "বগুড়া",
+  "Cumilla": "কুমিল্লা",
+  "Mymensingh": "ময়মনসিংহ",
+  "Rangpur": "রংপুর",
+  "Barishal": "বরিশাল",
+  "Narsingdi": "নরসিংদী",
+  "Jashore": "যশোর",
+  "Pabna": "পাবনা"
+ },
+ "aliases": {
+  "chittagong": "Chattogram",
+  "bogra": "Bogura",
+  "comilla": "Cumilla",
+  "jessore": "Jashore",
+  "barisal": "Barishal"
+ },
+ "intents": {
+  "list": [
+   "rent out",
+   "list my",
+   "list a machine",
+   "earn from",
+   "ভাড়া দিতে",
+   "লিস্ট করতে"
+  ],
+  "payment": [
+   "payment",
+   "pay",
+   "advance",
+   "পেমেন্ট",
+   "অগ্রিম",
+   "টাকা দিতে"
+  ],
+  "verify": [
+   "verification",
+   "verify",
+   "verified",
+   "caab",
+   "যাচাই",
+   "ভেরিফাই"
+  ],
+  "greet": [
+   "hello",
+   "hi",
+   "hey",
+   "assalamu alaikum",
+   "salam",
+   "হ্যালো",
+   "সালাম",
+   "আসসালামু"
+  ],
+  "thanks": [
+   "thank",
+   "thanks",
+   "ধন্যবাদ"
+  ]
+ },
+ "text": {
+  "en": {
+   "found_Garments & Textile": "You're looking for the {sector} sector. Here are the relevant machines.",
+   "found_Food & Agro-processing": "You may need machinery from the {sector} sector. Here is what is listed.",
+   "found_Construction": "I can help you find equipment in the {sector} sector. Here is what is listed.",
+   "found": "This fits the {sector} sector. Here is what is listed.",
+   "category": "For {category} in the {sector} sector, these machines are listed.",
+   "none_category": "No machine in the {category} category is listed right now, so I can't recommend one.",
+   "none_sector": "No machines are listed in the {sector} sector right now.",
+   "none_filter": "No listed machine matches {filters}. I won't suggest one that doesn't fit.",
+   "others": "These other machines are listed in the {sector} sector:",
+   "unfiltered": "Without that condition, these are listed in the {sector} sector:",
+   "clarify": "What do you want to produce, process or build? Pick a sector or describe the job.",
+   "clarify_between": "That could belong to more than one sector. Which one is closest?",
+   "unknown": "I couldn't match that to a sector yet. Tell me the product or job, for example \"sewing shirts\" or \"drying grain\".",
+   "greet": "Hello! Tell me what you want to produce or which machine you need.",
+   "thanks": "You're welcome. Tell me if you need another machine.",
+   "list": "To rent out a machine, register as a Machine Provider. Your company must be verified before a listing is published.",
+   "payment": "Fixed rent used at the provider's factory: 40% advance and 60% after the work. Used at your factory: 100% of the rental charge before collection. Profit share has its own agreed terms. This demo takes no real money.",
+   "verify": "Companies submit their registration details and documents, and an administrator reviews them. Both companies must be verified to complete a rental agreement.",
+   "in": "in {place}",
+   "budget": "a budget of BDT {budget} per day",
+   "onsite": "on-site use",
+   "offsite": "off-site use",
+   "and": " and ",
+   "view": "View all in this sector",
+   "view_filtered": "View these in Explore",
+   "how": "How MAKRON works",
+   "register": "Register as provider",
+   "industries": "Browse industries",
+   "start": "Start over"
+  },
+  "bn": {
+   "found_Garments & Textile": "আপনি {sector} খাত খুঁজছেন। প্রাসঙ্গিক মেশিনগুলো এখানে।",
+   "found_Food & Agro-processing": "আপনার {sector} খাতের যন্ত্রপাতি লাগতে পারে। তালিকাভুক্ত মেশিনগুলো এখানে।",
+   "found_Construction": "{sector} খাতের সরঞ্জাম খুঁজতে আমি সাহায্য করতে পারি। তালিকাভুক্ত মেশিনগুলো এখানে।",
+   "found": "এটি {sector} খাতের সাথে মেলে। তালিকাভুক্ত মেশিনগুলো এখানে।",
+   "category": "{sector} খাতে {category} এর জন্য এই মেশিনগুলো তালিকাভুক্ত।",
+   "none_category": "এই মুহূর্তে {category} ক্যাটাগরিতে কোনো মেশিন তালিকাভুক্ত নেই, তাই আমি সুপারিশ করতে পারছি না।",
+   "none_sector": "এই মুহূর্তে {sector} খাতে কোনো মেশিন তালিকাভুক্ত নেই।",
+   "none_filter": "{filters} শর্তে কোনো তালিকাভুক্ত মেশিন নেই। যা মেলে না তা আমি সুপারিশ করব না।",
+   "others": "{sector} খাতে অন্য এই মেশিনগুলো তালিকাভুক্ত:",
+   "unfiltered": "ওই শর্ত বাদ দিলে {sector} খাতে এগুলো তালিকাভুক্ত:",
+   "clarify": "আপনি কী উৎপাদন, প্রক্রিয়াজাত বা নির্মাণ করতে চান? একটি খাত বেছে নিন বা কাজটি লিখুন।",
+   "clarify_between": "এটি একাধিক খাতে পড়তে পারে। কোনটি সবচেয়ে কাছের?",
+   "unknown": "এখনও কোনো খাতের সাথে মেলাতে পারিনি। পণ্য বা কাজটি বলুন, যেমন \"শার্ট সেলাই\" বা \"ধান শুকানো\"।",
+   "greet": "হ্যালো! আপনি কী উৎপাদন করতে চান বা কোন মেশিন দরকার তা বলুন।",
+   "thanks": "আপনাকে স্বাগতম। আরও মেশিন লাগলে বলুন।",
+   "list": "মেশিন ভাড়া দিতে মেশিন প্রদানকারী হিসেবে নিবন্ধন করুন। তালিকা প্রকাশের আগে আপনার কোম্পানি যাচাইকৃত হতে হবে।",
+   "payment": "প্রদানকারীর কারখানায় নির্দিষ্ট ভাড়া: ৪০% অগ্রিম এবং কাজ শেষে ৬০%। আপনার কারখানায়: মেশিন সংগ্রহের আগে ভাড়ার ১০০%। মুনাফা ভাগের শর্ত আলাদাভাবে সম্মত হয়। এই ডেমোতে কোনো আসল টাকা নেওয়া হয় না।",
+   "verify": "কোম্পানি নিবন্ধন তথ্য ও নথি জমা দেয় এবং প্রশাসক তা পর্যালোচনা করেন। ভাড়া চুক্তি সম্পন্ন করতে উভয় কোম্পানি যাচাইকৃত হতে হবে।",
+   "in": "{place} এলাকায়",
+   "budget": "দিনে ৳{budget} বাজেট",
+   "onsite": "অন-সাইট ব্যবহার",
+   "offsite": "অফ-সাইট ব্যবহার",
+   "and": " এবং ",
+   "view": "এই খাতের সব দেখুন",
+   "view_filtered": "এক্সপ্লোরে দেখুন",
+   "how": "মাকরন কীভাবে কাজ করে",
+   "register": "প্রদানকারী হিসেবে নিবন্ধন",
+   "industries": "শিল্প খাত দেখুন",
+   "start": "নতুন করে শুরু"
+  }
+ },
+ "onsite": [
+  "on-site",
+  "onsite",
+  "at provider",
+  "at your factory",
+  "অন-সাইট"
+ ],
+ "offsite": [
+  "off-site",
+  "offsite",
+  "my factory",
+  "our factory",
+  "deliver",
+  "অফ-সাইট",
+  "আমার কারখানা"
+ ]
+}

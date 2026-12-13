@@ -33,4 +33,16 @@ class Command(BaseCommand):
         from apps.machines.demo import seed as seed_machines
 
         seed_machines(self.stdout)
+
+        from apps.rentals.demo import seed as seed_rentals
+
+        seed_rentals(self.stdout)
+
+        from apps.partnerships.demo import seed as seed_partnerships
+
+        seed_partnerships(self.stdout)
+
+        from apps.trust.demo import seed as seed_trust
+
+        seed_trust(self.stdout)
         self.stdout.write(self.style.SUCCESS("Demo accounts ready. Set DEMO_MODE=1 in .env to show the one-tap buttons."))

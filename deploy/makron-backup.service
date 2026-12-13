@@ -1,0 +1,10 @@
+# /etc/systemd/system/makron-backup.service: daily backup and session clean-up (run by the timer).
+[Unit]
+Description=MAKRON backup
+
+[Service]
+Type=oneshot
+User=makron
+WorkingDirectory=/srv/makron
+ExecStart=/srv/makron/.venv/bin/python manage.py backup
+ExecStart=/srv/makron/.venv/bin/python manage.py clearsessions

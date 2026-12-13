@@ -1,0 +1,26 @@
+{% load i18n l10n makron %}{# The prototype's GroupedColumns (charts.tsx): rental requests and proposals by stage. #}
+<figure class="chart card pad" data-chart>
+  {% include "analytics/_chart_head.html" %}
+  {% if note %}<p class="muted note">{{ note }}</p>{% endif %}
+  <ul class="chart-legend"><li><i class="s1"></i>{% translate "Rental requests" %}</li><li><i class="s2"></i>{% translate "Partnership proposals" %}</li></ul>
+  <div data-chart-body>
+    <div class="cols" role="group" aria-label="{{ title }}">
+      <div class="cols-y" aria-hidden="true">{% for tick in chart.ticks %}<small style="bottom: {{ tick.bottom|unlocalize }}%">{{ tick.value|num }}</small>{% endfor %}</div>
+      <div class="cols-plot">
+        {% for tick in chart.ticks %}<i class="grid-y" style="bottom: {{ tick.bottom|unlocalize }}%" aria-hidden="true"></i>{% endfor %}
+        {% for g in chart.groups %}
+        <div class="col-group"><div class="col-marks">
+          {% for bar in g.bars %}{% translate g.label as stage %}{% if forloop.first %}{% translate "Rental requests" as series %}{% else %}{% translate "Partnership proposals" as series %}{% endif %}
+          <span class="col-hit" tabindex="0" data-tip="{{ stage }} · {{ series }}: {{ bar.value|num }}" aria-label="{{ stage }} · {{ series }}: {{ bar.value|num }}"><b class="col {% if forloop.first %}s1{% else %}s2{% endif %}" style="height: {% if bar.value %}max({{ bar.height|unlocalize }}%, 3px){% else %}0{% endif %}">{% if bar.value %}<em>{{ bar.value|num }}</em>{% endif %}</b></span>
+          {% endfor %}
+        </div><small class="col-label">{% translate g.label %}</small></div>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="axis-title" aria-hidden="true"><span>{% translate "Number of records" %}</span><span>{% translate "Stage" %}</span></p>
+  </div>
+  <div data-chart-table hidden><div class="scroll"><table>
+    <thead><tr><th>{% translate "Stage" %}</th><th>{% translate "Rental requests" %}</th><th>{% translate "Partnership proposals" %}</th></tr></thead>
+    <tbody>{% for g in chart.groups %}<tr><td>{% translate g.label %}</td>{% for v in g.values %}<td>{{ v|num }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div></div>
+</figure>

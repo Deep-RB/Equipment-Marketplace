@@ -1,0 +1,3 @@
+{% load i18n makron %}{# The prototype's Rating: stars, the average to one decimal and the count. #}
+{% if count %}<span class="rating">{% include "trust/_stars.html" with value=average %} <b>{{ average|floatformat:1|num }}</b> <small>({{ count|num }} {% if count == 1 %}{% translate "review" %}{% else %}{% translate "reviews" %}{% endif %})</small></span>
+{% else %}<span class="rating"><small>{% translate "No reviews yet" %}</small></span>{% endif %}

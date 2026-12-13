@@ -1,0 +1,10 @@
+{% load i18n %}{% blocktranslate with name=user.name %}Hello {{ name }},{% endblocktranslate %}
+
+{{ text }}
+
+{{ rental.code }} · {{ rental.machine.name }}
+{% translate "Status" %}: {{ rental.get_status_display }}
+
+{% translate "Open the request" %}: {{ url }}
+
+{{ site }}

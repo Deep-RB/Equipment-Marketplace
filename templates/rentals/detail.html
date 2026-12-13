@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% load i18n makron static %}
+{% comment %} The prototype's request page (makron/web/src/request.tsx: RequestPage), for fixed and
+   partnership rentals. Reviews and disputes come with Phase 9.{% endcomment %}
+{% block title %}{{ rental.code }} · {{ rental.machine.name }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+{% get_current_language as LANG %}
+<section class="wrap stack rental-page">
+  <div class="row between">
+    <div>
+      <small><a href="{{ list_url }}">← {% if is_admin %}{% translate "Rental Requests" %}{% elif proposal %}{% translate "Partnership Proposals" %}{% elif is_provider %}{% translate "Rental Requests" %}{% else %}{% translate "My Requests" %}{% endif %}</a>
+        · {{ rental.code }} · {% if rental.is_partnership %}{% translate "Partnership" %}{% else %}{% translate "Fixed Rental" %}{% endif %} · {% translate "Submitted" %} {{ rental.created_at|date:"j M Y"|num }}</small>
+      <h1>{{ rental.machine.name }}</h1>
+      <p class="muted">{{ rental.provider.name }}{% if rental.provider.is_verified %} <span class="verified">✓</span>{% endif %}
+        → {{ rental.renter.name }}{% if rental.renter.is_verified %} <span class="verified">✓</span>{% endif %}
+        · <a href="{% url 'machines:detail' rental.machine.pk %}">{% translate "View machine" %}</a></p>
+    </div>
+    <span class="badge {{ rental.badge }}">{{ rental.get_status_display }}</span>
+  </div>
+
+  {% include "rentals/_tracker.html" %}
+
+  {% if proposal %}<div class="banner notice" role="note"><b>{% translate "Illustrative Information" %}</b>
+    <span>{% if DEMO_MODE %}{% translate "This demo agreement comes from an accepted partnership proposal. It is not legally binding." %}{% else %}{% translate "This agreement comes from an accepted partnership proposal." %}{% endif %}
+      <a href="{{ proposal.get_absolute_url }}">{{ proposal.code }}</a></span></div>
+  {% elif DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Simulated Request" %}</b> <span>{% translate "No actual reservation, contract or payment is made in this demo." %}</span></div>{% endif %}
+
+  <div class="split rev">
+    <div class="stack">
+      <div class="card pad">
+        <h2>{% translate "Rental details" %}</h2>
+        <dl>
+          <div><dt>{% translate "Business name" %}</dt><dd>{{ rental.business }}</dd></div>
+          <div><dt>{% translate "Contact person" %}</dt><dd>{{ rental.contact }}</dd></div>
+          <div><dt>{% translate "Contact number" %}</dt><dd>{% if is_renter or is_admin or rental.renter.user.show_phone %}{{ rental.phone }}{% else %}<span class="muted">{% translate "Hidden by privacy setting" %}</span>{% endif %}</dd></div>
+          <div><dt>{% translate "Dates" %}</dt><dd>{{ rental.start|date:"j M Y"|num }} – {{ rental.end|date:"j M Y"|num }}</dd></div>
+          <div><dt>{% translate "Rental duration" %}</dt><dd>{{ rental.days|num }} {% if rental.days == 1 %}{% translate "day" %}{% else %}{% translate "days" %}{% endif %}</dd></div>
+          <div><dt>{% translate "Usage" %}</dt><dd>{{ rental.get_mode_display }}</dd></div>
+          <div><dt>{% translate "Usage Location" %}</dt><dd>{{ rental.location }}</dd></div>
+          <div><dt>{% translate "Intended Usage" %}</dt><dd>{{ rental.usage|linebreaksbr }}</dd></div>
+          <div><dt>{% translate "Additional Requirements" %}</dt><dd>{{ rental.notes|default:"—"|linebreaksbr }}</dd></div>
+          {% if rental.is_partnership %}
+          <div><dt>{% translate "Rental Charge" %}</dt><dd>{% if rental.total %}<b>{{ rental.total|money }}</b> · {% translate "Owner's share" %}{% else %}{{ rental.get_share_model_display }} · {{ rental.share_display|num }}%{% endif %}</dd></div>
+          <div><dt>{% translate "Units" %}</dt><dd>—</dd></div>
+          {% else %}
+          <div><dt>{% translate "Rental Charge" %}</dt><dd><b>{{ rental.total|money }}</b></dd></div>
+          <div><dt>{% translate "Units" %}</dt><dd>{% if rental.unit == "agreed" %}{% translate "Agreed total" %}{% else %}{{ rental.units|num }} × {{ rental.rate|money }} / {% if rental.unit == "hour" %}{% translate "hour" %}{% elif rental.unit == "month" %}{% translate "month" %}{% else %}{% translate "day" %}{% endif %}{% endif %}</dd></div>
+          {% endif %}
+        </dl>
+      </div>
+
+      {% if rental.proposal %}
+      <div class="card pad highlight stack">
+        <h2>{% translate "Proposed changes" %}</h2>
+        <p>{{ rental.proposal.start|todate|date:"j M Y"|num }} – {{ rental.proposal.end|todate|date:"j M Y"|num }} · <b>{{ rental.proposal.total|money }}</b></p>
+        {% if rental.proposal.note %}<p>{{ rental.proposal.note }}</p>{% endif %}
+        {% if is_renter %}
+        <div class="row">
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="accept_proposal"><button type="submit" class="btn">{% translate "Accept proposal" %}</button></form>
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reject_proposal"><button type="submit" class="btn ghost">{% translate "Reject proposal" %}</button></form>
+        </div>
+        {% else %}<p class="muted">{% translate "Waiting for the renter" %}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if is_provider and rental.is_open %}
+      <div class="card pad stack">
+        <h2>{% translate "Respond to request" %}</h2>
+        <div class="row">
+          {% if rental.status == "pending" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="review"><button type="submit" class="btn ghost">{% translate "Mark Under Review" %}</button></form>{% endif %}
+          {% if not rental.proposal %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="accept"><button type="submit" class="btn">{% translate "Approve" %}</button></form>{% endif %}
+        </div>
+        <details class="more"{% if forms.propose.errors %} open{% endif %}>
+          <summary>{% translate "Negotiate: propose different price or dates" %}</summary>
+          <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="propose">
+            <div class="fields two">
+              {% include "partials/field.html" with field=forms.propose.start %}
+              {% include "partials/field.html" with field=forms.propose.end %}
+              {% include "partials/field.html" with field=forms.propose.total %}
+              {% include "partials/field.html" with field=forms.propose.note wide=True %}
+            </div>
+            <div><button type="submit" class="btn">{% translate "Send proposal" %}</button></div>
+          </form>
+        </details>
+        <details class="more">
+          <summary>{% translate "Request Clarification" %}</summary>
+          <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="clarify">
+            <label><span>{% translate "Question" %} <em aria-hidden="true">*</em></span><textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+            <div><button type="submit" class="btn">{% translate "Send" %}</button></div>
+          </form>
+        </details>
+        <details class="more">
+          <summary>{% translate "Reject this request" %}</summary>
+          <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="reject">
+            <label><span>{% translate "Reason (shared with the renter)" %} <em aria-hidden="true">*</em></span><textarea name="note" rows="2" maxlength="500" required></textarea></label>
+            <div><button type="submit" class="btn danger">{% translate "Reject" %}</button></div>
+          </form>
+        </details>
+      </div>
+      {% endif %}
+
+      {% if agreement %}
+      <div class="card pad stack" id="agreement">
+        <div class="row between">
+          <h2>{% translate "Rental Agreement" %} · {% translate "Version" %} {{ agreement.version|num }}</h2>
+          <a class="btn ghost sm" href="{% url 'rentals:pdf' rental.pk %}">{% translate "Download agreement PDF" %}</a>
+        </div>
+        <dl>
+          <div><dt>{% translate "Provider" %}</dt><dd>{{ terms.provider.name }}, {{ terms.provider.address }}, {{ terms.provider.district }}, {{ terms.provider.phone }}</dd></div>
+          <div><dt>{% translate "Renter" %}</dt><dd>{{ terms.renter.name }}, {{ terms.renter.address }}, {{ terms.renter.district }}, {{ terms.renter.phone }}</dd></div>
+          <div><dt>{% translate "Selected Machine" %}</dt><dd>{{ terms.machine }}</dd></div>
+          <div><dt>{% translate "Machine Identification" %}</dt><dd>{{ terms.machine_id }}</dd></div>
+          <div><dt>{% translate "Rental Duration" %}</dt><dd>{{ terms.days|num }} {% translate "days" %} ({{ terms.start|todate|date:"j M Y"|num }} – {{ terms.end|todate|date:"j M Y"|num }})</dd></div>
+          <div><dt>{% translate "Usage" %}</dt><dd>{% if terms.mode == "offsite" %}{% translate "Off-site (your factory)" %}{% else %}{% translate "On-site (owner's factory)" %}{% endif %}</dd></div>
+          <div><dt>{% translate "Usage Location" %}</dt><dd>{{ terms.location }}</dd></div>
+          {% if terms.kind == "partnership" %}
+          <div><dt>{% translate "Payment Method" %}</dt><dd>{% translate terms.payment_method %}</dd></div>
+          <div><dt>{% translate "Provider percentage" %}</dt><dd>{{ terms.share_pct|num }}% · {% if terms.share_model == "revenue" %}{% translate "Revenue Share" %}{% else %}{% translate "Profit Share" %}{% endif %}</dd></div>
+          <div><dt>{% translate "Profit Calculation Method" %}</dt><dd>{% translate terms.profit_method %}</dd></div>
+          <div><dt>{% translate "Payment Date" %}</dt><dd>{% translate terms.payment_date %}</dd></div>
+          <div><dt>{% translate "Advance Amount" %}</dt><dd>{{ terms.advance|money }}</dd></div>
+          <div><dt>{% translate "Reporting Requirements" %}</dt><dd>{% translate terms.reporting %}</dd></div>
+          <div><dt>{% translate "Estimated owner share" %}</dt><dd>{{ terms.estimate_share|money }} <small class="muted">({% translate "estimate" %}, {{ terms.proposal }})</small></dd></div>
+          {% else %}
+          <div><dt>{% translate "Payment Method" %}</dt><dd>{% if terms.mode == "offsite" %}{% translate "100% of the agreed rental charge before collecting the machine" %}{% else %}{% translate "40% advance before usage, remaining 60% after the work is finished" %}{% endif %}</dd></div>
+          <div><dt>{% translate "Rental Price" %}</dt><dd>{{ terms.total|money }}</dd></div>
+          <div><dt>{% translate "Advance Amount" %}</dt><dd>{{ terms.advance|money }}</dd></div>
+          <div><dt>{% translate "Remaining Amount" %}</dt><dd>{{ terms.remaining|money }}</dd></div>
+          {% endif %}
+          <div><dt>{% translate "Transportation Terms" %}</dt><dd>{{ terms.transport|default:"—" }}</dd></div>
+          <div><dt>{% translate "Operator Responsibility" %}</dt><dd>{{ terms.operator|default:"—" }}</dd></div>
+          <div><dt>{% translate "Maintenance Responsibility" %}</dt><dd>{{ terms.maintenance|default:"—" }}</dd></div>
+          <div><dt>{% translate "Damage Responsibility" %}</dt><dd>{{ terms.damage|default:"—" }}</dd></div>
+          <div><dt>{% translate "Return Conditions" %}</dt><dd>{{ terms|lookup:"return"|default:"—" }}</dd></div>
+          <div><dt>{% translate "Cancellation Terms" %}</dt><dd>{% if LANG == "bn" and terms.cancellation_bn %}{{ terms.cancellation_bn }}{% else %}{{ terms.cancellation|default:"—" }}{% endif %}</dd></div>
+          <div><dt>{% translate "Additional Conditions" %}</dt><dd>{{ terms.additional|default:"—" }}</dd></div>
+          <div><dt>{% translate "Provider acceptance" %}</dt><dd>{% if agreement.provider_at %}{% translate "Accepted" %} · {{ agreement.provider_at|date:"j M Y"|num }}{% else %}{% translate "Pending" %}{% endif %}</dd></div>
+          <div><dt>{% translate "Renter acceptance" %}</dt><dd>{% if agreement.renter_at %}{% translate "Accepted" %} · {{ agreement.renter_at|date:"j M Y"|num }}{% else %}{% translate "Pending" %}{% endif %}</dd></div>
+        </dl>
+        {% if rental.status == "approved" and not is_admin %}
+          {% if not my_company.is_verified %}
+            <div class="banner verify" role="note"><b>{% translate "Your company is not verified" %}</b>
+              <p>{% translate "You cannot accept this agreement yet." %} {% translate "Verification confirms who each company is before machines and agreements change hands." %}</p>
+              <a class="btn sm" href="{% if is_provider %}{% url 'workspace:owner' 'company-profile' %}{% else %}{% url 'workspace:sme' 'profile' %}{% endif %}">{% translate "Go to verification" %}</a></div>
+          {% elif is_provider and not rental.renter.is_verified or is_renter and not rental.provider.is_verified %}
+            <p class="banner">{% translate "The other company is not verified yet, so the agreement cannot be completed." %}</p>
+          {% elif mine_accepted %}
+            <p class="muted">{% translate "You accepted. Waiting for the other party." %}</p>
+          {% else %}
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="accept_agreement"><input type="hidden" name="version" value="{{ agreement.version }}">
+              <button type="submit" class="btn">{% translate "Accept final agreement" %}</button></form>
+          {% endif %}
+        {% endif %}
+        {% if rental.status == "approved" and is_provider %}
+        <details class="more"{% if forms.revise.errors %} open{% endif %}>
+          <summary>{% translate "Revise terms (creates a new version)" %}</summary>
+          <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="revise">
+            <div class="fields">{% for field in forms.revise %}{% include "partials/field.html" with field=field wide=True %}{% endfor %}</div>
+            <div><button type="submit" class="btn">{% translate "Create new version" %}</button></div>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if payments %}
+      <div class="card pad stack">
+        <h2>{% translate "Payments" %}</h2>
+        {% if DEMO_MODE %}<p class="banner">{% translate "DEMO PAYMENT — No real money will be charged." %}</p>{% endif %}
+        <div class="scroll"><table class="dt-client">
+          <thead><tr><th>{% translate "Type" %}</th><th>{% translate "Amount" %}</th><th>{% translate "When" %}</th><th>{% translate "Status" %}</th><th>{% translate "Reference" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+          <tbody>
+          {% for p in payments %}
+            <tr>
+              <td>{{ p.get_kind_display }}</td>
+              <td data-order="{{ p.amount }}">{{ p.amount|money }}</td>
+              <td>{{ p.get_due_display }}</td>
+              <td><span class="badge {{ p.badge }}">{{ p.get_state_display }}</span></td>
+              <td>{% if p.reference %}{{ p.reference }}{% elif p.method %}{% translate p.method %}{% else %}—{% endif %}</td>
+              <td>{% if p.state == "due" %}
+                {% if is_renter and DEMO_MODE %}
+                <form method="post" class="row nowrap">{% csrf_token %}<input type="hidden" name="action" value="pay"><input type="hidden" name="payment" value="{{ p.pk }}">
+                  <select name="method" aria-label="{% translate 'Method' %}">{% for m in methods %}<option value="{{ m }}">{% translate "Demo" %} {% translate m %}</option>{% endfor %}</select>
+                  <button type="submit" class="btn sm">{% translate "Record demo payment" %} {{ p.amount|money }}</button></form>
+                {% elif is_renter %}<small class="muted">{% translate "Pay the provider directly; they confirm it here." %}</small>
+                {% elif is_provider %}
+                <details class="inline-form ask"><summary class="btn ghost sm">{% translate "Confirm payment received" %}</summary>
+                  <form method="post" class="row">{% csrf_token %}<input type="hidden" name="action" value="receive"><input type="hidden" name="payment" value="{{ p.pk }}">
+                    {{ forms.receive.method }}<input name="reference" maxlength="60" placeholder="{% translate 'Reference (optional)' %}" aria-label="{% translate 'Reference (optional)' %}">
+                    <button type="submit" class="btn sm">{% translate "Confirm" %}</button></form>
+                </details>
+                {% endif %}
+              {% elif p.state == "paid" %}<a class="btn ghost sm" href="{% url 'finance:receipt' p.pk %}">{% translate "Download receipt" %}</a>
+              {% else %}—{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+      </div>
+      {% endif %}
+
+      {% if is_provider and rental.status == "confirmed" %}
+      <div class="card pad stack">
+        <h2>{% translate "Start rental" %}</h2>
+        <p class="muted">{% if rental.is_partnership %}{% translate "No advance was agreed. Start when the machine is ready for production." %}{% elif rental.mode == "offsite" %}{% translate "Hand over the machine only after the full rental charge is paid." %}{% else %}{% translate "Start after the required advance is paid." %}{% endif %}</p>
+        {% if not unpaid_first %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="start"><button type="submit" class="btn">{% translate "Start rental" %}</button></form>{% endif %}
+      </div>
+      {% endif %}
+      {% if is_provider and rental.status == "active" %}
+      <div class="card pad"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="complete"><button type="submit" class="btn">{% translate "Mark work completed" %}</button></form></div>
+      {% endif %}
+
+      {% if rental.is_partnership and rental.status == "completed" %}
+      <div class="card pad stack" id="report">
+        <h2>{% translate "Production report" %}</h2>
+        <p class="muted">{% if rental.share_model == "revenue" %}{% translate "The renter reports the revenue from the finished products. The owner's share is the agreed percentage of it." %}{% else %}{% translate "The renter reports the profit: revenue minus the agreed direct costs. The owner's share is the agreed percentage of it." %}{% endif %}</p>
+        {% if "amount" in report %}
+        <dl>
+          <div><dt>{% if rental.share_model == "revenue" %}{% translate "Reported revenue" %}{% else %}{% translate "Reported profit" %}{% endif %}</dt><dd><b>{{ report.amount|money }}</b></dd></div>
+          {% if report.note %}<div><dt>{% translate "Notes" %}</dt><dd>{{ report.note|linebreaksbr }}</dd></div>{% endif %}
+          <div><dt>{% translate "Owner percentage" %}</dt><dd>{{ rental.share_display|num }}%</dd></div>
+          {% if report_share is not None %}<div class="total"><dt>{% translate "Owner's share" %}</dt><dd><b>{{ report_share|money }}</b></dd></div>{% endif %}
+        </dl>
+        {% endif %}
+        {% if report_share is None %}
+          {% if is_renter %}
+          <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="report">
+            <div class="fields two">{% include "partials/field.html" with field=forms.report.amount %}{% include "partials/field.html" with field=forms.report.note wide=True %}</div>
+            <div><button type="submit" class="btn">{% if "amount" in report %}{% translate "Update report" %}{% else %}{% translate "Submit report" %}{% endif %}</button></div>
+          </form>
+          {% elif is_provider and "amount" in report %}
+          <div class="row">
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm_report"><button type="submit" class="btn">{% translate "Confirm report and calculate share" %}</button></form>
+          </div>
+          <details class="more">
+            <summary>{% translate "Ask for a correction" %}</summary>
+            <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="correct_report">
+              <label><span>{% translate "What needs correcting?" %} <em aria-hidden="true">*</em></span><textarea name="note" rows="2" maxlength="1000" required></textarea></label>
+              <div><button type="submit" class="btn ghost">{% translate "Send back to the renter" %}</button></div>
+            </form>
+          </details>
+          {% else %}<p class="muted">{% translate "Waiting for the renter's production report." %}</p>{% endif %}
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if rental.status in cancellable and not is_admin or is_admin and rental.status not in ended %}
+      <details class="more">
+        <summary>{% translate "Cancel this rental" %}</summary>
+        <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="cancel">
+          <p class="muted">{% if is_admin %}{% translate "As an administrator you can cancel at any stage before completion. Refunds are not automatic." %}{% else %}{% translate "Before payment it cancels immediately. Refunds are not automatic." %}{% endif %}</p>
+          <label><span>{% translate "Cancellation reason" %} <em aria-hidden="true">*</em></span><textarea name="reason" rows="2" maxlength="500" required></textarea></label>
+          <div><button type="submit" class="btn danger">{% translate "Cancel rental" %}</button></div>
+        </form>
+      </details>
+      {% elif cancel_request_form %}
+      {# After payment a cancellation becomes a request an administrator decides (request.tsx). #}
+      <details class="more">
+        <summary>{% translate "Cancel this rental" %}</summary>
+        <form method="post" action="{% url 'trust:dispute' rental.pk %}" class="stack">{% csrf_token %}
+          <p class="muted">{% translate "Before payment it cancels immediately. After confirmation an administrator reviews it. Refunds are not automatic." %}</p>
+          {{ cancel_request_form.category }}
+          {% include "partials/field.html" with field=cancel_request_form.details %}
+          <div><button type="submit" class="btn danger">{% translate "Request cancellation" %}</button></div>
+        </form>
+      </details>
+      {% endif %}
+
+      {% if review_form %}
+      <div class="card pad" id="rate">
+        <h2>{% translate "Rate this rental" %}</h2>
+        <form method="post" action="{% url 'trust:review' rental.pk %}" class="stack">{% csrf_token %}
+          <div class="fields two">{% include "trust/_review_form_fields.html" with form=review_form %}</div>
+          <div><button type="submit" class="btn">{% translate "Submit review" %}</button></div>
+        </form>
+      </div>
+      {% endif %}
+      {% if reviews %}
+      <div class="card pad" id="reviews">
+        <h2>{% translate "Reviews for this rental" %}</h2>
+        {% for review in reviews %}{% include "trust/_review.html" %}{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if dispute_form %}
+      <details class="more" id="report">
+        <summary>{% translate "Report a dispute" %}</summary>
+        <form method="post" action="{% url 'trust:dispute' rental.pk %}" enctype="multipart/form-data" class="stack">{% csrf_token %}
+          {% include "partials/field.html" with field=dispute_form.category %}
+          {% include "partials/field.html" with field=dispute_form.details %}
+          {% include "partials/field.html" with field=dispute_form.evidence %}
+          <div><button type="submit" class="btn">{% translate "Submit dispute" %}</button></div>
+        </form>
+      </details>
+      {% endif %}
+      {% if disputes %}
+      <div class="card pad" id="disputes">
+        <h2>{% translate "Disputes and cancellations" %}</h2>
+        <div class="scroll"><table class="dt-client">
+          <thead><tr><th>{% translate "Category" %}</th><th>{% translate "Details" %}</th><th>{% translate "Status" %}</th><th>{% translate "Resolution" %}</th><th>{% translate "Refund Status" %}</th><th data-orderable="false">{% translate "Evidence" %}</th></tr></thead>
+          <tbody>{% for d in disputes %}<tr>
+            <td>{{ d.get_category_display }}<br><small class="muted">{{ d.created_at|date:"j M Y"|num }}</small></td>
+            <td>{{ d.details|linebreaksbr }}</td>
+            <td><span class="badge {{ d.badge }}">{{ d.get_status_display }}</span></td>
+            <td>{{ d.resolution|default:"—"|linebreaksbr }}</td>
+            <td>{{ d.get_refund_display }}</td>
+            <td>{% if d.evidence %}<a href="{% url 'trust:evidence' d.pk %}" target="_blank" rel="noopener">{% translate "View" %}</a>{% else %}—{% endif %}</td>
+          </tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="stack">
+      <div class="card pad">
+        {% with machine=rental.machine %}{% with url=machine.photo_url %}{% if url %}<img class="thumb big" src="{{ url }}" alt="">{% else %}<span class="thumb art big" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="{{ machine.category.industry.icon_path }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}{% endwith %}{% endwith %}
+        <p class="muted">{{ rental.provider.name }} → {{ rental.renter.name }}</p>
+      </div>
+      <div class="card pad">
+        <h2>{% translate "Status history" %}</h2>
+        <ol class="timeline">
+          {% for e in events %}<li><b>{{ e.get_status_display }}</b><small>{{ e.at|date:"j M Y"|num }}{% if e.actor %} · {{ e.actor.name }}{% endif %}</small>{% if e.note %}<span>{% translate e.note %}</span>{% endif %}</li>{% endfor %}
+        </ol>
+      </div>
+      <div class="card pad stack" id="messages">
+        <h2>{% translate "Messages" %}</h2>
+        <div class="chat">
+          {% for m in thread %}<p class="{% if m.sender_id == user.pk %}me{% endif %}"><small>{{ m.sender.name }} · {{ m.at|date:"j M, H:i"|num }}</small>{{ m.body|linebreaksbr }}</p>
+          {% empty %}<p class="muted">{% translate "No messages yet" %}</p>{% endfor %}
+        </div>
+        {% if not is_admin %}
+        <form method="post" class="row">{% csrf_token %}<input type="hidden" name="action" value="message"><input type="hidden" name="next" value="{{ request.path }}#messages">
+          <input name="body" maxlength="2000" required aria-label="{% translate 'Message' %}" placeholder="{% translate 'Message' %}">
+          <button type="submit" class="btn sm">{% translate "Send" %}</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

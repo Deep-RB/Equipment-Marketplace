@@ -1,0 +1,48 @@
+{% extends "workspace/settings.html" %}
+{% load i18n %}
+{# The prototype's admin Settings page: account settings, then Platform settings. #}
+{% block after_account %}
+<form method="post" class="stack" novalidate id="platform">
+  {% csrf_token %}<input type="hidden" name="form" value="platform">
+  <section class="card pad stack">
+    <h2>{% translate "Platform settings" %}</h2>
+    {% include "partials/form_errors.html" with form=platform_form %}
+    <div class="fields">
+      {% include "partials/field.html" with field=platform_form.machines_need_approval %}
+      {% include "partials/field.html" with field=platform_form.cancellation_policy wide=True %}
+      {% include "partials/field.html" with field=platform_form.cancellation_policy_bn wide=True %}
+      {% include "partials/field.html" with field=platform_form.contact_email %}
+    </div>
+  </section>
+  {# MAKRON's own additions: the prototype keeps these in code. #}
+  <section class="card pad stack">
+    <h2>{% translate "Contact details" %}</h2>
+    <p class="muted note">{% translate "Shown in the footer, on the Contact page and on the home page." %}</p>
+    <div class="fields two">
+      {% include "partials/field.html" with field=platform_form.contact_phone %}
+      {% include "partials/field.html" with field=platform_form.address %}
+      {% include "partials/field.html" with field=platform_form.address_bn %}
+      {% include "partials/field.html" with field=platform_form.office_hours %}
+      {% include "partials/field.html" with field=platform_form.office_hours_bn %}
+    </div>
+  </section>
+  <section class="card pad stack">
+    <h2>{% translate "Site text" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=platform_form.home_intro %}
+      {% include "partials/field.html" with field=platform_form.home_intro_bn %}
+      {% include "partials/field.html" with field=platform_form.footer_text %}
+      {% include "partials/field.html" with field=platform_form.footer_text_bn %}
+    </div>
+  </section>
+  <section class="card pad stack">
+    <h2>{% translate "Social media" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=platform_form.facebook_url %}
+      {% include "partials/field.html" with field=platform_form.linkedin_url %}
+      {% include "partials/field.html" with field=platform_form.youtube_url %}
+    </div>
+  </section>
+  <div><button type="submit" class="btn">{% translate "Save changes" %}</button></div>
+</form>
+{% endblock %}

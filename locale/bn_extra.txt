@@ -434,3 +434,272 @@ Your listing "%(name)s" was not approved.|আপনার তালিকা "%(
 Your listing %(name)s: %(status)s|আপনার তালিকা %(name)s: %(status)s
 machine|মেশিন
 machines|মেশিন
+# Admin panel matched to the prototype
+Approval date|অনুমোদনের তারিখ
+Cancellation Policy (Bangla)|বাতিল নীতি (বাংলা)
+Category added.|ক্যাটাগরি যোগ হয়েছে।
+Reason (shared with the provider)|কারণ (প্রদানকারীকে জানানো হবে)
+Registration (illustrative)|নিবন্ধন (উদাহরণমূলক)
+Reject this application?|এই আবেদন প্রত্যাখ্যান করবেন?
+Revoke this approval?|এই অনুমোদন প্রত্যাহার করবেন?
+Show|দেখান
+Shown with rental requests and agreements.|ভাড়ার অনুরোধ ও চুক্তির সাথে দেখানো হয়।
+This field is required.|এই ঘরটি পূরণ করা আবশ্যক।
+This industry already has that category.|এই শিল্পখাতে এই ক্যাটাগরি আগে থেকেই আছে।
+the Approved status. Confirm each manual check first.|অনুমোদিত অবস্থা দেবে। আগে প্রতিটি যাচাই নিশ্চিত করুন।
+# Phase 5: fixed rentals
+Required payment is not complete.|প্রয়োজনীয় পেমেন্ট সম্পন্ন হয়নি
+Start date cannot be in the past.|শুরুর তারিখ অতীতে হতে পারে না
+The agreement changed. Reload and review the latest version.|চুক্তি বদলেছে। পুনরায় লোড করে সর্বশেষ সংস্করণ দেখুন
+The machine is not available on these dates.|এই তারিখে মেশিন প্রাপ্য নয়
+There is no proposal to answer.|উত্তর দেওয়ার মতো প্রস্তাব নেই
+This action is not allowed at the current status.|বর্তমান অবস্থায় এই কাজ করা যাবে না
+This machine has an approved or active rental. Mark it Currently Unavailable instead of removing it.|এই মেশিনের একটি অনুমোদিত বা চলমান ভাড়া আছে। সরানোর বদলে "এখন পাওয়া যাচ্ছে না" চিহ্নিত করুন
+This payment is not due.|এই পেমেন্ট এখন প্রদেয় নয়
+Unknown action.|অজানা কাজ
+Updated.|হালনাগাদ হয়েছে
+Waiting for the renter to answer your proposal.|প্রস্তাবে ভাড়াটিয়ার উত্তরের অপেক্ষা
+You already accepted this version.|আপনি এই সংস্করণ আগেই গ্রহণ করেছেন
+You do not have access to this action.|এই কাজের অনুমতি আপনার নেই
+Add your company profile before sending a request.|অনুরোধ পাঠানোর আগে আপনার কোম্পানির প্রোফাইল যোগ করুন।
+Advance|অগ্রিম
+After completion|কাজ শেষে
+After payment only an administrator can cancel a rental. Write to %(email)s and explain why.|পেমেন্টের পর শুধু অ্যাডমিন ভাড়া বাতিল করতে পারেন। %(email)s-এ লিখে কারণ জানান।
+Agreed total|সম্মত মোট
+Approved Requests|অনুমোদিত অনুরোধ
+Approved by provider|প্রদানকারী অনুমোদন করেছেন
+Approved or active rentals|অনুমোদিত বা চলমান ভাড়া
+As an administrator you can cancel at any stage before completion. Refunds are not automatic.|অ্যাডমিন হিসেবে আপনি কাজ শেষ হওয়ার আগে যেকোনো ধাপে বাতিল করতে পারেন। ফেরত স্বয়ংক্রিয় নয়।
+Bank transfer|ব্যাংক ট্রান্সফার
+Before payment it cancels immediately. Refunds are not automatic.|পেমেন্টের আগে সঙ্গে সঙ্গে বাতিল হয়। ফেরত স্বয়ংক্রিয় নয়।
+Before start|শুরুর আগে
+Both parties accepted the agreement. Payment is now due|দুই পক্ষই চুক্তি গ্রহণ করেছে। এখন পেমেন্ট প্রদেয়
+Cancel rental|ভাড়া বাতিল করুন
+Card|কার্ড
+Cash|নগদ
+Confirm payment received|পেমেন্ট পাওয়া নিশ্চিত করুন
+Duration|মেয়াদ
+End|শেষ
+Estimated amount|আনুমানিক পরিমাণ
+Full payment|সম্পূর্ণ পেমেন্ট
+Hello %(name)s,|হ্যালো %(name)s,
+It prepares the agreement for both companies to accept. Nothing is booked until both accept and the advance is paid.|এতে দুই কোম্পানির গ্রহণের জন্য চুক্তি তৈরি হয়। দুই পক্ষ গ্রহণ ও অগ্রিম পরিশোধ না করা পর্যন্ত কিছু বুক হয় না।
+Nagad|নগদ (Nagad)
+No actual reservation, contract or payment is made in this demo.|এই ডেমোতে কোনো প্রকৃত বুকিং, চুক্তি বা পেমেন্ট হয় না।
+Online payment is not available yet. Pay the provider directly; they confirm it here.|অনলাইন পেমেন্ট এখনো চালু হয়নি। সরাসরি প্রদানকারীকে পরিশোধ করুন; তিনি এখানে নিশ্চিত করবেন।
+Open the request|অনুরোধটি খুলুন
+Pay the provider directly; they confirm it here.|সরাসরি প্রদানকারীকে পরিশোধ করুন; তিনি এখানে নিশ্চিত করবেন।
+Payment received by provider|প্রদানকারী পেমেন্ট পেয়েছেন
+Payment terms in the agreement: on-site 40% advance and 60% after work; off-site 100% before collection.|চুক্তিতে পেমেন্টের শর্ত: অন-সাইটে ৪০% অগ্রিম ও কাজ শেষে ৬০%; অফ-সাইটে নেওয়ার আগে ১০০%।
+Pending Rental Requests|অপেক্ষমাণ ভাড়ার অনুরোধ
+Pending Requests|অপেক্ষমাণ অনুরোধ
+Please fill in every required field.|প্রতিটি আবশ্যক ঘর পূরণ করুন।
+Reference (optional)|রেফারেন্স (ঐচ্ছিক)
+Reject this request|এই অনুরোধ প্রত্যাখ্যান করুন
+Remaining balance|বাকি টাকা
+Rental duration must be between %(a)s and %(b)s days.|ভাড়ার মেয়াদ %(a)s থেকে %(b)s দিনের মধ্যে হতে হবে।
+Rented|ভাড়ায় আছে
+Requested|অনুরোধ করা
+Reserved|সংরক্ষিত
+Send the owner your dates and business details. The estimate updates as you type.|মালিককে আপনার তারিখ ও ব্যবসার তথ্য পাঠান। লেখার সঙ্গে সঙ্গে হিসাব বদলায়।
+Sending a request books nothing yet. The owner approves it, then both companies accept the agreement.|অনুরোধ পাঠালে এখনই কিছু বুক হয় না। মালিক অনুমোদন করলে দুই কোম্পানি চুক্তি গ্রহণ করে।
+Start|শুরু
+Statuses update as soon as the equipment owner acts.|যন্ত্রের মালিক পদক্ষেপ নিলেই অবস্থা হালনাগাদ হয়।
+Submitting creates a demo request. No actual reservation or payment is made.|জমা দিলে একটি ডেমো অনুরোধ তৈরি হয়। কোনো প্রকৃত বুকিং বা পেমেন্ট হয় না।
+The owner removed this listing|মালিক এই তালিকা সরিয়ে দিয়েছেন
+The provider confirmed your payment|প্রদানকারী আপনার পেমেন্ট নিশ্চিত করেছেন
+The renter accepted your proposal. Please accept the agreement|ভাড়াটিয়া আপনার প্রস্তাব গ্রহণ করেছেন। অনুগ্রহ করে চুক্তি গ্রহণ করুন
+This machine is not in the marketplace.|এই মেশিনটি মার্কেটপ্লেসে নেই।
+This machine is offered only as a production partnership.|এই মেশিনটি শুধু উৎপাদন অংশীদারিত্বে দেওয়া হয়।
+Total Requests|মোট অনুরোধ
+View machine|মেশিন দেখুন
+When|কখন
+Your company must be verified before you can accept a rental agreement.|ভাড়ার চুক্তি গ্রহণের আগে আপনার কোম্পানি যাচাই হতে হবে।
+bKash|বিকাশ
+maximum|সর্বোচ্চ
+
+# Phase 6: production partnerships
+A production report needs your confirmation|একটি উৎপাদন রিপোর্ট আপনার নিশ্চিতকরণের অপেক্ষায়
+A proposal books nothing. If the owner accepts it, both companies review and accept a partnership agreement.|প্রস্তাবে কিছু বুক হয় না। মালিক গ্রহণ করলে দুই কোম্পানি অংশীদারিত্ব চুক্তি দেখে গ্রহণ করে।
+Accepted by the equipment owner|যন্ত্রের মালিক গ্রহণ করেছেন
+Active Partnerships|সক্রিয় অংশীদারিত্ব
+Active partnerships|সক্রিয় অংশীদারিত্ব
+An accepted proposal leads to a partnership agreement that both companies accept.|গৃহীত প্রস্তাব থেকে একটি অংশীদারিত্ব চুক্তি হয়, যা দুই কোম্পানিই গ্রহণ করে।
+Approved production partnerships|অনুমোদিত উৎপাদন অংশীদারিত্ব
+Approved, confirmed or active|অনুমোদিত, নিশ্চিত বা সক্রিয়
+Ask for a correction|সংশোধনের অনুরোধ করুন
+Both parties accepted the agreement|দুই পক্ষই চুক্তি গ্রহণ করেছে
+Completion|সমাপ্তি
+Direct costs|সরাসরি খরচ
+Electricity and operating costs|বিদ্যুৎ ও পরিচালন খরচ
+Enter a production quantity of at least 1.|উৎপাদনের পরিমাণ কমপক্ষে ১ লিখুন।
+Equipment owner|যন্ত্রের মালিক
+Estimated owner share (open + active)|মালিকের আনুমানিক অংশ (খোলা + সক্রিয়)
+Estimated total direct costs|আনুমানিক মোট সরাসরি খরচ
+Estimated total revenue|আনুমানিক মোট রাজস্ব
+Explain what you would like to change.|কী পরিবর্তন চান তা লিখুন।
+Figures are the renter's estimates until the final production report.|চূড়ান্ত উৎপাদন রিপোর্টের আগ পর্যন্ত অঙ্কগুলো ভাড়াটের অনুমান।
+Fixed rental requests and partnership proposals|নির্দিষ্ট ভাড়ার অনুরোধ ও অংশীদারিত্ব প্রস্তাব
+Illustrative estimates from the proposals|প্রস্তাবগুলো থেকে উদাহরণমূলক অনুমান
+Instead of paying a fixed rent, submit your production plan and propose sharing the project's revenue or profit with the equipment owner.|নির্দিষ্ট ভাড়া না দিয়ে আপনার উৎপাদন পরিকল্পনা জমা দিন এবং প্রকল্পের রাজস্ব বা মুনাফা যন্ত্রের মালিকের সাথে ভাগ করার প্রস্তাব দিন।
+It prepares the partnership agreement for both companies to review and accept.|এটি দুই কোম্পানির দেখা ও গ্রহণের জন্য অংশীদারিত্ব চুক্তি তৈরি করে।
+Labour cost|শ্রম খরচ
+Live calculation|তাৎক্ষণিক হিসাব
+No advance was agreed. Start when the machine is ready for production.|কোনো অগ্রিম সম্মত হয়নি। মেশিন উৎপাদনের জন্য প্রস্তুত হলে শুরু করুন।
+Notes|নোট
+Other agreed direct costs|অন্যান্য সম্মত সরাসরি খরচ
+Owner %|মালিকের %
+Owner gets a percentage of revenue minus agreed direct costs.|মালিক রাজস্ব থেকে সম্মত সরাসরি খরচ বাদ দিয়ে তার একটি শতাংশ পান।
+Owner gets a percentage of total revenue. Simple; costs do not matter.|মালিক মোট রাজস্বের একটি শতাংশ পান। সহজ; খরচের প্রভাব নেই।
+Owner percentage|মালিকের শতাংশ
+Owner share|মালিকের অংশ
+Owner's share|মালিকের অংশ
+Partnership agreement|অংশীদারিত্ব চুক্তি
+Partnership proposal accepted|অংশীদারিত্ব প্রস্তাব গৃহীত
+Pending, under review or in negotiation|অপেক্ষমাণ, পর্যালোচনাধীন বা আলোচনায়
+Planned period|পরিকল্পিত সময়কাল
+Product|পণ্য
+Production partnership. The owner's share is settled after the final production report|উৎপাদন অংশীদারিত্ব। চূড়ান্ত উৎপাদন রিপোর্টের পরে মালিকের অংশ পরিশোধ হয়
+Production report|উৎপাদন রিপোর্ট
+Production report submitted|উৎপাদন রিপোর্ট জমা হয়েছে
+Profit share: the agreed percentage of (revenue minus agreed direct costs: raw materials, labour, electricity and operating, other agreed costs). Overheads are not deducted unless agreed|মুনাফা ভাগ: (রাজস্ব বাদ সম্মত সরাসরি খরচ: কাঁচামাল, শ্রম, বিদ্যুৎ ও পরিচালন, অন্যান্য সম্মত খরচ)-এর সম্মত শতাংশ। সম্মতি ছাড়া ওভারহেড বাদ যায় না
+Project|প্রকল্প
+Project duration|প্রকল্পের সময়কাল
+Proposal revised|প্রস্তাব সংশোধিত
+Proposal submitted|প্রস্তাব জমা হয়েছে
+Proposed owner percentage|প্রস্তাবিত মালিকের শতাংশ
+Quantity|পরিমাণ
+Quantity produced and how you worked it out|উৎপাদিত পরিমাণ এবং কীভাবে হিসাব করেছেন
+Raw material cost|কাঁচামালের খরচ
+Report confirmed. Owner's share calculated|রিপোর্ট নিশ্চিত হয়েছে। মালিকের অংশ হিসাব করা হয়েছে
+Report returned for correction|রিপোর্ট সংশোধনের জন্য ফেরত পাঠানো হয়েছে
+Reported revenue|রিপোর্টকৃত রাজস্ব
+Revenue share: the agreed percentage of the gross sales value of the finished products|রাজস্ব ভাগ: তৈরি পণ্যের মোট বিক্রয়মূল্যের সম্মত শতাংশ
+Revenue under the agreed method (BDT)|সম্মত পদ্ধতিতে রাজস্ব (টাকা)
+Send back to the renter|ভাড়াটের কাছে ফেরত পাঠান
+Submitting creates a demo proposal. It does not create a legal contract.|জমা দিলে একটি ডেমো প্রস্তাব তৈরি হয়। কোনো আইনি চুক্তি হয় না।
+The accepted proposal has a partnership agreement for both parties to review.|গৃহীত প্রস্তাবের জন্য দুই পক্ষের দেখার মতো একটি অংশীদারিত্ব চুক্তি আছে।
+The owner asked you to correct the production report|মালিক আপনাকে উৎপাদন রিপোর্ট সংশোধন করতে বলেছেন
+The owner confirmed your report|মালিক আপনার রিপোর্ট নিশ্চিত করেছেন
+The owner confirmed your report. The owner's share is now due|মালিক আপনার রিপোর্ট নিশ্চিত করেছেন। এখন মালিকের অংশ প্রদেয়
+The renter reports quantity produced, sales and agreed direct costs at completion|কাজ শেষে ভাড়াটে উৎপাদিত পরিমাণ, বিক্রি ও সম্মত সরাসরি খরচ জানাবেন
+The renter reports the profit: revenue minus the agreed direct costs. The owner's share is the agreed percentage of it.|ভাড়াটে মুনাফা জানান: রাজস্ব বাদ সম্মত সরাসরি খরচ। মালিকের অংশ তার সম্মত শতাংশ।
+The renter reports the revenue from the finished products. The owner's share is the agreed percentage of it.|ভাড়াটে তৈরি পণ্য থেকে পাওয়া রাজস্ব জানান। মালিকের অংশ তার সম্মত শতাংশ।
+The report is already confirmed.|রিপোর্ট ইতিমধ্যে নিশ্চিত হয়েছে।
+There is no report waiting for confirmation.|নিশ্চিত করার মতো কোনো রিপোর্ট নেই।
+This agreement comes from an accepted partnership proposal.|এই চুক্তি একটি গৃহীত অংশীদারিত্ব প্রস্তাব থেকে এসেছে।
+Update report|রিপোর্ট হালনাগাদ করুন
+Waiting for the renter's production report.|ভাড়াটের উৎপাদন রিপোর্টের অপেক্ষায়।
+What needs correcting?|কী সংশোধন করতে হবে?
+Within 15 days of the final production report|চূড়ান্ত উৎপাদন রিপোর্টের ১৫ দিনের মধ্যে
+estimate|আনুমানিক
+kg|কেজি
+metres|মিটার
+packs|প্যাক
+pieces|পিস
+sets|সেট
+tonnes|টন
+units|ইউনিট
+
+# Phase 7: payments, agreements, earnings and depreciation
+Add this machine's purchase price, purchase date and useful life below to see its depreciation.|এই মেশিনের অবচয় দেখতে নিচে এর ক্রয়মূল্য, ক্রয়ের তারিখ ও ব্যবহারযোগ্য আয়ু যোগ করুন।
+Daily × 26|দৈনিক × ২৬
+Daily ÷ 8|দৈনিক ÷ ৮
+Payments and earnings|পেমেন্ট ও আয়
+Payments received in the period|এই সময়ে পাওয়া পেমেন্ট
+Receipt|রসিদ
+Suggested daily rate|প্রস্তাবিত দৈনিক ভাড়া
+Suggested hourly rate|প্রস্তাবিত ঘণ্টাপ্রতি ভাড়া
+Suggested monthly rate|প্রস্তাবিত মাসিক ভাড়া
+
+# Phase 8: dashboards and analytics
+All figures come from records on MAKRON. Hours assume 8 working hours per rental day. Economic value is the sum of charges on completed rentals. No environmental or carbon figures are claimed.|সব সংখ্যা MAKRON-এর রেকর্ড থেকে নেওয়া। প্রতি ভাড়ার দিনে ৮ কর্মঘণ্টা ধরা হয়েছে। অর্থনৈতিক মূল্য হলো সম্পন্ন ভাড়ার চার্জের যোগফল। কোনো পরিবেশগত বা কার্বন সংখ্যা দাবি করা হয় না।
+Approved / in progress|অনুমোদিত / চলমান
+Available Equipment|প্রাপ্য যন্ত্রপাতি
+Average utilization|গড় ব্যবহার
+Awaiting review|পর্যালোচনার অপেক্ষায়
+Calculated from the records on MAKRON.|MAKRON-এর রেকর্ড থেকে হিসাব করা।
+Daily rental rate|দৈনিক ভাড়া
+Dashboards and analytics|ড্যাশবোর্ড ও বিশ্লেষণ
+Each bar is 100% of the machine's time over the last 90 days, from its bookings.|প্রতিটি বার গত ৯০ দিনে মেশিনের সময়ের ১০০%, বুকিং থেকে হিসাব করা।
+Illustrative Rental Revenue|উদাহরণমূলক ভাড়া আয়
+Interpretation is generated from the percentages above using fixed thresholds (60% and 40%). It is not a forecast.|ব্যাখ্যাটি ওপরের শতাংশ থেকে নির্দিষ্ট সীমা (৬০% ও ৪০%) ধরে তৈরি। এটি কোনো পূর্বাভাস নয়।
+Listings that are published and not marked Currently Unavailable|যে তালিকাগুলো প্রকাশিত এবং "বর্তমানে অপ্রাপ্য" চিহ্নিত নয়
+Machines tracked|পর্যবেক্ষিত মেশিন
+New machine listed|নতুন মেশিন তালিকাভুক্ত
+No recent activity|সাম্প্রতিক কোনো কার্যক্রম নেই
+No sensors, telemetry or IoT devices are connected. Each machine's figure is its booked days (confirmed, active or completed rentals) over the last 90 days.|কোনো সেন্সর, টেলিমেট্রি বা আইওটি ডিভাইস যুক্ত নেই। প্রতিটি মেশিনের সংখ্যা গত ৯০ দিনে তার বুক করা দিন (নিশ্চিত, চলমান বা সম্পন্ন ভাড়া) থেকে নেওয়া।
+Partnership agreement prepared|অংশীদারিত্ব চুক্তি প্রস্তুত
+Partnership cancelled|অংশীদারিত্ব বাতিল
+Partnership completed|অংশীদারিত্ব সম্পন্ন
+Partnership proposal revised|অংশীদারিত্ব প্রস্তাব সংশোধিত
+Rental terms adjusted|ভাড়ার শর্ত পরিবর্তিত
+Sum of approved, active and completed fixed-rental requests. Illustrative only|অনুমোদিত, চলমান ও সম্পন্ন নির্দিষ্ট ভাড়ার অনুরোধের যোগফল। শুধু উদাহরণমূলক
+Terms updated. The marketplace and dashboard use the new terms|শর্ত হালনাগাদ হয়েছে। মার্কেটপ্লেস ও ড্যাশবোর্ড নতুন শর্ত ব্যবহার করে
+The marketplace, request forms and this dashboard use the new terms right away.|মার্কেটপ্লেস, অনুরোধ ফর্ম ও এই ড্যাশবোর্ড সঙ্গে সঙ্গে নতুন শর্ত ব্যবহার করে।
+Total Listed Equipment|মোট তালিকাভুক্ত যন্ত্রপাতি
+Utilization from bookings — no live machine monitoring is connected.|বুকিং থেকে ব্যবহার — কোনো লাইভ মেশিন পর্যবেক্ষণ যুক্ত নেই।
+Verification status changed|যাচাই অবস্থা বদলেছে
+Your rental requests and partnership proposals by stage.|ধাপ অনুযায়ী আপনার ভাড়ার অনুরোধ ও অংশীদারিত্ব প্রস্তাব।
+idle|অলস
+per %(unit)s|প্রতি %(unit)s
+
+# Phase 9: notifications, reviews, disputes and the assistant
+After a rental is completed, both companies can review it from the rental page.|ভাড়া সম্পন্ন হওয়ার পর দুই কোম্পানিই ভাড়ার পাতা থেকে রিভিউ দিতে পারে।
+An administrator hid this review, so it cannot be changed.|একজন প্রশাসক এই রিভিউটি লুকিয়েছেন, তাই এটি বদলানো যাবে না।
+Cancellation requested. An administrator will review it|বাতিলের অনুরোধ পাঠানো হয়েছে। একজন প্রশাসক এটি পর্যালোচনা করবেন
+Decision saved|সিদ্ধান্ত সংরক্ষিত হয়েছে
+Dispute submitted|বিরোধ জমা দেওয়া হয়েছে
+Each switch covers the notification in MAKRON and the email about it.|প্রতিটি সুইচ MAKRON-এর নোটিফিকেশন ও তার ইমেইল দুটোই নিয়ন্ত্রণ করে।
+Give a reason for hiding the review.|রিভিউ লুকানোর কারণ লিখুন।
+Hidden by privacy setting|গোপনীয়তা সেটিংয়ের কারণে লুকানো
+New messages|নতুন বার্তা
+PDF, PNG or JPG, up to 5 MB|PDF, PNG বা JPG, সর্বোচ্চ ৫ MB
+Partnership proposal updates|অংশীদারিত্ব প্রস্তাবের হালনাগাদ
+Preferences saved|পছন্দসমূহ সংরক্ষিত হয়েছে
+Refunded|রিফান্ড হয়েছে
+Remove this review for good?|এই রিভিউটি স্থায়ীভাবে মুছে ফেলবেন?
+Rental request updates|ভাড়ার অনুরোধের হালনাগাদ
+Review hidden|রিভিউ লুকানো হয়েছে
+Review not found.|রিভিউ পাওয়া যায়নি।
+Review removed|রিভিউ মুছে ফেলা হয়েছে
+Review restored|রিভিউ আবার দেখানো হচ্ছে
+Review submitted|রিভিউ জমা দেওয়া হয়েছে
+Reviews and disputes|রিভিউ ও বিরোধ
+Save preferences|পছন্দসমূহ সংরক্ষণ করুন
+Show my phone number to the other party in requests and proposals|অনুরোধ ও প্রস্তাবে অপর পক্ষকে আমার ফোন নম্বর দেখান
+Something went wrong. Please try again.|কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।
+Sort|সাজান
+Unread notifications|না-পড়া নোটিফিকেশন
+Verification status changes|যাচাই অবস্থার পরিবর্তন
+You already reviewed this rental.|আপনি এই ভাড়ার রিভিউ আগেই দিয়েছেন।
+
+# Phase 10: dropdowns, tables, calendars and date pickers
+Choose a date|তারিখ বেছে নিন
+Clear|মুছুন
+List|তালিকা
+Loading more…|আরও লোড হচ্ছে…
+Month|মাস
+Nothing booked this month|এই মাসে কোনো বুকিং নেই
+Remove all items|সব মুছে ফেলুন
+Remove item|মুছে ফেলুন
+The results could not be loaded.|ফলাফল লোড করা যায়নি।
+more|আরও
+All day|সারাদিন
+Withdraw %(code)s?|%(code)s প্রত্যাহার করবেন?
+Hey there, welcome to MAKRON,|হ্যালো, MAKRON-এ স্বাগতম,
+shared manufacturing infrastructure|শেয়ার্ড উৎপাদন অবকাঠামো
+
+# Phase 11: error pages and limits
+Check the address, or go back and try again.|ঠিকানাটি দেখুন, অথবা ফিরে গিয়ে আবার চেষ্টা করুন।
+For your security, forms stop working after a while or when cookies are blocked. Go back, reload the page and send it again. If it keeps happening, allow cookies for this site.|আপনার নিরাপত্তার জন্য কিছুক্ষণ পর বা কুকি বন্ধ থাকলে ফর্ম আর কাজ করে না। ফিরে যান, পাতাটি আবার লোড করুন এবং আবার পাঠান। বারবার এমন হলে এই সাইটের জন্য কুকি চালু করুন।
+Go back and reload|ফিরে গিয়ে আবার লোড করুন
+It belongs to another account, or your account does not have access to it.|এটি অন্য কোনো অ্যাকাউন্টের, অথবা এই পাতায় আপনার অ্যাকাউন্টের প্রবেশাধিকার নেই।
+Something is wrong with this request|এই অনুরোধে কিছু ভুল আছে
+This form has expired|এই ফর্মের মেয়াদ শেষ হয়ে গেছে
+Too many messages. Please wait a minute and try again.|অনেক বেশি বার্তা পাঠানো হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।
+Too many new accounts from your network. Please try again in an hour.|আপনার নেটওয়ার্ক থেকে অনেক বেশি নতুন অ্যাকাউন্ট খোলা হয়েছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।
+You can't open this page|আপনি এই পাতাটি খুলতে পারবেন না
+: Activate to sort|: সাজাতে চাপুন
+: Activate to invert sorting|: উল্টো ক্রমে সাজাতে চাপুন
+: Activate to remove sorting|: সাজানো তুলে দিতে চাপুন

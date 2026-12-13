@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Something is wrong with this request" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad empty">
+    <h1>{% translate "Something is wrong with this request" %}</h1>
+    <p>{% translate "Check the address, or go back and try again." %}</p>
+    <a href="{% url 'core:home' %}" class="btn">{% translate "Home" %}</a>
+  </div>
+</section>
+{% endblock %}

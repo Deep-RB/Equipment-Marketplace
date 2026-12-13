@@ -8,9 +8,16 @@ venv/
 .env
 db.sqlite3
 db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
 /media/
 /private/
 /staticfiles/
+/backups/
+/data/
+/cache/
+/logs/
+*.log
 
 # Editors / OS
 .vscode/
@@ -21,3 +28,5 @@ Thumbs.db
 # Claude Code local settings
 .claude/settings.local.json
 .claude/launch.json
+.coverage
+htmlcov/

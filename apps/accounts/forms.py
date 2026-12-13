@@ -82,6 +82,20 @@ class CodeForm(forms.Form):
                                                          "placeholder": "123456"}))
 
 
+class PreferencesForm(forms.ModelForm):
+    """Settings → Notification preferences and Privacy (the prototype's settings.tsx).
+    An administrator only gets verification updates."""
+    class Meta:
+        model = User
+        fields = ["notify_requests", "notify_proposals", "notify_verification", "notify_messages", "show_phone"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.is_platform_admin:
+            for name in ("notify_requests", "notify_proposals", "notify_messages", "show_phone"):
+                del self.fields[name]
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User

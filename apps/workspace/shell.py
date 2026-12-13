@@ -3,32 +3,8 @@ from functools import wraps
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from django.utils.translation import gettext as _
 
 from .menus import WORKSPACES
-
-
-def ui_text():
-    """Words used by the table and dropdown scripts, in the page's language."""
-    return {
-        "noResults": _("No results found"),
-        "searching": _("Searching…"),
-        "confirm": _("Are you sure?"),
-        "dt": {
-            "search": "",
-            "searchPlaceholder": _("Search"),
-            "lengthMenu": _("_MENU_ per page"),
-            "info": _("_START_–_END_ of _TOTAL_"),
-            "infoEmpty": _("Nothing to show"),
-            "infoFiltered": _("(filtered from _MAX_)"),
-            "zeroRecords": _("Nothing found"),
-            "emptyTable": _("Nothing here yet"),
-            "processing": _("Loading…"),
-            "paginate": {"first": "«", "previous": "‹", "next": "›", "last": "»"},
-            "aria": {"paginate": {"first": _("First page"), "previous": _("Previous page"),
-                                  "next": _("Next page"), "last": _("Last page")}},
-        },
-    }
 
 
 def menu_counts(user):
@@ -51,7 +27,7 @@ def context_for(request, space, section):
     if request.user.role != workspace.role:
         return None
     return {"workspace": workspace, "item": workspace.find(section), "space": space,
-            "menu_counts": menu_counts(request.user), "ui_text": ui_text()}
+            "menu_counts": menu_counts(request.user)}
 
 
 def wrong_role(request):

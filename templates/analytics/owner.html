@@ -1,0 +1,38 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Analytics (makron/web/src/dash.tsx: Analytics). #}
+{% block workspace %}
+<div class="stack">
+  <form method="get" class="card pad stack" data-autosubmit novalidate>
+    {% include "partials/form_errors.html" %}
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.start %}
+      {% include "partials/field.html" with field=form.end %}
+    </div>
+    <noscript><div><button type="submit" class="btn ghost">{% translate "Show" %}</button></div></noscript>
+  </form>
+  <p class="muted">{% translate "Measurement period" %}: {{ data.start|date:"j M Y"|num }} – {{ data.end|date:"j M Y"|num }}. {% translate "Assumes 8 hours per day; blocked days are excluded from available time." %}</p>
+  <div class="stats">
+    <div class="card stat"><b>{{ data.earnings|money }}</b><span>{% translate "Rental Earnings" %}</span><small class="muted">{% if DEMO_MODE %}{% translate "Demo payments received in the period" %}{% else %}{% translate "Payments received in the period" %}{% endif %}</small></div>
+    <div class="card stat"><b>{{ data.maintenance|money }}</b><span>{% translate "Maintenance Costs" %}</span></div>
+    <div class="card stat"><b>{{ data.machines|count }}</b><span>{% translate "Total Registered Machines" %}</span></div>
+    <div class="card stat"><b>{{ data.available|count }}</b><span>{% translate "Available Machines" %}</span></div>
+    <div class="card stat"><b>{{ data.rented|count }}</b><span>{% translate "Rented Machines" %}</span></div>
+    <div class="card stat"><b>{{ data.booked_hours|count }}</b><span>{% translate "Booked Hours" %}</span></div>
+    <div class="card stat"><b>{{ data.idle_hours|count }}</b><span>{% translate "Idle Hours" %}</span></div>
+    <div class="card stat"><b>{{ data.utilization|num }}%</b><span>{% translate "Utilization Rate" %}</span></div>
+  </div>
+  <section class="card pad stack">
+    <h2>{% translate "Monthly Revenue" %}</h2>
+    {% if data.earnings %}
+    <ul class="bars">{% for m in data.monthly %}{% include "finance/_bars.html" with label=m.month|date:"M Y"|num width=m.width value=m.value|money %}{% endfor %}</ul>
+    {% else %}<p class="muted">{% translate "No data for this period" %}</p>{% endif %}
+  </section>
+  <section class="card pad stack">
+    <h2>{% translate "Utilization by machine (%)" %}</h2>
+    {% if data.per_machine %}
+    <ul class="bars">{% for m in data.per_machine %}{% include "finance/_bars.html" with label=m.machine.name width=m.width value=m.label|num %}{% endfor %}</ul>
+    {% else %}<p class="muted">{% translate "No data for this period" %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -49,6 +49,13 @@ class User(AbstractUser):
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.RENTER, db_index=True)
     email_verified_at = models.DateTimeField(null=True, blank=True)
     phone_verified_at = models.DateTimeField(null=True, blank=True)
+    # Settings → Notification preferences and Privacy (the prototype's PREFS).
+    notify_requests = models.BooleanField(_("Rental request updates"), default=True)
+    notify_proposals = models.BooleanField(_("Partnership proposal updates"), default=True)
+    notify_verification = models.BooleanField(_("Verification status changes"), default=True)
+    notify_messages = models.BooleanField(_("New messages"), default=True)
+    show_phone = models.BooleanField(_("Show my phone number to the other party in requests and proposals"),
+                                     default=True)
     is_demo = models.BooleanField(
         default=False, help_text="Sample account for the one-tap demo login (only when DEMO_MODE is on).")
 

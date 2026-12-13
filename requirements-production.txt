@@ -1,0 +1,7 @@
+# The live server: everything in requirements.txt plus the application server.
+-r requirements.txt
+gunicorn>=23,<24
+# PostgreSQL (DB_ENGINE=postgresql). Leave it out to stay on SQLite.
+psycopg[binary]>=3.2,<4
+# Only with CACHE_BACKEND=redis:
+# redis>=5

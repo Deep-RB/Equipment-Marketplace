@@ -1,0 +1,23 @@
+{% load i18n makron %}{# The prototype's Review (trust.tsx): signed by the company, with edit and delete for its author. #}
+<blockquote class="review" id="review-{{ review.pk }}">
+  <div class="row between"><span>{% include "trust/_stars.html" with value=review.rating %} <b>{% if title %}{{ title }}{% else %}{{ review.company_name }}{% endif %}</b></span>
+    <small>{{ review.created_at|date:"j M Y"|num }}{% if review.updated_at %} · {% translate "edited" %}{% endif %}</small></div>
+  <p>{% if review.body %}{{ review.body|linebreaksbr }}{% else %}<span class="muted">{% translate "No written feedback" %}</span>{% endif %}</p>
+  <small>{% for label, value in review.details %}{{ label }} {{ value|num }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
+  {% if review.hidden %}<p class="err note">{% translate "Hidden by an administrator" %}{% if review.hidden_reason %}: {{ review.hidden_reason }}{% endif %}</p>{% endif %}
+  {% if review.form %}
+  <div class="row review-actions">
+    <details class="inline-form"><summary class="btn ghost sm">{% translate "Edit review" %}</summary>
+      <form method="post" action="{% url 'trust:edit_review' review.pk %}" class="stack">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="fields two">{% include "trust/_review_form_fields.html" with form=review.form %}</div>
+        <div><button type="submit" class="btn sm">{% translate "Save changes" %}</button></div>
+      </form>
+    </details>
+    <details class="inline-form ask"><summary class="btn ghost sm">{% translate "Delete review" %}</summary>
+      <form method="post" action="{% url 'trust:delete_review' review.pk %}" class="row">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <span>{% translate "Delete this review?" %}</span><button type="submit" class="btn danger sm">{% translate "Delete review" %}</button>
+      </form>
+    </details>
+  </div>
+  {% endif %}
+</blockquote>

@@ -1,0 +1,9 @@
+{% load i18n makron %}
+{# The prototype's status tracker (ui.tsx: Tracker); steps come from rentals.views.tracker(). #}
+  <ol class="tracker" aria-label="{% translate 'Status tracker' %}">
+    {% for s in tracker %}
+      {% if s.end %}<li class="here end" aria-current="step"><i aria-hidden="true">✕</i><span>{{ s.label }}</span></li>
+      {% else %}<li class="{% if s.done %}done{% endif %}{% if s.here %} here{% endif %}{% if s.skipped %} skipped{% endif %}"{% if s.here %} aria-current="step"{% endif %}>
+        <i aria-hidden="true">{% if s.done %}✓{% elif s.skipped %}–{% else %}{{ s.n|num }}{% endif %}</i><span>{{ s.label }}{% if s.extra %} · {{ s.extra }}{% endif %}</span>{% if s.skipped %}<small>{% translate "Skipped" %}</small>{% endif %}</li>{% endif %}
+    {% endfor %}
+  </ol>

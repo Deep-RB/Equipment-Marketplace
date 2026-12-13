@@ -1,11 +1,11 @@
-{% load i18n %}
+{% load i18n makron %}
 {% if events %}
 <h3>{% translate "Status history" %}</h3>
 <ol class="timeline">
   {% for e in events %}
   <li>
     <b>{{ e.get_status_display }}</b>
-    <small>{{ e.at|date:"j M Y, H:i" }}{% if show_actor and e.actor %} · {{ e.actor.name }}{% endif %}</small>
+    <small>{{ e.at|date:"j M Y, H:i"|num }}{% if show_actor and e.actor %} · {{ e.actor.name }}{% endif %}</small>
     {% if e.note %}<span>{% translate e.note %}</span>{% endif %}
   </li>
   {% endfor %}

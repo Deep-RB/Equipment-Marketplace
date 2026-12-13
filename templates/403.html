@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "You can't open this page" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad empty">
+    <h1>{% translate "You can't open this page" %}</h1>
+    <p>{% translate "It belongs to another account, or your account does not have access to it." %}</p>
+    <a href="{% if user.is_authenticated %}{{ user.home_url }}{% else %}{% url 'core:home' %}{% endif %}" class="btn">{% if user.is_authenticated %}{% translate "Go to my workspace" %}{% else %}{% translate "Home" %}{% endif %}</a>
+  </div>
+</section>
+{% endblock %}

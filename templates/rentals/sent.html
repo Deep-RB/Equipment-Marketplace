@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Rental request submitted" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="card pad confirm-panel stack" role="status">
+    <div><span class="badge {{ rental.badge }}">{{ rental.get_status_display }}</span></div>
+    <h1>{% translate "Rental request submitted" %}</h1>
+    <p>{% translate "Request ID" %}: <b>{{ rental.code }}</b></p>
+    <p>{% translate "The equipment owner sees it under Rental Requests and can approve, reject or negotiate. You will see every change in My Requests." %}</p>
+    {% if DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Simulated Request" %}</b> <span>{% translate "No reservation, contract or payment has been made." %}</span></div>{% endif %}
+    <div class="row">
+      <a class="btn" href="{% url 'workspace:sme' 'requests' %}">{% translate "Go to My Requests" %}</a>
+      <a class="btn ghost" href="{{ rental.get_absolute_url }}">{% translate "View request details" %}</a>
+      <a class="btn ghost" href="{% url 'workspace:sme' 'explore' %}">{% translate "Explore more equipment" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

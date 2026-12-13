@@ -1,0 +1,8 @@
+{% load i18n makron %}{# The prototype's equipment portfolio (owner.tsx / sme.tsx: .portfolio .pf). #}
+<div class="portfolio">
+  {% for machine in machines %}
+  <a class="pf" href="{{ machine.get_absolute_url }}">{% include "machines/_thumb.html" %}
+    <span><b>{{ machine.name }}</b><small>{% if show_owner %}{{ machine.company.name }} · {% endif %}{% if machine.per_day %}{{ machine.per_day|money }} / {% translate "day" %}{% else %}{% translate "Partnership only" %}{% endif %}</small></span>
+    <span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span></a>
+  {% endfor %}
+</div>

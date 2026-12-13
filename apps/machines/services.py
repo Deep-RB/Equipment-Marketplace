@@ -9,8 +9,10 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 from apps.content.models import SiteSettings
+from apps.notifications.services import notify as notify_in_app
 
 from .models import Machine, MachinePhoto
 
@@ -86,7 +88,9 @@ def notify(request, machine):
     """Email the provider about the administrator's decision. A failed email is
     logged, not shown: the decision itself is saved."""
     user = machine.company.user
-    url = request.build_absolute_uri(reverse("machines:detail", args=[machine.pk]))
+    link = reverse("machines:detail", args=[machine.pk])
+    notify_in_app(user, gettext_noop("Your machine listing status changed"), link)
+    url = request.build_absolute_uri(link)
     with translation.override(translation.get_language()):
         context = {"machine": machine, "user": user, "url": url, "site": settings.SITE_NAME}
         subject = render_to_string("machines/email/decision_subject.txt", context).strip()

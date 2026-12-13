@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# The prototype's SDG 9 Impact Dashboard (makron/web/src/public.tsx: Page "impact"). #}
+{% block title %}{% translate "SDG 9 Impact Dashboard" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap stack">
+  <h1>{% translate "SDG 9 Impact Dashboard" %}</h1>
+  <p class="lead">{% translate "Industry, Innovation and Infrastructure" %}</p>
+  {% include "analytics/_impact.html" %}
+  <div class="card pad">
+    <h2>{% translate "How it is measured" %}</h2>
+    <p>{% if DEMO_MODE %}{% translate "All figures come from records in this demo database. Hours assume 8 working hours per rental day. Economic value is the sum of charges on completed rentals. No environmental or carbon figures are claimed." %}{% else %}{% translate "All figures come from records on MAKRON. Hours assume 8 working hours per rental day. Economic value is the sum of charges on completed rentals. No environmental or carbon figures are claimed." %}{% endif %}</p>
+  </div>
+</section>
+{% endblock %}

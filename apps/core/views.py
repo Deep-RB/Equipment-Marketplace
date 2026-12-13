@@ -1,6 +1,13 @@
+from django.core.cache import cache
+from django.db import connection
 from django.db.models import Prefetch
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
+from django.templatetags.static import static
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 
 from apps.catalog.models import Category, Industry
 from apps.core.i18n import localized
@@ -32,6 +39,7 @@ def _shown(model):
 
 
 def home(request):
+    from apps.analytics.stats import impact
     from apps.machines.market import home_machines  # the marketplace imports this module
 
     industries = list(_industries())
@@ -44,6 +52,7 @@ def home(request):
         "steps": _shown(Step),
         "why": _shown(Reason),
         "faq": _shown(Faq),
+        "impact": impact(),
     })
 
 
@@ -67,5 +76,63 @@ def page_not_found(request, exception=None):
     return render(request, "404.html", status=404)
 
 
+def permission_denied(request, exception=None):
+    return render(request, "403.html", status=403)
+
+
+def bad_request(request, exception=None):
+    return render(request, "400.html", status=400)
+
+
 def server_error(request):
+    # 500.html stands alone (no database, no context processors): it must render when they fail.
     return render(request, "500.html", status=500)
+
+
+def csrf_failure(request, reason=""):
+    """A form sent without a valid security token: usually a page left open for a long time,
+    or cookies blocked. Explain it and offer the way back instead of Django's technical page."""
+    back = request.META.get("HTTP_REFERER", "")
+    if not url_has_allowed_host_and_scheme(back, {request.get_host()}, request.is_secure()):
+        back = ""
+    return render(request, "403_csrf.html", {"back": back}, status=403)
+
+
+@require_GET
+def robots_txt(request):
+    lines = ["User-agent: *"]
+    lines += [f"Disallow: {path}" for path in ROBOTS_DISALLOW]
+    lines += ["", f"Sitemap: {request.build_absolute_uri(reverse('core:sitemap'))}"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+# Workspaces, account and form pages: nothing for a search engine there.
+ROBOTS_DISALLOW = ["/admin/", "/owner/", "/sme/", "/account/", "/login/", "/logout/", "/password-reset/",
+                   "/requests/", "/proposals/", "/rentals/", "/payments/", "/reviews/", "/disputes/",
+                   "/documents/", "/notifications/", "/assistant/", "/i18n/", "/django-admin/", "/demo-login/",
+                   "/health/", "/machines/*/rent/", "/machines/*/propose/", "/machines/*/save/"]
+
+
+def favicon(request):
+    # Looked up per request: the hashed file name only exists once collectstatic has run.
+    return HttpResponseRedirect(static("img/icon-192.png"))
+
+
+@never_cache
+@require_GET
+def health(request):
+    """For uptime monitors and the deploy script: 200 when the database and cache answer, else 503."""
+    checks = {}
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        checks["database"] = "ok"
+    except Exception:                     # the monitor needs an answer, not a traceback
+        checks["database"] = "error"
+    try:
+        cache.set("health-check", "ok", 10)
+        checks["cache"] = "ok" if cache.get("health-check") == "ok" else "error"
+    except Exception:
+        checks["cache"] = "error"
+    healthy = all(value == "ok" for value in checks.values())
+    return JsonResponse({"status": "ok" if healthy else "error", **checks}, status=200 if healthy else 503)

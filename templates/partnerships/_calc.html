@@ -1,0 +1,18 @@
+{% load i18n makron %}
+{# The prototype's LiveCalc (partner.tsx). rental.js recalculates as the renter types; the server checks again. #}
+<aside class="card pad sticky estimate" aria-live="polite" id="share-calc" data-model="{{ model }}">
+  <h2>{% translate "Live calculation" %}</h2>
+  <p><span class="badge" data-out="model" data-revenue="{% translate 'Revenue Share' %}" data-profit="{% translate 'Profit Share' %}">{% if model == "revenue" %}{% translate "Revenue Share" %}{% else %}{% translate "Profit Share" %}{% endif %}</span></p>
+  <dl>
+    <div><dt>{% translate "Estimated revenue" %}</dt><dd data-out="revenue">—</dd></div>
+    <div data-profit-only><dt>{% translate "Estimated direct costs" %}</dt><dd data-out="costs">—</dd></div>
+    <div data-profit-only><dt>{% translate "Estimated profit" %}</dt><dd data-out="profit">—</dd></div>
+    <div><dt>{% translate "Owner share percentage" %}</dt><dd data-out="pct">—</dd></div>
+    <div class="total"><dt>{% translate "Estimated owner share" %}</dt><dd data-out="owner">—</dd></div>
+    <div><dt>{% translate "Remaining for the renter" %}</dt><dd data-out="renter">—</dd></div>
+  </dl>
+  <p class="muted note" data-revenue-only>{% translate "Owner Share = Estimated Revenue × Owner Share Percentage." %}</p>
+  <p class="muted note" data-profit-only>{% translate "Direct costs = raw materials + labour + electricity/operating + other agreed costs. Profit = revenue − direct costs. Owner Share = Profit × Owner Share Percentage." %}</p>
+  <p class="muted note" data-costs-note hidden>{% translate "Costs are listed for information; they do not change a revenue share." %}</p>
+  <p class="muted note">{% translate "Illustrative estimate only." %}</p>
+</aside>

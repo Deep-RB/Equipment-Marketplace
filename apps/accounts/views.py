@@ -2,8 +2,9 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.forms import PasswordChangeForm
-from django.http import Http404
+from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -12,9 +13,10 @@ from django.views.decorators.http import require_POST
 
 from . import codes, throttle
 from .demo import DEMO_ACCOUNTS
-from .forms import SIGNUP_ROLES, CodeForm, LoginForm, ProfileForm, SignUpForm
+from .forms import SIGNUP_ROLES, CodeForm, LoginForm, PreferencesForm, ProfileForm, SignUpForm
 from .models import User
 from .sms import sms_enabled
+from apps.core import ratelimit
 from apps.core.views import banner_for
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
@@ -61,19 +63,42 @@ def register_view(request):
     initial = {"role": request.GET.get("role")} if request.GET.get("role") in {"provider", "renter"} else {}
     form = SignUpForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
-        user = form.save()
-        login(request, user, backend=BACKEND)
-        try:
-            codes.issue(user, codes.EMAIL)
-            messages.success(request, _("Account created. We sent a code to %(email)s.") % {"email": user.email})
-        except codes.CodeError as error:
-            messages.success(request, _("Account created"))
-            messages.error(request, str(error))
-        return redirect("accounts:verify")
+        if ratelimit.hit("register", ratelimit.client_ip(request), SIGNUPS_PER_HOUR, 3600):
+            form.add_error(None, _("Too many new accounts from your network. Please try again in an hour."))
+        else:
+            return _signed_up(request, form)
     roles = [{"value": k, "label": label, "help": help_text} for k, label, help_text in SIGNUP_ROLES]
     return render(request, "accounts/register.html", {
         "form": form, "roles": roles, "banner": banner_for("register"),
     })
+
+
+SIGNUPS_PER_HOUR = 10          # new accounts from one address
+RESETS_PER_HOUR = (10, 3)      # password-reset emails per address, per email
+
+
+def _signed_up(request, form):
+    user = form.save()
+    login(request, user, backend=BACKEND)
+    try:
+        codes.issue(user, codes.EMAIL)
+        messages.success(request, _("Account created. We sent a code to %(email)s.") % {"email": user.email})
+    except codes.CodeError as error:
+        messages.success(request, _("Account created"))
+        messages.error(request, str(error))
+    return redirect("accounts:verify")
+
+
+class PasswordResetView(auth_views.PasswordResetView):
+    """Django's reset form, with a cap on emails. Past the cap the visitor sees the same "sent"
+    page but nothing is sent, so the page neither floods an inbox nor reveals who has an account."""
+
+    def form_valid(self, form):
+        per_ip, per_email = RESETS_PER_HOUR
+        if (ratelimit.hit("reset-ip", ratelimit.client_ip(self.request), per_ip, 3600)
+                or ratelimit.hit("reset-email", form.cleaned_data["email"], per_email, 3600)):
+            return HttpResponseRedirect(self.get_success_url())
+        return super().form_valid(form)
 
 
 @login_required
@@ -111,13 +136,21 @@ def verify_view(request):
     })
 
 
-def settings_section(request, space):
-    """Account settings inside a workspace: name and phone, then password."""
+def settings_section(request, space, bound=True):
+    """Account settings inside a workspace: name and phone, then password.
+    bound=False: the page's POST was for another form on it."""
     user = request.user
     profile_form = ProfileForm(instance=user)
     password_form = PasswordChangeForm(user)
-    if request.method == "POST":
-        if request.POST.get("form") == "profile":
+    prefs_form = PreferencesForm(instance=user)
+    if request.method == "POST" and bound:
+        if request.POST.get("form") == "prefs":
+            prefs_form = PreferencesForm(request.POST, instance=user)
+            if prefs_form.is_valid():
+                prefs_form.save()
+                messages.success(request, _("Preferences saved"))
+                return redirect(reverse(f"workspace:{space}", args=["settings"]) + "#preferences")
+        elif request.POST.get("form") == "profile":
             profile_form = ProfileForm(request.POST, instance=user)
             if profile_form.is_valid():
                 profile_form.save()
@@ -130,7 +163,7 @@ def settings_section(request, space):
                 update_session_auth_hash(request, password_form.user)
                 messages.success(request, _("Password updated"))
                 return redirect(reverse(f"workspace:{space}", args=["settings"]))
-    return {"profile_form": profile_form, "password_form": password_form}
+    return {"profile_form": profile_form, "password_form": password_form, "prefs_form": prefs_form}
 
 
 @require_POST

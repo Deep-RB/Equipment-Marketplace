@@ -1,8 +1,47 @@
 {% extends "workspace/base.html" %}
 {% load i18n %}
+{% comment %} The prototype's Categories page (makron/web/src/admin.tsx): add form, then the list.
+   Edit (Bangla name, order, hide) and the industries list are MAKRON's own.{% endcomment %}
 {% block workspace %}
 <div class="stack">
-  <p class="muted">{% translate "Industries group the machine categories. Companies choose an industry and every machine has a category. An industry or category that is in use cannot be deleted, but it can be hidden." %}</p>
-  {% for managed, rows in lists %}{% include "panel/_list.html" %}{% endfor %}
+  <form method="post" class="card pad stack" novalidate>
+    {% csrf_token %}<input type="hidden" name="action" value="add_category">
+    <div class="fields two">
+      <label{% if errors.industry %} class="has-error"{% endif %}><span>{% translate "Industry" %} <em aria-hidden="true">*</em></span>
+        <select name="industry" class="select2" required>
+          <option value="">{% translate "Choose…" %}</option>
+          {% for ind in industries %}<option value="{{ ind.pk }}"{% if ind.pk|stringformat:"s" == posted.industry %} selected{% endif %}>{{ ind.label }}</option>{% endfor %}
+        </select>
+        {% if errors.industry %}<small class="err">{{ errors.industry }}</small>{% endif %}
+      </label>
+      <label{% if errors.name %} class="has-error"{% endif %}><span>{% translate "Subcategory" %} <em aria-hidden="true">*</em></span>
+        <input name="name" maxlength="80" required value="{{ posted.name|default:'' }}">
+        {% if errors.name %}<small class="err">{{ errors.name }}</small>{% endif %}
+      </label>
+    </div>
+    <div><button type="submit" class="btn">{% translate "Add category" %}</button></div>
+  </form>
+
+  <div class="card pad">
+    <table class="dt-client" id="categories-table">
+      <thead><tr><th>{% translate "Industry" %}</th><th>{% translate "Subcategory" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>
+      {% for c in categories %}
+        <tr>
+          <td>{{ c.industry.label }}</td>
+          <td>{{ c.label }}{% if not c.is_active %} <span class="tag">{% translate "Hidden" %}</span>{% endif %}</td>
+          <td><div class="row nowrap">
+            <a class="btn ghost sm" href="{% url 'panel:item' 'categories' c.pk %}">{% translate "Edit" %}</a>
+            <form method="post" action="{% url 'panel:item_delete' 'categories' c.pk %}">{% csrf_token %}
+              <button type="submit" class="btn ghost sm" data-confirm="{% translate 'Delete this for good?' %}">{% translate "Remove" %}</button></form>
+          </div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "panel/_list.html" with managed=industries_managed rows=industry_rows %}
+  <p class="muted note">{% translate "Industries group the machine categories. Companies choose an industry and every machine has a category. An industry or category that is in use cannot be deleted, but it can be hidden." %}</p>
 </div>
 {% endblock %}

@@ -1,44 +1,28 @@
 {% extends "workspace/base.html" %}
 {% load i18n makron %}
+{# The prototype's Users list (makron/web/src/admin.tsx). "Add user" and the edit page are MAKRON's own. #}
 {% block workspace %}
 <div class="stack">
-  <div class="stats">
-    <div class="card stat"><b>{{ counts.providers|num }}</b><span>{% translate "Providers" %}</span></div>
-    <div class="card stat"><b>{{ counts.renters|num }}</b><span>{% translate "Renters" %}</span></div>
-    <div class="card stat"><b>{{ counts.admins|num }}</b><span>{% translate "Administrators" %}</span></div>
-    <div class="card stat"><b>{{ counts.unverified|num }}</b><span>{% translate "Email not verified" %}</span></div>
-    <div class="card stat"><b>{{ counts.suspended|num }}</b><span>{% translate "Suspended" %}</span></div>
+  <div class="row between">
+    <select name="role" aria-label="{% translate 'Role' %}" data-dt-filter="users-table">
+      <option value="">{% translate "All users" %}</option>
+      <option value="provider">{% translate "Providers" %}</option>
+      <option value="renter">{% translate "Renters" %}</option>
+    </select>
+    <a class="btn sm" href="{% url 'panel:user_new' %}">+ {% translate "Add user" %}</a>
   </div>
-  <div class="card pad stack">
-    <div class="row between"><h2>{% translate "All users" %}</h2><a class="btn sm" href="{% url 'panel:user_new' %}">+ {% translate "Add user" %}</a></div>
-    <div class="fields filters">
-      <label><span>{% translate "Role" %}</span>
-        <select name="role" class="select2" data-dt-filter="users-table">
-          <option value="">{% translate "All users" %}</option>
-          {% for value, label in roles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-        </select>
-      </label>
-      <label><span>{% translate "Account" %}</span>
-        <select name="account" class="select2" data-dt-filter="users-table">
-          <option value="">{% translate "Active and suspended" %}</option>
-          <option value="active">{% translate "Active" %}</option>
-          <option value="suspended">{% translate "Suspended" %}</option>
-        </select>
-      </label>
-    </div>
-    <table id="users-table" class="dt" data-source="{% url 'companies:users_data' %}" data-order='[[4, "desc"]]'>
+  <div class="card pad">
+    <table id="users-table" class="dt" data-source="{% url 'companies:users_data' %}" data-order='[[0, "asc"]]'>
       <thead><tr>
         <th data-name="name">{% translate "Name" %}</th>
         <th data-name="email">{% translate "Email" %}</th>
         <th data-name="role">{% translate "Role" %}</th>
         <th data-name="company">{% translate "Company" %}</th>
-        <th data-name="joined">{% translate "Joined" %}</th>
         <th data-name="account">{% translate "Account" %}</th>
         <th data-name="action" data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
       </tr></thead>
     </table>
     <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
-    <p class="muted note">{% translate "A suspended person cannot sign in. Their company and records stay." %}</p>
   </div>
 </div>
 {% endblock %}

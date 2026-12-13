@@ -1,0 +1,6 @@
+{% load i18n %}
+{# The prototype's ShareExplainer (owner.tsx). #}
+<div class="explain">
+  <div><h3>{% translate "Revenue Share" %}</h3><p>{% translate "The owner receives the agreed percentage of the estimated project revenue. Costs do not change the owner's amount." %}</p><code>{% translate "Owner share = Revenue × Owner %" %}</code></div>
+  <div><h3>{% translate "Profit Share" %}</h3><p>{% translate "The owner receives the agreed percentage of the profit: revenue minus the agreed direct costs (raw materials, labour, electricity and operating, other agreed costs). Unlisted overheads are not deducted." %}</p><code>{% translate "Owner share = (Revenue − Direct costs) × Owner %" %}</code></div>
+</div>

@@ -303,3 +303,28 @@ class AdminDecisionTests(TestCase):
         self.client.force_login(self.company.user)
         self.client.post(self.url, {"action": "approve"})
         self.assertEqual(Machine.objects.get(pk=self.machine.pk).status, Machine.Status.PENDING)
+
+
+class AdminListFromPrototypeTests(TestCase):
+    def setUp(self):
+        self.admin = make_user(User.Role.ADMIN, email="boss@example.com")
+        self.machine = machine(provider(), status=Machine.Status.PENDING)
+        self.client.force_login(self.admin)
+
+    def test_list_rows_have_approve_and_reject(self):
+        response = self.client.get(reverse("machines:data"), {"draw": "1", "start": "0", "length": "25",
+                                                              "order[0][column]": "0", "order[0][dir]": "asc",
+                                                              "columns[0][data]": "status"})
+        row = response.json()["data"][0]
+        self.assertIn("Approve", row["actions"])
+        self.assertIn('data-dialog="machine-reject"', row["actions"])
+        self.assertContains(self.client.get("/admin/machines/"), 'id="dlg-machine-reject"')
+
+    def test_reject_from_the_list_returns_to_it(self):
+        url = reverse("machines:decide", args=[self.machine.pk])
+        response = self.client.post(url, {"action": "reject", "note": "Photos missing", "next": "/admin/machines/"})
+        self.assertRedirects(response, "/admin/machines/", fetch_redirect_response=False)
+        self.machine.refresh_from_db()
+        self.assertEqual(self.machine.status, Machine.Status.REJECTED)
+        response = self.client.post(url, {"action": "approve", "next": "https://evil.example/admin/"})
+        self.assertRedirects(response, reverse("machines:detail", args=[self.machine.pk]), fetch_redirect_response=False)

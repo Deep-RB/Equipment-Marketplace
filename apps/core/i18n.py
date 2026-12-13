@@ -5,6 +5,7 @@ locale/bn_extra.txt holds pairs added for the Django site. Later lines win, so a
 line can correct a prototype line. `manage.py build_bn` writes the gettext files Django
 reads (locale/bn/LC_MESSAGES/django.po and .mo) without needing GNU gettext installed.
 """
+import re
 import struct
 from pathlib import Path
 
@@ -85,8 +86,22 @@ def write_mo(pairs, path):
     path.write_bytes(out)
 
 
+def template_keys(pairs):
+    """Add the keys Django looks up for text with a % sign in templates.
+
+    {% translate "100%" %} asks the catalog for "100%%" and {% blocktranslate %}
+    doubles every % except its own %(name)s placeholders (django/template/base.py,
+    templatetags/i18n.py), so each pair with a % is also written those two ways."""
+    out = dict(pairs)
+    for english, bangla in pairs.items():
+        if "%" in english:
+            out.setdefault(english.replace("%", "%%"), bangla.replace("%", "%%"))
+            out.setdefault(re.sub(r"%(?!\()", "%%", english), re.sub(r"%(?!\()", "%%", bangla))
+    return out
+
+
 def build():
-    pairs = read_pairs()
+    pairs = template_keys(read_pairs())
     target = locale_dir() / "bn" / "LC_MESSAGES"
     target.mkdir(parents=True, exist_ok=True)
     write_po(pairs, target / "django.po")

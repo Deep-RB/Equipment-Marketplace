@@ -1,0 +1,24 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron static %}
+{# The prototype's My Requests (makron/web/src/sme.tsx: MyRequests): fixed rental requests and partnership proposals together. #}
+{% block workspace %}
+<div class="stack">
+  <nav class="pills" aria-label="{% translate 'Request type' %}">
+    {% for key, label, n in tabs %}<a href="?tab={{ key }}" class="{% if tab == key %}on{% endif %}"{% if tab == key %} aria-current="page"{% endif %}>{{ label }} <span class="count">{{ n|num }}</span></a>{% endfor %}
+  </nav>
+  <form method="get" class="row">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <label class="inline"><span>{% translate "Status" %}</span>
+      <select name="status" data-autosubmit>
+        <option value="">{% translate "All statuses" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}"{% if value == status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+    <noscript><button type="submit" class="btn ghost sm">{% translate "Show" %}</button></noscript>
+  </form>
+  <div class="card pad">
+    {% include "rentals/_entries.html" with table_id="my-requests" %}
+  </div>
+  <p class="muted note">{% translate "Statuses update as soon as the equipment owner acts." %}</p>
+</div>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

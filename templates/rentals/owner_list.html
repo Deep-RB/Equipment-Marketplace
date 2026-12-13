@@ -1,0 +1,84 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Rental Requests (makron/web/src/owner.tsx: OwnerRequests). #}
+{% block workspace %}
+<div class="stack">
+  <nav class="pills" aria-label="{% translate 'Filter requests' %}">
+    {% for key, label, n in pills %}<a href="?f={{ key }}" class="{% if f == key %}on{% endif %}"{% if f == key %} aria-current="page"{% endif %}>{{ label }} <span class="count">{{ n|num }}</span></a>{% endfor %}
+  </nav>
+  <div class="card pad">
+    <table class="dt-client" id="owner-requests">
+      <thead><tr>
+        <th>{% translate "Request ID" %}</th><th>{% translate "Equipment" %}</th><th>{% translate "Renter" %}</th><th>{% translate "Contact person" %}</th>
+        <th>{% translate "Start" %}</th><th>{% translate "End" %}</th><th>{% translate "Duration" %}</th><th>{% translate "Estimated amount" %}</th>
+        <th>{% translate "Submitted" %}</th><th>{% translate "Status" %}</th><th data-orderable="false">{% translate "Actions" %}</th>
+      </tr></thead>
+      <tbody>
+      {% for r in rentals %}
+        <tr>
+          <td><a href="{{ r.get_absolute_url }}">{{ r.code }}</a></td>
+          <td>{% include "rentals/_machine_cell.html" %}</td>
+          <td>{{ r.renter.name }}</td>
+          <td>{{ r.contact }}</td>
+          <td data-order="{{ r.start|date:'Y-m-d' }}">{{ r.start|date:"j M Y"|num }}</td>
+          <td data-order="{{ r.end|date:'Y-m-d' }}">{{ r.end|date:"j M Y"|num }}</td>
+          <td data-order="{{ r.days }}">{{ r.days|num }} {% if r.days == 1 %}{% translate "day" %}{% else %}{% translate "days" %}{% endif %}</td>
+          <td data-order="{{ r.total }}">{{ r.total|money }}</td>
+          <td data-order="{{ r.created_at|date:'c' }}">{{ r.created_at|date:"j M Y"|num }}</td>
+          <td><span class="badge {{ r.badge }}">{{ r.get_status_display }}</span></td>
+          <td><div class="row nowrap">
+            <a class="btn ghost sm" href="{{ r.get_absolute_url }}">{% translate "View Request" %}</a>
+            {% if r.is_open %}
+            <button type="button" class="btn sm" data-dialog="rental-approve" data-url="{{ r.get_absolute_url }}"
+                    data-name="{{ r.code }} · {{ r.machine.name }} · {{ r.renter.name }}" data-dates="{{ r.start|date:'j M Y'|num }} – {{ r.end|date:'j M Y'|num }} · {{ r.total|money }}"
+                    {% if r.proposal %}disabled title="{% translate 'Waiting for the renter to answer your proposal' %}"{% endif %}>{% translate "Approve" %}</button>
+            <button type="button" class="btn ghost sm" data-dialog="rental-negotiate" data-url="{{ r.get_absolute_url }}" data-name="{{ r.code }} · {{ r.machine.name }}"
+                    data-start="{{ r.start|date:'Y-m-d' }}" data-end="{{ r.end|date:'Y-m-d' }}" data-total="{{ r.total_taka }}">{% translate "Negotiate" %}</button>
+            <button type="button" class="btn ghost sm danger-text" data-dialog="rental-reject" data-url="{{ r.get_absolute_url }}" data-name="{{ r.code }} · {{ r.machine.name }} · {{ r.renter.name }}">{% translate "Reject" %}</button>
+            {% endif %}
+          </div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<dialog class="dialog card" id="dlg-rental-approve" aria-labelledby="dlg-rental-approve-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="accept"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-rental-approve-title">{% translate "Approve this rental request?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p><span data-fill="name"></span><br><span data-fill="dates"></span><br>
+        <small class="muted">{% if DEMO_MODE %}{% translate "A simulated decision: it prepares a demo agreement for both parties to accept. No real booking or payment is made." %}{% else %}{% translate "It prepares the agreement for both companies to accept. Nothing is booked until both accept and the advance is paid." %}{% endif %}</small></p>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Approve" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-rental-reject" aria-labelledby="dlg-rental-reject-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reject"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-rental-reject-title">{% translate "Reject this rental request?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p data-fill="name"></p>
+      <label><span>{% translate "Reason (shared with the renter)" %}<em> *</em></span><textarea name="note" rows="3" maxlength="500" required></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn danger" data-submit>{% translate "Reject" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-rental-negotiate" aria-labelledby="dlg-rental-negotiate-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="propose"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-rental-negotiate-title">{% translate "Negotiate this request" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p data-fill="name"></p>
+      <div class="fields two">
+        <label><span>{% translate "Start Date" %}<em> *</em></span><input type="date" name="start" required data-value="start"></label>
+        <label><span>{% translate "End Date" %}<em> *</em></span><input type="date" name="end" required data-value="end"></label>
+        <label><span>{% translate "Total rental charge (BDT)" %}<em> *</em></span><input type="number" name="total" min="1" step="0.01" required data-value="total"></label>
+      </div>
+      <label><span>{% translate "Note" %}</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Send proposal" %}</button></div>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

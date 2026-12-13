@@ -1,0 +1,20 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Notifications (makron/web/src/dash.tsx). #}
+{% block workspace %}
+{% if not items %}
+<div class="card pad empty"><p>{% translate "No notifications yet" %}</p></div>
+{% else %}
+<div class="stack">
+  <form method="post">{% csrf_token %}<button type="submit" class="btn ghost sm"{% if not unread_count %} disabled{% endif %}>{% translate "Mark all as read" %}</button></form>
+  <ul class="list plain stack">
+    {% for n in items %}
+    <li class="card pad row between{% if not n.is_read %} unread{% endif %}">
+      <form method="post" action="{% url 'notifications:open' n.pk %}">{% csrf_token %}<button type="submit" class="link">{% translate n.text %}</button></form>
+      <small class="muted">{{ n.created_at|date:"j M Y, H:i"|num }} · {% if n.is_read %}{% translate "Read" %}{% else %}{% translate "Unread" %}{% endif %}</small>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

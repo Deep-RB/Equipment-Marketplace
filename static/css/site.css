@@ -22,6 +22,9 @@ a.x-scroll { text-decoration: none; }
 
 /* Hero: the "take me there" pill is shown once a pill is chosen. */
 .x-pill[hidden] { display: none; }
+.chat-panel[hidden], .chatbot [hidden] { display: none; }
+.review-actions { align-items: flex-start; }
+.review-actions details[open] { flex: 1 1 100%; }
 
 /* Footer links as a list. */
 .plain-links { list-style: none; padding: 0; margin: 0 0 10px; }
@@ -125,7 +128,7 @@ div.dt-container .dt-search input { min-width: 240px; }
 div.dt-container .dt-search input:focus, div.dt-container .dt-length select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 div.dt-container .dt-length label, div.dt-container .dt-search label { display: inline; }
 div.dt-container .dt-info { color: var(--muted); }
-div.dt-container .dt-layout-table { overflow-x: auto; display: block; }
+div.dt-container .dt-layout-table { overflow-x: auto; display: block; position: relative; }  /* keeps .sr-only headings inside the scroll box */
 table.dataTable { border-collapse: collapse !important; }
 table.dataTable > thead > tr > th, table.dataTable > thead > tr > td { border-bottom: 1px solid var(--line) !important; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
 table.dataTable > tbody > tr > td { border-top: 0 !important; border-bottom: 1px solid var(--line); padding: 11px 14px; vertical-align: top; }
@@ -214,3 +217,157 @@ textarea[lang=bn], input[lang=bn] { font-family: "Noto Sans Bengali", "Hind Sili
 #machines-table td:first-child { min-width: 180px; }
 .photo-card > .photo.art { aspect-ratio: 16/7; max-height: 300px; gap: 8px; }
 .photo-card > .photo.art svg { width: 110px; height: 110px; }
+
+/* The prototype's dialogs (.dialog in makron.css), as native <dialog> elements. */
+dialog.dialog { padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--text); margin: auto; overflow: hidden; }
+dialog.dialog:not([open]) { display: none; }
+dialog.dialog::backdrop { background: #0009; }
+dialog.dialog > form { display: flex; flex-direction: column; min-height: 0; max-height: inherit; }
+dialog.dialog .dialog-body { display: flex; flex-direction: column; gap: 12px; }
+dialog.dialog .dialog-body p { margin: 0; }
+dialog.dialog label em { color: var(--bad); font-style: normal; }
+
+/* Rentals on the machine calendars (the prototype's .d.pending / .reserved / .active). */
+.fc .ev-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.fc .ev-reserved { background: var(--band); border-color: var(--ink); color: var(--on-band); }
+.fc .ev-pending { background: transparent; border: 2px dashed var(--accent); color: var(--text); }
+.rental-page .thumb.big { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.rental-page .chat input { flex: 1; min-width: 0; }
+.scroll { position: relative; }  /* keeps .sr-only table headings inside the scroll box */
+
+/* Dashboards (Phase 8). The portfolio's ".pf span" column layout would stack the
+   availability dot above its text; keep them on one line. */
+.pf .avail { flex-direction: row; justify-self: start; }
+/* Long one-word stage names (Bangla "পর্যালোচনার") would run into the next column on
+   a phone: let them break, and leave room for three lines above the axis titles. */
+.col-label { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .cols { margin-bottom: 50px; }
+  .col-label { font-size: .64rem; }
+}
+
+/* ---------- Phase 10: every dropdown, table, calendar and date field in MAKRON's look ---------- */
+:root { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }   /* native pickers and scrollbars follow the theme */
+input, select, textarea { accent-color: var(--accent); }
+
+/* Select2: chevron, compact inline dropdowns, open state, multiple choice, disabled, errors. */
+body .select2-container { max-width: 100%; vertical-align: middle; text-align: left; }
+body .select2-container .select2-selection { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+body .select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border: solid var(--muted); border-width: 0 2px 2px 0; width: 7px; height: 7px; margin: -6px 0 0 -4px; transform: rotate(45deg); transition: transform .15s; }
+body .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b { border-color: var(--accent); border-width: 0 2px 2px 0; transform: rotate(-135deg); margin-top: -2px; }
+body .select2-container--default.select2-container--open .select2-selection--single,
+body .select2-container--default.select2-container--open .select2-selection--multiple { border-radius: 8px; }
+body .select2-container--default .select2-selection--single:hover { border-color: var(--muted); }
+body .select2-container.select2-inline .select2-selection--single { min-height: 38px; }
+body .select2-container.select2-inline .select2-selection--single .select2-selection__rendered { line-height: 36px; font-size: .9rem; padding-right: 32px; }
+body .select2-container.select2-inline .select2-selection--single .select2-selection__arrow { height: 36px; }
+body .select2-container.grow { flex: 1 1 220px; min-width: 0; }
+body .select2-container--default.select2-container--disabled .select2-selection { background: var(--alt); opacity: .7; cursor: not-allowed; }
+body .select2-container--default .select2-selection__clear { color: var(--muted); font-size: 1.1rem; margin-right: 4px; }
+body .select2-container.has-error .select2-selection, label.has-error .select2-selection { border-color: var(--bad); }
+body .select2-container--open .select2-dropdown--below { margin-top: 4px; border-top: 1px solid var(--line); }
+body .select2-container--open .select2-dropdown--above { margin-top: -4px; border-bottom: 1px solid var(--line); }
+body .select2-dropdown { border-radius: 10px !important; z-index: 1060; }
+body .select2-results > .select2-results__options { max-height: 300px; }
+body .select2-container--default .select2-results__option { font-size: .92rem; }
+body .select2-container--default .select2-results__option--selected { font-weight: 700; color: var(--ink); }
+body .select2-container--default .select2-results__option--selected { position: relative; padding-right: 32px; }
+body .select2-container--default .select2-results__option--selected::after { content: "✓"; position: absolute; right: 12px; color: var(--accent); }
+body .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable::after { color: inherit; }
+body .select2-search--dropdown { padding: 8px; }
+body .select2-container--default .select2-search--dropdown .select2-search__field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+body .select2-container--default .select2-selection--multiple { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 3px 8px; }
+body .select2-container--default.select2-container--focus .select2-selection--multiple { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+body .select2-container--default .select2-selection--multiple .select2-selection__choice { background: var(--alt); border: 1px solid var(--line); border-radius: 99px; color: var(--text); padding: 2px 10px 2px 26px; font-size: .85rem; }
+body .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { border: 0; color: var(--muted); height: 100%; padding: 0 6px; }
+body .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover { background: transparent; color: var(--bad); }
+body .select2-container--default .select2-search--inline .select2-search__field { color: var(--text); min-height: 0; margin-top: 6px; }
+
+/* DataTables: sort arrows, header focus, search icon, phones. */
+table.dataTable thead > tr > th span.dt-column-order { color: var(--muted); }
+table.dataTable thead > tr > th.dt-ordering-asc span.dt-column-order::before,
+table.dataTable thead > tr > th.dt-ordering-desc span.dt-column-order::after { color: var(--accent); opacity: 1 !important; }
+table.dataTable thead > tr > th.dt-orderable-asc:hover, table.dataTable thead > tr > th.dt-orderable-desc:hover { outline: none !important; color: var(--ink); }
+table.dataTable thead > tr > th.dt-ordering-asc, table.dataTable thead > tr > th.dt-ordering-desc { color: var(--ink); }
+table.dataTable thead > tr > th:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: -2px; }
+div.dt-container .dt-search input { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2387928c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 10px center; background-size: 16px; }
+div.dt-container .dt-paging .dt-paging-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+div.dt-container .dt-paging nav { display: flex; flex-wrap: wrap; gap: 4px 0; justify-content: flex-end; }
+table.dataTable > tbody > tr > td.dt-empty { text-align: center; }
+@media (max-width: 767px) {
+  div.dt-container .dt-layout-row:not(.dt-layout-table) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  div.dt-container .dt-layout-row:not(.dt-layout-table) .dt-layout-cell { text-align: left; }
+  div.dt-container .dt-paging nav { justify-content: flex-start; }
+}
+
+/* FullCalendar: toolbar like MAKRON buttons, day headers like table headers, today's date, list view, popovers. */
+.calendar { --fc-list-event-hover-bg-color: var(--alt); --fc-event-text-color: var(--text); }
+.calendar .fc-button { font-weight: 600; text-transform: none; font-size: .82rem; min-height: 34px; }
+.calendar .fc-button .fc-icon { font-size: 1.1em; vertical-align: -2px; }
+.calendar .fc-button-primary:not(:disabled).fc-button-active, .calendar .fc-button-primary:not(:disabled):active { color: var(--bg); }
+.calendar .fc-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.calendar .fc-toolbar-chunk { display: flex; align-items: center; gap: 6px; }
+.calendar .fc-today-button { margin-left: 6px !important; }
+.calendar .fc-col-header-cell { background: var(--alt); }
+.calendar .fc-col-header-cell-cushion { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; padding: 6px 2px; }
+.calendar .fc-daygrid-day-number { font-size: .8rem; padding: 4px 6px; }
+.calendar .fc-day-today .fc-daygrid-day-number { background: var(--accent); color: var(--on-accent); border-radius: 99px; min-width: 24px; text-align: center; margin: 3px; padding: 2px 6px; font-weight: 700; }
+.calendar .fc-day-past:not(.fc-day-today) .fc-daygrid-day-number { opacity: .55; }
+.calendar .fc-event { font-weight: 600; cursor: default; }
+.calendar .fc-daygrid-more-link { color: var(--ink); font-weight: 700; font-size: .72rem; }
+.calendar .fc-popover { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 40px #0000003b; overflow: hidden; }
+.calendar .fc-popover-header { background: var(--alt); color: var(--ink); font-weight: 700; padding: 6px 10px; }
+.calendar .fc-list { border-radius: 10px; overflow: hidden; }
+.calendar .fc-list-day-cushion { background: var(--alt) !important; }
+.calendar .fc-list-day-text, .calendar .fc-list-day-side-text { color: var(--ink); text-decoration: none; font-weight: 700; }
+.calendar .fc-list-event td { color: var(--text); }
+.calendar .fc-list-empty { background: var(--surface); color: var(--muted); }
+.fc .fc-list-event.ev-active, .fc .fc-list-event.ev-reserved, .fc .fc-list-event.ev-pending,
+.fc .fc-list-event.ev-maintenance, .fc .fc-list-event.ev-personal { background: transparent; border: 0; color: var(--text); }
+.fc .fc-list-event.ev-active .fc-list-event-dot, .fc .fc-list-event.ev-pending .fc-list-event-dot { border-color: var(--accent); }
+.fc .fc-list-event.ev-reserved .fc-list-event-dot { border-color: var(--ink); }
+.fc .fc-list-event.ev-maintenance .fc-list-event-dot { border-color: var(--mid, #d4a017); }
+.fc .fc-list-event.ev-personal .fc-list-event-dot { border-color: var(--muted); }
+/* Narrow calendars (a side card, a phone): month name on its own line above the buttons. */
+.calendar { container-type: inline-size; }
+@container (max-width: 520px) {
+  .calendar .fc-header-toolbar { flex-wrap: wrap; gap: 8px; }
+  .calendar .fc-toolbar-chunk:nth-child(2) { order: -1; width: 100%; justify-content: center; }
+  .calendar .fc-toolbar-title { white-space: nowrap; }
+}
+
+/* flatpickr date picker. */
+input.date-alt { cursor: pointer; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2387928c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; caret-color: transparent; }
+input.date-alt:focus, input.date-alt.active { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.has-error input.date-alt { border-color: var(--bad); }
+.flatpickr-calendar { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px #00000040; color: var(--text); font-family: inherit; padding-bottom: 4px; }
+.flatpickr-calendar input { min-height: 0; }
+.flatpickr-calendar.arrowTop::before { border-bottom-color: var(--line); }
+.flatpickr-calendar.arrowTop::after { border-bottom-color: var(--surface); }
+.flatpickr-calendar.arrowBottom::before { border-top-color: var(--line); }
+.flatpickr-calendar.arrowBottom::after { border-top-color: var(--surface); }
+.flatpickr-months { padding-top: 4px; }
+.flatpickr-months .flatpickr-month { color: var(--ink); fill: var(--ink); height: 40px; }
+.flatpickr-current-month { font-size: 1rem; font-weight: 700; padding-top: 8px; }
+.flatpickr-current-month .cur-month { font-weight: 700; }
+.flatpickr-current-month input.cur-year { color: var(--ink); font-weight: 700; }
+.flatpickr-current-month .numInputWrapper span.arrowUp::after { border-bottom-color: var(--muted); }
+.flatpickr-current-month .numInputWrapper span.arrowDown::after { border-top-color: var(--muted); }
+.flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { color: var(--ink); fill: var(--ink); top: 4px; border-radius: 8px; }
+.flatpickr-months .flatpickr-prev-month:hover, .flatpickr-months .flatpickr-next-month:hover { background: var(--alt); }
+.flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg { fill: var(--accent); }
+span.flatpickr-weekday { color: var(--muted); font-weight: 700; font-size: .72rem; background: transparent; }
+.flatpickr-day { color: var(--text); border-radius: 8px; }
+.flatpickr-day:hover, .flatpickr-day:focus { background: var(--alt); border-color: var(--alt); color: var(--text); }
+.flatpickr-day.today { border-color: var(--accent); font-weight: 700; }
+.flatpickr-day.today:hover, .flatpickr-day.today:focus { background: var(--alt); border-color: var(--accent); color: var(--text); }
+.flatpickr-day.selected, .flatpickr-day.selected:hover, .flatpickr-day.selected:focus,
+.flatpickr-day.startRange, .flatpickr-day.endRange { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.flatpickr-day.inRange { background: var(--alt); border-color: var(--alt); box-shadow: -5px 0 0 var(--alt), 5px 0 0 var(--alt); }
+.flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay { color: var(--muted); opacity: .6; }
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover { color: var(--muted); opacity: .35; background: transparent; border-color: transparent; cursor: not-allowed; }
+label.inline > span, label.sort > span { white-space: nowrap; }
+table.dataTable td[data-order*="-"] { white-space: nowrap; }  /* dates: their sort key is an ISO date */
+body .select2-dropdown.select2-dropdown-inline { width: max-content !important; max-width: calc(100vw - 16px); }

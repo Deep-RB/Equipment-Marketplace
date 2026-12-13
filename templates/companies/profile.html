@@ -27,8 +27,8 @@
 
     {% if documents %}
     <div class="scroll">
-      <table>
-        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <table class="dt-client">
+        <thead><tr><th>{% translate "Document" %}</th><th>{% translate "File" %}</th><th>{% translate "Status" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
         <tbody>
         {% for d in documents %}
           <tr>

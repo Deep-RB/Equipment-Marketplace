@@ -1,0 +1,39 @@
+{% load i18n %}
+{% comment %} The prototype's confirm dialogs for verification decisions (verify.tsx: Approve, Confirm).
+   A row button with data-dialog="approve|info|reject" opens one; static/js/workspace.js fills it in.{% endcomment %}
+{{ check_labels|json_script:"check-labels" }}
+
+<dialog class="dialog card" id="dlg-approve" aria-labelledby="dlg-approve-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="approve"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-approve-title">{% translate "Approve this application?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p>{% translate "Approving gives" %} <b data-fill="name"></b> {% if DEMO_MODE %}{% translate "the demo Approved status. Confirm each manual check first." %}{% else %}{% translate "the Approved status. Confirm each manual check first." %}{% endif %}</p>
+      <fieldset class="checks-box"><legend>{% translate "Verification checklist" %}</legend><div data-checks></div></fieldset>
+      <p class="muted note">{% if DEMO_MODE %}{% translate "Checks are manual and simulated. No external verification service is used." %}{% else %}{% translate "Checks are manual. MAKRON is not connected to any government registry." %}{% endif %}</p>
+      <label><span>{% translate "Admin note (optional)" %}</span><textarea name="note" rows="3" maxlength="800"></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Approve" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-info" aria-labelledby="dlg-info-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="info"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-info-title">{% translate "Request additional information?" %}</h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p><span data-fill="name"></span>: {% translate "the status becomes Additional Information Requested until the company resubmits." %}</p>
+      <label><span>{% translate "Which information is needed?" %}<em> *</em></span><textarea name="note" rows="3" maxlength="800" required></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn" data-submit>{% translate "Send request" %}</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog card" id="dlg-reject" aria-labelledby="dlg-reject-title">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reject"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="row between dialog-head"><h2 id="dlg-reject-title"><span data-if-not-verified>{% translate "Reject this application?" %}</span><span data-if-verified>{% translate "Revoke this approval?" %}</span></h2><button type="button" class="x" aria-label="{% translate 'Close' %}" data-close>✕</button></div>
+    <div class="dialog-body">
+      <p><span data-fill="name"></span> · <span data-fill="status"></span></p>
+      <label><span>{% translate "Reason (shared with the company)" %}<em> *</em></span><textarea name="note" rows="3" maxlength="800" required></textarea></label>
+      <div class="row dialog-actions"><button type="button" class="btn ghost" data-close>{% translate "Cancel" %}</button><button type="submit" class="btn danger" data-submit><span data-if-not-verified>{% translate "Reject" %}</span><span data-if-verified>{% translate "Revoke" %}</span></button></div>
+    </div>
+  </form>
+</dialog>

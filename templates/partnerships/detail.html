@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load i18n makron static %}
+{# The prototype's proposal page (makron/web/src/partner.tsx: ProposalPage). #}
+{% block title %}{{ proposal.code }} · {{ proposal.project }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap stack rental-page">
+  <div class="row between">
+    <div>
+      <small><a href="{{ list_url }}">← {% if is_admin %}{% translate "Rental Requests" %}{% else %}{% translate "Partnership Proposals" %}{% endif %}</a></small>
+      <h1>{{ proposal.project }}</h1>
+      <p class="muted">{{ proposal.code }} · {% translate "Submitted" %} {{ proposal.created_at|date:"j M Y"|num }} · {{ proposal.renter.name }} → {{ proposal.provider.name }}</p>
+    </div>
+    <span class="badge {{ proposal.badge }}">{{ proposal.get_status_display }}</span>
+  </div>
+
+  {% include "rentals/_tracker.html" %}
+
+  <div class="banner notice" role="note"><b>{% translate "Illustrative Information" %}</b>
+    <span>{% if DEMO_MODE %}{% translate "Figures are the renter's estimates. Decisions are simulated and are not legally binding." %}{% else %}{% translate "Figures are the renter's estimates until the final production report." %}{% endif %}</span></div>
+
+  <div class="split rev">
+    <div class="stack">
+      {% if is_provider %}
+      <div class="card pad stack">
+        <h2>{% translate "Your decision" %}</h2>
+        {% if proposal.is_open %}
+        <div class="row">
+          {% if proposal.status == "pending_review" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="review"><button type="submit" class="btn ghost sm">{% translate "Mark Under Review" %}</button></form>{% endif %}
+          {% include "partnerships/_actions.html" with p=proposal %}
+        </div>
+        {% else %}<p class="muted">{% translate "No decision is waiting." %}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if is_renter and proposal.status == "negotiation" %}
+      <div class="card pad highlight stack" id="revise">
+        <h2>{% translate "Revise and resubmit" %}</h2>
+        <p class="muted">{% translate "The owner asked to negotiate" %}: {{ proposal.note }}</p>
+        <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="revise">
+          {% include "partials/form_errors.html" with form=revise %}
+          <div class="fields two">{% for field in revise %}{% if field.name == "note" %}{% include "partials/field.html" with field=field wide=True %}{% else %}{% include "partials/field.html" with field=field %}{% endif %}{% endfor %}</div>
+          <p>{% translate "Estimated owner share" %}: <b>{{ proposal.owner_share|money }}</b> ({{ proposal.get_model_display }}, {{ proposal.pct_display|num }}%)</p>
+          <div><button type="submit" class="btn">{% translate "Send revised proposal" %}</button></div>
+        </form>
+      </div>
+      {% endif %}
+
+      {% if is_renter and proposal.is_open %}
+      <details class="more card pad">
+        <summary>{% translate "Withdraw this proposal" %}</summary>
+        <form method="post" class="row">{% csrf_token %}<input type="hidden" name="action" value="withdraw">
+          <span>{% blocktranslate with code=proposal.code %}Withdraw {{ code }}?{% endblocktranslate %}</span>
+          <button type="submit" class="btn danger">{% translate "Confirm withdrawal" %}</button>
+        </form>
+      </details>
+      {% endif %}
+
+      {% if proposal.rental %}
+      <div class="card pad highlight stack">
+        <h2>{% if DEMO_MODE %}{% translate "Demo agreement" %}{% else %}{% translate "Partnership agreement" %}{% endif %}</h2>
+        <p>{% translate "The accepted proposal has a partnership agreement for both parties to review." %}
+          {{ proposal.rental.code }} · <span class="badge {{ proposal.rental.badge }}">{{ proposal.rental.get_status_display }}</span></p>
+        <div><a class="btn sm" href="{{ proposal.rental.get_absolute_url }}">{% translate "Open the agreement" %}</a></div>
+      </div>
+      {% endif %}
+
+      <div class="card pad">
+        <h2>{% translate "Project information" %}</h2>
+        <dl>
+          <div><dt>{% translate "Business name" %}</dt><dd>{{ proposal.business }}</dd></div>
+          <div><dt>{% translate "Contact person" %}</dt><dd>{{ proposal.contact }}</dd></div>
+          <div><dt>{% translate "Contact number" %}</dt><dd>{% if is_renter or is_admin or proposal.renter.user.show_phone %}{{ proposal.phone }}{% else %}<span class="muted">{% translate "Hidden by privacy setting" %}</span>{% endif %}</dd></div>
+          <div><dt>{% translate "Business location" %}</dt><dd>{{ proposal.location }}</dd></div>
+          <div><dt>{% translate "Product" %}</dt><dd>{{ proposal.product }}</dd></div>
+          <div><dt>{% translate "Project description" %}</dt><dd>{{ proposal.description|linebreaksbr }}</dd></div>
+          <div><dt>{% translate "Production quantity" %}</dt><dd>{{ proposal.quantity|num }} {{ proposal.get_unit_display }}</dd></div>
+          <div><dt>{% translate "Required machine" %}</dt><dd><a href="{% url 'machines:detail' proposal.machine.pk %}">{{ proposal.machine.name }}</a></dd></div>
+          <div><dt>{% translate "Project duration" %}</dt><dd>{{ proposal.duration }}</dd></div>
+          <div><dt>{% translate "Expected start date" %}</dt><dd>{{ proposal.start|date:"j M Y"|num }}</dd></div>
+          <div><dt>{% translate "Expected completion date" %}</dt><dd>{{ proposal.end|date:"j M Y"|num }}</dd></div>
+          <div><dt>{% translate "Planned period" %}</dt><dd>{{ proposal.days|num }} {% if proposal.days == 1 %}{% translate "day" %}{% else %}{% translate "days" %}{% endif %}</dd></div>
+        </dl>
+      </div>
+
+      <div class="card pad stack">
+        <h2>{% translate "Financial information" %}</h2>
+        <dl>
+          <div><dt>{% translate "Estimated total revenue" %}</dt><dd>{{ proposal.revenue|money }}</dd></div>
+          <div><dt>{% translate "Raw material cost" %}</dt><dd>{{ proposal.raw|money }}</dd></div>
+          <div><dt>{% translate "Labour cost" %}</dt><dd>{{ proposal.labour|money }}</dd></div>
+          <div><dt>{% translate "Electricity and operating costs" %}</dt><dd>{{ proposal.power|money }}</dd></div>
+          <div><dt>{% translate "Other agreed direct costs" %}</dt><dd>{{ proposal.other|money }}</dd></div>
+          <div><dt>{% translate "Estimated total direct costs" %}</dt><dd>{{ proposal.costs|money }}</dd></div>
+          <div><dt>{% translate "Estimated profit" %}</dt><dd>{{ proposal.profit|money }}</dd></div>
+          <div><dt>{% translate "Sharing model" %}</dt><dd>{{ proposal.get_model_display }}</dd></div>
+          <div><dt>{% translate "Proposed owner percentage" %}</dt><dd>{{ proposal.pct_display|num }}%</dd></div>
+          <div><dt>{% translate "Estimated owner share" %}</dt><dd><b>{{ proposal.owner_share|money }}</b></dd></div>
+        </dl>
+        {% include "partnerships/_explainer.html" %}
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card pad">
+        {% with machine=proposal.machine %}{% with url=machine.photo_url %}{% if url %}<img class="thumb big" src="{{ url }}" alt="">{% else %}<span class="thumb art big" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="{{ machine.category.industry.icon_path }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}{% endwith %}{% endwith %}
+        <h3>{{ proposal.machine.name }}</h3>
+        <p class="muted">{{ proposal.provider.name }}</p>
+      </div>
+      <div class="card pad">
+        <h2>{% translate "Status history" %}</h2>
+        <ol class="timeline">
+          {% for e in events reversed %}<li><b>{{ e.get_status_display }}</b><small>{{ e.at|date:"j M Y"|num }}{% if e.actor %} · {{ e.actor.name }}{% endif %}</small>{% if e.note %}<span>{% translate e.note %}</span>{% endif %}</li>{% endfor %}
+        </ol>
+      </div>
+      {% if proposal.note %}
+      <div class="card pad"><h2>{% translate "Latest note" %}</h2><p>{% translate proposal.note %}</p></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% if is_provider and proposal.is_open %}{% include "partnerships/_dialogs.html" %}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/workspace.js' %}" defer></script>{% endblock %}

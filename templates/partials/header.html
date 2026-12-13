@@ -1,4 +1,4 @@
-{% load static i18n %}{% get_current_language as LANG %}
+{% load static i18n makron %}{% get_current_language as LANG %}
 <header class="x-nav{% if is_home %} home{% endif %}" data-nav>
   <a href="{% url 'core:home' %}" class="x-logo" aria-label="{{ SITE_NAME }}">
     {% if is_home %}<img class="on-hero" src="{% static 'img/logo-hero.png' %}" alt="{{ SITE_NAME }}">{% endif %}
@@ -20,7 +20,7 @@
     </form>
     <button type="button" class="x-text" data-theme-toggle aria-label="{% translate 'Theme' %}" title="{% translate 'Theme' %}">☾</button>
     {% if user.is_authenticated %}
-      <a class="x-text" href="{{ user.home_url }}">{% translate "Dashboard" %}</a>
+      <a class="x-text" href="{{ user.home_url }}">{% translate "Dashboard" %}{% if unread_count %} <span class="count" title="{% translate 'Unread notifications' %}">{{ unread_count|num }}</span>{% endif %}</a>
       <form action="{% url 'accounts:logout' %}" method="post" class="lang-form wide-only">
         {% csrf_token %}<button type="submit" class="x-text">{% translate "Logout" %}</button>
       </form>

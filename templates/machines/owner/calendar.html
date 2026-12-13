@@ -11,7 +11,7 @@
       <h2>{% translate "Availability Calendar" %}</h2>
       <p class="muted note">{% translate "Select days on the calendar to fill in the dates below." %}</p>
       <div class="calendar" data-calendar data-events="cal-events" data-locale="{{ LANG }}" data-today="{% translate 'Today' %}" data-select-start="id_block-start" data-select-end="id_block-end"></div>
-      <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
+      <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d pending"></i>{% translate "pending" %}</span><span><i class="d reserved"></i>{% translate "reserved" %}</span><span><i class="d active"></i>{% translate "active" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
     </section>
     <div class="stack">
       <section class="card pad stack">
@@ -27,10 +27,10 @@
           <div><button type="submit" class="btn">{% translate "Block dates" %}</button></div>
         </form>
         {% if blocks %}
-        <table>
-          <thead><tr><th>{% translate "Dates" %}</th><th>{% translate "Reason" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+        <table class="dt-client">
+          <thead><tr><th>{% translate "Dates" %}</th><th>{% translate "Reason" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
           <tbody>{% for b in blocks %}<tr>
-            <td>{{ b.start|date:"j M Y"|num }} – {{ b.end|date:"j M Y"|num }}</td><td>{{ b.get_reason_display }}</td>
+            <td data-order="{{ b.start|date:'Y-m-d' }}">{{ b.start|date:"j M Y"|num }} – {{ b.end|date:"j M Y"|num }}</td><td>{{ b.get_reason_display }}</td>
             <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="unblock"><input type="hidden" name="block" value="{{ b.pk }}"><button type="submit" class="btn ghost sm">{% translate "Remove" %}</button></form></td>
           </tr>{% endfor %}</tbody>
         </table>
@@ -50,10 +50,10 @@
       <div><button type="submit" class="btn ghost">{% translate "Add record" %}</button></div>
     </form>
     {% if records %}
-    <div class="scroll"><table>
-      <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Description" %}</th><th>{% translate "Cost" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+    <div class="scroll"><table class="dt-client">
+      <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Description" %}</th><th>{% translate "Cost" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
       <tbody>{% for r in records %}<tr>
-        <td>{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td><td>{% if r.cost %}{{ r.cost|money }}{% else %}—{% endif %}</td>
+        <td data-order="{{ r.date|date:'Y-m-d' }}">{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td><td data-order="{{ r.cost|default:0 }}">{% if r.cost %}{{ r.cost|money }}{% else %}—{% endif %}</td>
         <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="unlog"><input type="hidden" name="record" value="{{ r.pk }}"><button type="submit" class="btn ghost sm" data-confirm="{% translate 'Delete this for good?' %}">{% translate "Delete" %}</button></form></td>
       </tr>{% endfor %}</tbody>
     </table></div>

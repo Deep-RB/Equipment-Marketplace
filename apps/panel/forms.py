@@ -39,10 +39,20 @@ class PanelForm(forms.ModelForm):
 
 
 class SiteSettingsForm(PanelForm):
+    # As in the prototype's Platform settings: a Yes / No choice.
+    machines_need_approval = forms.TypedChoiceField(
+        label=SiteSettings._meta.get_field("machines_need_approval").verbose_name,
+        help_text=SiteSettings._meta.get_field("machines_need_approval").help_text,
+        choices=[(True, _("Yes")), (False, _("No"))], coerce=lambda value: value in (True, "True"))
+
     class Meta:
         model = SiteSettings
         exclude = ["updated_at"]
         formfield_callback = widget_for
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["cancellation_policy"].required = True
 
 
 class UserCreateForm(forms.ModelForm):

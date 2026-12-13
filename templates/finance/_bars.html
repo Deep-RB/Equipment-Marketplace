@@ -1,0 +1,2 @@
+{% load l10n %}{# One bar row of the prototype's .bars chart. Use: include with label=… width=… value=… future=… #}
+<li{% if future %} class="future"{% endif %}><span>{{ label }}</span><div><i style="width: {{ width|unlocalize }}%"></i></div><b>{{ value }}</b></li>

@@ -1,0 +1,22 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Active Rentals (makron/web/src/dash.tsx: RequestList active). #}
+{% block workspace %}
+<div class="card pad">
+  <table class="dt-client" id="active-rentals">
+    <thead><tr><th>{% translate "Request" %}</th><th>{% translate "Machine" %}</th><th>{% translate "Company" %}</th><th>{% translate "Dates" %}</th><th>{% translate "Charge" %}</th><th>{% translate "Status" %}</th></tr></thead>
+    <tbody>
+    {% for r in rentals %}
+      <tr>
+        <td><a href="{{ r.get_absolute_url }}">{{ r.code }}</a></td>
+        <td>{{ r.machine.name }}</td>
+        <td>{% if r.provider.user_id == user.pk %}{{ r.renter.name }}{% else %}{{ r.provider.name }}{% endif %}</td>
+        <td data-order="{{ r.start|date:'Y-m-d' }}">{{ r.start|date:"j M Y"|num }} – {{ r.end|date:"j M Y"|num }}</td>
+        <td data-order="{{ r.total }}">{% if r.is_partnership and not r.total %}{{ r.get_share_model_display }} · {{ r.share_display|num }}%{% else %}{{ r.total|money }}{% endif %}</td>
+        <td><span class="badge {{ r.badge }}">{{ r.get_status_display }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

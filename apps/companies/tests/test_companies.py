@@ -368,6 +368,52 @@ class AdminListTests(CompanyTestCase):
         self.assertIn("csrfmiddlewaretoken", body["data"][0]["action"])
 
 
+    def test_queue_rows_carry_the_prototype_actions(self):
+        row = self.data(reverse("companies:data"), role="provider", bucket="pending")["data"][0]
+        for word in ("View Details", 'data-dialog="approve"', 'data-dialog="info"', 'data-dialog="reject"'):
+            self.assertIn(word, row["actions"])
+        row = self.data(reverse("companies:data"), role="renter", bucket="approved")["data"][0]
+        self.assertIn("Revoke", row["actions"])
+        self.assertNotIn('data-dialog="approve"', row["actions"])
+        page = self.client.get("/admin/providers/")
+        self.assertContains(page, 'id="dlg-approve"')
+        self.assertContains(page, 'id="check-labels"')
+
+    def test_a_decision_from_the_queue_returns_to_it(self):
+        url = reverse("companies:detail", args=[self.pending.pk])
+        response = self.client.post(url, {"action": "info", "note": "Send the trade licence",
+                                          "next": "/admin/providers/?tab=pending"})
+        self.assertRedirects(response, "/admin/providers/?tab=pending", fetch_redirect_response=False)
+        self.pending.refresh_from_db()
+        self.assertEqual(self.pending.status, Company.Status.INFO_REQUESTED)
+
+    def test_next_must_stay_inside_the_admin_workspace(self):
+        url = reverse("companies:detail", args=[self.pending.pk])
+        for bad in ("https://evil.example/admin/", "//evil.example/admin/", "/owner/overview/"):
+            response = self.client.post(url, {"action": "review", "next": bad})
+            self.assertRedirects(response, url, fetch_redirect_response=False)
+
+    def test_all_companies_filters_like_the_prototype(self):
+        page = self.client.get("/admin/companies/")
+        self.assertContains(page, "Alpha Plastics")       # waiting for a decision (default)
+        self.assertNotContains(page, "Beta Foods")
+        page = self.client.get("/admin/companies/?f=verified")
+        self.assertContains(page, "Beta Foods")
+        self.assertNotContains(page, "Alpha Plastics")
+        self.assertContains(self.client.get("/admin/companies/?f=all"), "Alpha Plastics")
+        self.assertContains(self.client.get("/admin/companies/?f=rejected"), "No companies in this list")
+        self.assertContains(self.client.get("/admin/companies/?f=nonsense"), "Alpha Plastics")
+
+    def test_start_review_from_all_companies(self):
+        url = reverse("companies:detail", args=[self.pending.pk])
+        back = "/admin/companies/?f=queue&page=1#company-%d" % self.pending.pk
+        response = self.client.post(url, {"action": "review", "next": back})
+        self.assertRedirects(response, back, fetch_redirect_response=False)
+        self.pending.refresh_from_db()
+        self.assertEqual(self.pending.status, Company.Status.UNDER_REVIEW)
+        self.assertContains(self.client.get("/admin/companies/"), "Approve and verify")
+
+
 class OverviewTests(CompanyTestCase):
     def test_provider_overview_shows_the_verification_banner(self):
         self.client.force_login(self.provider)

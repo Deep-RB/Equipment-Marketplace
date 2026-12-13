@@ -1,0 +1,9 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{# The prototype's admin Platform Analytics (makron/web/src/admin.tsx: ImpactStats). #}
+{% block workspace %}
+<div class="stack">
+  {% include "analytics/_impact.html" %}
+  <p><a href="{% url 'analytics:impact' %}">{% translate "SDG 9 Impact Dashboard" %} →</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{# The prototype's Machine Depreciation (makron/web/src/dash.tsx: Depreciation and Suggest). #}
+{% block workspace %}
+{% if not machines %}
+<div class="card pad empty"><p>{% translate "You have not listed a machine yet" %}</p><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a></div>
+{% else %}
+<div class="stack">
+  <form method="get" action="{{ request.path }}" class="row" data-autosubmit>
+    <select name="machine" aria-label="{% translate 'Machine' %}" class="grow">
+      {% for m in machines %}<option value="{{ m.pk }}"{% if m.pk == machine.pk %} selected{% endif %}>{{ m.name }}</option>{% endfor %}
+    </select>
+    <noscript><button type="submit" class="btn ghost">{% translate "Show" %}</button></noscript>
+  </form>
+  <p class="banner">{% translate "Straight-line accounting book value. It is not the market value or a guaranteed resale price." %}</p>
+
+  {% if asset %}
+  <div class="stats">
+    <div class="card stat"><b>{{ asset.cost|money }}</b><span>{% translate "Original Purchase Price" %}</span></div>
+    <div class="card stat"><b>{{ asset.annual|money }}</b><span>{% translate "Annual Depreciation" %}</span></div>
+    <div class="card stat"><b>{{ asset.monthly|money }}</b><span>{% translate "Monthly Depreciation" %}</span></div>
+    <div class="card stat"><b>{{ asset.accumulated|money }}</b><span>{% translate "Accumulated Depreciation" %}</span></div>
+    <div class="card stat"><b>{{ asset.book_value|money }}</b><span>{% translate "Estimated Book Value" %}</span></div>
+    <div class="card stat"><b>{{ asset.remaining.0|num }} {% translate "years" %} {{ asset.remaining.1|num }} {% translate "months" %}</b><span>{% translate "Remaining Useful Life" %}</span></div>
+    <div class="card stat"><b>{{ asset.age.0|num }} {% translate "years" %} {{ asset.age.1|num }} {% translate "months" %}</b><span>{% translate "Machine Age" %}</span></div>
+    <div class="card stat"><b>{{ asset.maintenance_total|money }}</b><span>{% translate "Maintenance Expenses" %}</span></div>
+  </div>
+  <section class="card pad stack">
+    <h2>{% translate "Asset Value History" %}</h2>
+    <p class="muted">{% translate "Faded rows are projections." %}</p>
+    <ul class="bars">
+      {% for h in asset.history %}{% include "finance/_bars.html" with label=h.year|num width=h.width value=h.book|money future=h.past|yesno:",1" %}{% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <div class="card pad"><p>{% translate "Add this machine's purchase price, purchase date and useful life below to see its depreciation." %}</p></div>
+  {% endif %}
+
+  <details class="more card pad"{% if asset_open %} open{% endif %}>
+    <summary>{% translate "Update asset information" %}</summary>
+    <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="machine" value="{{ machine.pk }}">
+      {% include "partials/form_errors.html" %}
+      <div class="fields two">
+        {% include "partials/field.html" with field=form.price %}
+        {% include "partials/field.html" with field=form.purchase_date %}
+        {% include "partials/field.html" with field=form.life_years %}
+        {% include "partials/field.html" with field=form.salvage %}
+        {% include "partials/field.html" with field=form.condition %}
+      </div>
+      <div><button type="submit" class="btn">{% translate "Save" %}</button></div>
+    </form>
+  </details>
+
+  {% if asset %}
+  <section class="card pad stack" id="suggest">
+    <h2>{% translate "Rental Price Suggestion" %}</h2>
+    <p class="muted">{% translate "An estimate, not a mandatory market price. You decide the rate on your listing." %}</p>
+    <form method="get" action="#suggest" class="stack" novalidate><input type="hidden" name="machine" value="{{ machine.pk }}">
+      {% include "partials/form_errors.html" with form=suggest %}
+      <div class="fields two">
+        {% include "partials/field.html" with field=suggest.annual_dep %}
+        {% include "partials/field.html" with field=suggest.annual_maint %}
+        {% include "partials/field.html" with field=suggest.rental_days %}
+        {% include "partials/field.html" with field=suggest.power_day %}
+        {% include "partials/field.html" with field=suggest.operator_day %}
+        {% include "partials/field.html" with field=suggest.margin %}
+      </div>
+      <div><button type="submit" class="btn">{% translate "Calculate estimate" %}</button></div>
+    </form>
+    {% if suggestion %}
+    <div class="stats">
+      <div class="card stat"><b>{{ suggestion.daily|money }}</b><span>{% translate "Suggested daily rate" %}</span></div>
+      <div class="card stat"><b>{{ suggestion.hourly|money }}</b><span>{% translate "Suggested hourly rate" %}</span><small class="muted">{% translate "Daily ÷ 8" %}</small></div>
+      <div class="card stat"><b>{{ suggestion.monthly|money }}</b><span>{% translate "Suggested monthly rate" %}</span><small class="muted">{% translate "Daily × 26" %}</small></div>
+    </div>
+    <div><a class="btn ghost" href="{% url 'machines:edit' machine.pk %}">{% translate "Edit listing price" %}</a></div>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

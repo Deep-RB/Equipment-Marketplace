@@ -4,6 +4,8 @@
 {% block workspace %}
 <div class="stack">
 {% if user.is_platform_admin %}
+  {# The prototype's admin overview (makron/web/src/verify.tsx: AdminOverview). #}
+  {% if DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Demo Verification Status" %}</b> <span>{% translate "Verification records are simulated. MAKRON is not connected to any government registry, and approving a demo company does not verify a real business." %}</span></div>{% endif %}
   {% with p=company_stats.provider r=company_stats.renter %}
   <div class="stats">
     <div class="card stat"><b>{{ p.total|num }}</b><span>{% translate "Total Providers" %}</span></div>
@@ -14,14 +16,8 @@
     <div class="card stat"><b>{{ r.approved|num }}</b><span>{% translate "Approved Renters" %}</span></div>
   </div>
   {% endwith %}
-  <div class="stats">
-    <div class="card stat"><b>{{ machine_stats.listed|num }}</b><span>{% translate "Machines in the marketplace" %}</span></div>
-    <div class="card stat"><b>{{ machine_stats.waiting|num }}</b><span>{% translate "Listings waiting for approval" %}</span></div>
-    <div class="card stat"><b>{{ machine_stats.total|num }}</b><span>{% translate "All machine listings" %}</span></div>
-  </div>
   <div class="row">
-    {% if machine_stats.waiting %}<a class="btn" href="{% url 'workspace:admin' 'machines' %}">{% translate "Review listings" %}</a>{% endif %}
-    <a class="btn{% if machine_stats.waiting %} ghost{% endif %}" href="{% url 'workspace:admin' 'providers' %}">{% translate "Provider Verification" %}</a>
+    <a class="btn" href="{% url 'workspace:admin' 'providers' %}">{% translate "Provider Verification" %}</a>
     <a class="btn ghost" href="{% url 'workspace:admin' 'renters' %}">{% translate "Renter Verification" %}</a>
   </div>
   <div class="card pad">
@@ -31,34 +27,12 @@
       {% for e in activity %}
       <li class="k-verification"><i aria-hidden="true"></i>
         <div><a href="{% url 'companies:detail' e.company_id %}">{{ e.company.name }}</a>
-          <small>{{ e.company.user.get_role_display }} · {{ e.get_status_display }}{% if e.note %} · {% translate e.note %}{% endif %}</small></div>
+          <small>{% if e.company.user.is_provider %}{% translate "Provider" %}{% else %}{% translate "Renter" %}{% endif %} · {{ e.get_status_display }}{% if e.note %} · {% translate e.note %}{% endif %}</small></div>
         <small class="at">{{ e.at|date:"j M Y"|num }}</small>
       </li>
       {% endfor %}
     </ol>
     {% else %}<p class="empty">{% translate "No verification activity yet" %}</p>{% endif %}
-  </div>
-  <div class="card pad">
-    <h2>{% translate "Recent sign-ups" %}</h2>
-    {% if recent_users %}
-    <div class="scroll">
-      <table>
-        <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Email" %}</th><th>{% translate "Role" %}</th><th>{% translate "Company" %}</th><th>{% translate "Joined" %}</th></tr></thead>
-        <tbody>
-          {% for u in recent_users %}
-          <tr>
-            <td>{{ u.name }}</td>
-            <td>{{ u.email }} {% if u.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</td>
-            <td>{{ u.get_role_display }}</td>
-            <td>{% if u.company %}<a href="{% url 'companies:detail' u.company.pk %}">{{ u.company.name }}</a> <span class="badge {{ u.company.badge }}">{{ u.company.get_status_display }}</span>{% else %}<span class="muted">{% translate "No company details yet" %}</span>{% endif %}</td>
-            <td>{{ u.date_joined|date:"j M Y"|num }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <p><a href="{% url 'workspace:admin' 'users' %}">{% translate "All users" %} →</a></p>
-    {% else %}<p class="empty">{% translate "No accounts yet" %}</p>{% endif %}
   </div>
 {% else %}
   {% url 'workspace:'|add:space user.is_provider|yesno:"company-profile,profile" as profile_url %}
@@ -92,36 +66,70 @@
     </ul>
   </div>
   {% if user.is_provider %}
+  {# The prototype's owner overview (makron/web/src/owner.tsx: OwnerOverview). #}
   <div class="stats">
-    <div class="card stat"><b>{{ machine_stats.total|num }}</b><span>{% translate "My machines" %}</span></div>
-    <div class="card stat"><b>{{ machine_stats.listed|num }}</b><span>{% translate "In the marketplace" %}</span></div>
-    <div class="card stat"><b>{{ machine_stats.waiting|num }}</b><span>{% translate "Waiting for approval" %}</span></div>
+    <div class="card stat"><b>{{ dash.listed|num }}</b><span>{% translate "Total Listed Equipment" %}</span></div>
+    <div class="card stat"><b>{{ dash.available|num }}</b><span>{% translate "Available Equipment" %}</span><small class="muted">{% translate "Listings that are published and not marked Currently Unavailable" %}</small></div>
+    {% if machine_stats.waiting %}<div class="card stat"><b>{{ machine_stats.waiting|num }}</b><span>{% translate "Waiting for approval" %}</span></div>{% endif %}
     {% if machine_stats.rejected %}<div class="card stat"><b>{{ machine_stats.rejected|num }}</b><span>{% translate "Rejected" %}</span></div>{% endif %}
+    <div class="card stat"><b>{{ rental_stats.open|num }}</b><span>{% translate "Pending Rental Requests" %}</span><small class="muted">{% translate "Pending, under review or in negotiation" %}</small></div>
+    <div class="card stat"><b>{{ partner_stats.active|num }}</b><span>{% translate "Active Partnerships" %}</span><small class="muted">{% translate "Approved production partnerships" %}</small></div>
+    <div class="card stat"><b>{{ dash.revenue|money }}</b><span>{% translate "Illustrative Rental Revenue" %}</span><small class="muted">{% translate "Sum of approved, active and completed fixed-rental requests. Illustrative only" %}</small></div>
   </div>
-  {% if machine_stats.recent %}
-  <section>
-    <div class="row between"><h2>{% translate "Newest listings" %}</h2><a href="{% url 'workspace:owner' 'equipment' %}">{% translate "My Equipment" %} →</a></div>
-    <div class="grid">{% for m in machine_stats.recent %}{% include "machines/_card.html" %}{% endfor %}</div>
-  </section>
-  {% endif %}
+  <div class="row"><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a><a class="btn ghost" href="{% url 'workspace:owner' 'requests' %}">{% translate "Review rental requests" %}</a><a class="btn ghost" href="{% url 'workspace:owner' 'proposals' %}">{% translate "Review partnership proposals" %}</a></div>
+  <div class="card pad">
+    <div class="row between"><h2>{% translate "Equipment portfolio" %}</h2><a href="{% url 'workspace:owner' 'equipment' %}">{% translate "Manage equipment" %}</a></div>
+    {% if dash.portfolio %}{% include "analytics/_portfolio.html" with machines=dash.portfolio %}
+    {% else %}<div class="empty"><p>{% translate "You have not listed a machine yet" %}</p><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a></div>{% endif %}
+  </div>
+  <div class="two-charts">
+    {% translate "Rental and partnership activity" as columns_title %}{% translate "Your rental requests and partnership proposals by stage." as columns_note %}
+    {% include "analytics/_columns.html" with chart=dash.columns title=columns_title note=columns_note %}
+    {% translate "Asset utilization preview" as util_title %}
+    {% include "analytics/_util_chart.html" with rows=dash.util title=util_title compact=True %}
+  </div>
+  {% include "rentals/_recent.html" with title_provider=True %}
+  {% include "partnerships/_recent.html" %}
+  <div class="card pad"><h2>{% translate "Recent activity" %}</h2>{% include "analytics/_activity.html" with items=activity %}</div>
   {% else %}
-  {% if suggested %}
-  <section>
-    <div class="row between"><h2>{% translate "Machines you might need" %}</h2><a href="{% url 'workspace:sme' 'explore' %}">{% translate "Explore Equipment" %} →</a></div>
-    <div class="grid">{% for m in suggested %}{% include "machines/_card.html" %}{% endfor %}</div>
-    {% if saved_count %}<p><a href="{% url 'workspace:sme' 'saved' %}">{% translate "Saved Machines" %} ({{ saved_count|num }}) →</a></p>{% endif %}
-  </section>
-  {% endif %}
-  {% endif %}
-  <div class="grid">
-    {% if user.is_provider %}
-      <a class="card pad tile" href="{% url 'workspace:owner' 'add-equipment' %}"><h3>{% translate "Add Equipment" %}</h3><p>{% translate "List a machine, set hourly, daily or monthly rent or a profit share, and keep control of your calendar." %}</p></a>
-      <a class="card pad tile" href="{% url 'workspace:owner' 'requests' %}"><h3>{% translate "Rental Requests" %}</h3><p>{% translate "Send a request, agree on price and dates, and clarify details in messages." %}</p></a>
-    {% else %}
-      <a class="card pad tile" href="{% url 'workspace:sme' 'explore' %}"><h3>{% translate "Explore Equipment" %}</h3><p>{% translate "Browse idle industrial machines by industry, location, price and dates." %}</p></a>
-      <a class="card pad tile" href="{% url 'workspace:sme' 'requests' %}"><h3>{% translate "My Requests" %}</h3><p>{% translate "Send a request, agree on price and dates, and clarify details in messages." %}</p></a>
-    {% endif %}
+  {# The prototype's renter overview (makron/web/src/sme.tsx: SmeOverview). #}
+  <div class="stats">
+    <div class="card stat"><b>{{ partner_stats.requests.total|num }}</b><span>{% translate "Total Requests" %}</span><small class="muted">{% translate "Fixed rental requests and partnership proposals" %}</small></div>
+    <div class="card stat"><b>{{ partner_stats.requests.open|num }}</b><span>{% translate "Pending Requests" %}</span><small class="muted">{% translate "Pending, under review or in negotiation" %}</small></div>
+    <div class="card stat"><b>{{ partner_stats.requests.approved|num }}</b><span>{% translate "Approved Requests" %}</span><small class="muted">{% translate "Approved, confirmed or active" %}</small></div>
+    <div class="card stat"><b>{{ partner_stats.active|num }}</b><span>{% translate "Active Partnerships" %}</span></div>
   </div>
+  <form class="card pad find" role="search" method="get" action="{% url 'workspace:sme' 'explore' %}">
+    <div><h2>{% translate "Find Equipment" %}</h2><p class="muted">{% translate "Search CNC machines, cutting, moulding, textile, packaging, printing and more from verified demo owners." %}</p></div>
+    <div class="row"><input name="q" aria-label="{% translate 'Search equipment' %}" placeholder="{% translate 'e.g. CNC milling, Gazipur' %}"><button type="submit" class="btn">{% translate "Search" %}</button><a class="btn ghost" href="{% url 'workspace:sme' 'explore' %}">{% translate "Browse all equipment" %}</a></div>
+  </form>
+  <div class="card pad">
+    <div class="row between"><h2>{% translate "Saved Equipment" %}</h2><a href="{% url 'workspace:sme' 'saved' %}">{% translate "View all" %}</a></div>
+    {% if dash.saved %}{% include "analytics/_portfolio.html" with machines=dash.saved show_owner=True %}
+    {% else %}<p class="muted">{% translate "No saved machines yet" %}</p>{% endif %}
+  </div>
+  <div class="two-charts">
+    {% translate "Request Status Overview" as columns_title %}{% translate "Your submitted requests and proposals by stage." as columns_note %}
+    {% include "analytics/_columns.html" with chart=dash.columns title=columns_title note=columns_note %}
+    <div class="card pad stack">
+      <h2>{% translate "Partnership Overview" %}</h2>
+      <div class="stats">
+        <div class="card stat"><b>{{ dash.partnerships.active|num }}</b><span>{% translate "Active" %}</span></div>
+        <div class="card stat"><b>{{ dash.partnerships.pending|num }}</b><span>{% translate "Pending" %}</span></div>
+        <div class="card stat"><b>{{ dash.partnerships.completed|num }}</b><span>{% translate "Completed" %}</span></div>
+      </div>
+      {% if dash.partnerships.recent %}<ul class="plain">{% for p in dash.partnerships.recent %}<li class="row between"><a href="{{ p.get_absolute_url }}">{{ p.code }} · {{ p.project }}</a><span class="badge {{ p.badge }}">{{ p.get_status_display }}</span></li>{% endfor %}</ul>{% endif %}
+      <div><a class="btn ghost sm" href="{% url 'workspace:sme' 'proposals' %}">{% translate "All partnership proposals" %}</a></div>
+    </div>
+  </div>
+  <div class="card pad"><h2>{% translate "Recent Activity" %}</h2>{% include "analytics/_activity.html" with items=activity %}</div>
+  {% if partner_stats.entries %}
+  <div class="card pad">
+    <div class="row between"><h2>{% translate "Recent requests and proposals" %}</h2><a href="{% url 'workspace:sme' 'requests' %}">{% translate "My Requests" %}</a></div>
+    <div class="scroll">{% include "rentals/_entries.html" with entries=partner_stats.entries %}</div>
+  </div>
+  {% endif %}
+  {% endif %}
 {% endif %}
 </div>
 {% endblock %}

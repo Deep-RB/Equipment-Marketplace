@@ -1,0 +1,23 @@
+{% load i18n static %}{# The prototype's Chat (makron/web/src/chat.tsx): a rule-based assistant, hidden for administrators. #}
+<div class="chatbot" data-assistant data-url="{% url 'assistant:chat' %}" data-explore="{% url 'core:explore' %}"
+     data-error="{% translate 'Something went wrong. Please try again.' %}">
+  <section class="chat-panel" role="dialog" aria-label="{% translate 'MAKRON assistant' %}" hidden>
+    <header class="chat-head"><div><b>{% translate "MAKRON assistant" %}</b><small>{% translate "Rule-based assistant, not AI" %}</small></div>
+      <button type="button" aria-label="{% translate 'Close' %}" data-chat-close>✕</button></header>
+    <div class="chat-log" aria-live="polite">
+      <p class="bot">{% translate "Tell me what you want to produce or which machine you need. For example: I need machines for garment production." %}</p>
+      <div class="chips" data-chat-examples>
+        <button type="button">{% translate "I need machines for garment production" %}</button>
+        <button type="button">{% translate "I need equipment for food processing" %}</button>
+        <button type="button">{% translate "I need machinery for construction work" %}</button>
+      </div>
+    </div>
+    <form data-chat-form>{% csrf_token %}<input name="message" maxlength="500" autocomplete="off" placeholder="{% translate 'Describe your need' %}" aria-label="{% translate 'Describe your need' %}"><button type="submit" class="btn sm" disabled>{% translate "Send" %}</button></form>
+    <small class="chat-note">{% translate "Questions are logged without your account to improve the service." %}</small>
+  </section>
+  <button type="button" class="chat-fab" aria-expanded="false" aria-label="{% translate 'MAKRON assistant' %}" data-chat-toggle>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" data-chat-icon><path d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H10l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <span aria-hidden="true" data-chat-x hidden>✕</span>
+  </button>
+</div>
+<script src="{% static 'js/assistant.js' %}" defer></script>

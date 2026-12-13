@@ -1,0 +1,18 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{# The prototype's admin Agreements table (makron/web/src/admin.tsx): every version. #}
+{% block workspace %}
+<div class="card pad">
+  <table id="admin-agreements" class="dt" data-source="{% url 'finance:agreements_data' %}" data-order='[[0, "desc"]]'>
+    <thead><tr>
+      <th data-name="request">{% translate "Request" %}</th>
+      <th data-name="machine">{% translate "Machine" %}</th>
+      <th data-name="version">{% translate "Version" %}</th>
+      <th data-name="provider_at">{% translate "Provider accepted" %}</th>
+      <th data-name="renter_at">{% translate "Renter accepted" %}</th>
+      <th data-name="pdf" data-orderable="false"><span class="sr-only">PDF</span></th>
+    </tr></thead>
+  </table>
+  <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+</div>
+{% endblock %}

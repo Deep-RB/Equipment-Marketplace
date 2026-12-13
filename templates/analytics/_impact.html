@@ -1,0 +1,11 @@
+{% load i18n makron %}{# The prototype's ImpactStats (public.tsx). #}
+<div class="stats">
+  <div class="card stat"><b>{{ impact.factories|count }}</b><span>{% translate "Registered Factories" %}</span></div>
+  <div class="card stat"><b>{{ impact.verified|count }}</b><span>{% translate "Verified Companies" %}</span></div>
+  <div class="card stat"><b>{{ impact.machines|count }}</b><span>{% translate "Shared Machines" %}</span></div>
+  <div class="card stat"><b>{{ impact.completed|count }}</b><span>{% translate "Completed Rentals" %}</span></div>
+  <div class="card stat"><b>{{ impact.businesses|count }}</b><span>{% translate "Businesses Supported" %}</span><small class="muted">{% translate "Renters with at least one completed rental" %}</small></div>
+  <div class="card stat"><b>{{ impact.hours|count }}</b><span>{% translate "Shared Machine Hours" %}</span><small class="muted">{% translate "Completed rental days × 8 assumed hours" %}</small></div>
+  <div class="card stat"><b>{{ impact.utilized|num }}%</b><span>{% translate "Idle Capacity Utilized" %}</span><small class="muted">{% translate "Booked days ÷ listed machine days, last 90 days" %}</small></div>
+  <div class="card stat"><b>{{ impact.value|money }}</b><span>{% translate "Economic Value Generated" %}</span><small class="muted">{% translate "Sum of charges on completed rentals" %}</small></div>
+</div>

@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.content.models import SiteSettings
 
 from .i18n import localized
+from .vendor import LIBRARIES, words
 
 # Main links: (url name, label). The top bar shows PRIMARY; the full-screen menu and
 # the footer show PRIMARY + SECONDARY.
@@ -20,6 +21,7 @@ SECONDARY = [
     ("core:industries", _("Industries")),
     ("core:how", _("How It Works")),
     ("core:about", _("About")),
+    ("analytics:impact", _("SDG 9 Impact")),
     ("core:contact", _("Contact")),
 ]
 
@@ -71,4 +73,6 @@ def site(request):
         "nav_primary": _links(PRIMARY, current),
         "nav_all": _links(SECONDARY, current),
         "tabbar": _tabbar(user, current) if user is not None else [],
+        "ui_text": words(),
+        "VENDOR": LIBRARIES,
     }

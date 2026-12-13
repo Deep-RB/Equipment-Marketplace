@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n makron static %}
+{# The prototype's "Propose a Production Partnership" (makron/web/src/partner.tsx: ProposeBody). #}
+{% block title %}{% translate "Propose a Production Partnership" %} · {{ machine.name }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="flow-head">
+    {% with url=machine.photo_url %}{% if url %}<img class="thumb big" src="{{ url }}" alt="">{% else %}<span class="thumb art big" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="{{ machine.category.industry.icon_path }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}{% endwith %}
+    <div>
+      <small><a href="{% url 'machines:detail' machine.pk %}">← {{ machine.name }}</a></small>
+      <h1>{% translate "Propose a Production Partnership" %}</h1>
+      <p class="muted">{% translate "Instead of paying a fixed rent, submit your production plan and propose sharing the project's revenue or profit with the equipment owner." %}</p>
+      <p class="row"><span>{{ machine.company.name }} · {{ machine.place }}</span><span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span></p>
+    </div>
+  </div>
+
+  {% if problem %}
+  <div class="card pad stack">
+    <p>{{ problem }}</p>
+    <div><a class="btn ghost" href="{% url 'machines:detail' machine.pk %}">{% translate "Back to the machine" %}</a></div>
+  </div>
+  {% else %}
+  <div class="split rev">
+    <form method="post" class="stack" novalidate id="propose-form">
+      {% csrf_token %}
+      {% include "partials/form_errors.html" with form=form %}
+      <div class="card pad stack">
+        <h2>{% translate "Business information" %}</h2>
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.business %}
+          {% include "partials/field.html" with field=form.contact %}
+          {% include "partials/field.html" with field=form.phone %}
+          {% include "partials/field.html" with field=form.location %}
+        </div>
+      </div>
+      <div class="card pad stack">
+        <h2>{% translate "Project information" %}</h2>
+        <p class="muted">{% translate "Required machine" %}: <b>{{ machine.name }}</b></p>
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.project %}
+          {% include "partials/field.html" with field=form.product %}
+          {% include "partials/field.html" with field=form.description wide=True %}
+          {% include "partials/field.html" with field=form.quantity %}
+          {% include "partials/field.html" with field=form.unit %}
+          {% include "partials/field.html" with field=form.duration wide=True %}
+          {% include "partials/field.html" with field=form.start %}
+          {% include "partials/field.html" with field=form.end %}
+        </div>
+      </div>
+      <div class="card pad stack">
+        <h2>{% translate "Sharing model" %}</h2>
+        <div class="choice-row" role="radiogroup" aria-label="{% translate 'Sharing model' %}">
+          {% for value, label in form.fields.model.choices %}
+          <label class="choice{% if form.model.value == value %} on{% endif %}">
+            <input type="radio" name="model" value="{{ value }}"{% if form.model.value == value %} checked{% endif %}>
+            <b>{{ label }}</b>
+            <small>{% if value == "revenue" %}{% translate "Owner gets a percentage of total revenue. Simple; costs do not matter." %}{% else %}{% translate "Owner gets a percentage of revenue minus agreed direct costs." %}{% endif %}</small>
+          </label>
+          {% endfor %}
+        </div>
+        {% if locked %}<p class="muted note">{% if machine.share_model == "revenue" %}{% translate "This owner accepts revenue share only." %}{% else %}{% translate "This owner accepts profit share only." %}{% endif %}</p>{% endif %}
+        {% for error in form.model.errors %}<small class="err">{{ error }}</small>{% endfor %}
+        <details class="more"><summary>{% translate "How revenue share and profit share differ" %}</summary><div>{% include "partnerships/_explainer.html" %}</div></details>
+        <div class="fields two">{% include "partials/field.html" with field=form.pct %}</div>
+        {% if machine.share_pct is not None %}<p class="muted note">{% translate "Owner's preferred share" %}: {{ machine.share_display|num }}%</p>{% endif %}
+      </div>
+      <div class="card pad stack">
+        <h2>{% translate "Financial information" %}</h2>
+        <p class="muted note">{% translate "Amounts in BDT. Only list direct costs you both agree on; overheads are not deducted automatically." %}</p>
+        <div class="fields two">
+          {% include "partials/field.html" with field=form.revenue wide=True %}
+          {% include "partials/field.html" with field=form.raw %}
+          {% include "partials/field.html" with field=form.labour %}
+          {% include "partials/field.html" with field=form.power %}
+          {% include "partials/field.html" with field=form.other %}
+        </div>
+      </div>
+      <p class="err" role="alert" id="share-error" hidden data-profit="{% translate 'Estimated direct costs are not below the revenue, so there is no profit to share. Check the figures or choose revenue share' %}" data-pct="{% translate 'Owner share must be between 0 and 100%.' %}"></p>
+      {% if DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Simulated Request" %}</b> <span>{% translate "Submitting creates a demo proposal. It does not create a legal contract." %}</span></div>
+      {% else %}<p class="muted note">{% translate "A proposal books nothing. If the owner accepts it, both companies review and accept a partnership agreement." %}</p>{% endif %}
+      <div><button type="submit" class="btn">{% translate "Submit proposal" %}</button></div>
+    </form>
+    {% include "partnerships/_calc.html" with model=form.model.value %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/rental.js' %}" defer></script>{% endblock %}

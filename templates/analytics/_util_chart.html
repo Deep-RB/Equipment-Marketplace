@@ -1,0 +1,27 @@
+{% load i18n makron %}{# The prototype's UtilChart (charts.tsx): utilised and idle share of each machine. #}
+<figure class="chart card pad" data-chart>
+  {% include "analytics/_chart_head.html" %}
+  {% if not compact %}<p class="muted note">{% translate "Each bar is 100% of the machine's time over the last 90 days, from its bookings." %}</p>{% endif %}
+  <ul class="chart-legend"><li><i class="s1"></i>{% translate "Utilized" %}</li><li><i class="s2"></i>{% translate "Potential idle share" %}</li></ul>
+  {% if rows %}
+  <div data-chart-body>
+    <div class="hbars" role="group" aria-label="{{ title }}">
+      {% translate "Utilized" as used_word %}{% translate "Potential idle share" as idle_word %}
+      {% for r in rows %}
+      <div class="hbar"><span class="hbar-label" title="{{ r.machine.name }}">{{ r.machine.name }}</span>
+        <div class="hbar-track">
+          <i class="grid-x" style="left: 0%" aria-hidden="true"></i><i class="grid-x" style="left: 25%" aria-hidden="true"></i><i class="grid-x" style="left: 50%" aria-hidden="true"></i><i class="grid-x" style="left: 75%" aria-hidden="true"></i><i class="grid-x" style="left: 100%" aria-hidden="true"></i>
+          {% if r.util %}<b class="seg s1" style="width: calc({{ r.util }}% - 1px)" tabindex="0" data-tip="{{ r.machine.name }}: {{ used_word }} {{ r.util|num }}%" aria-label="{{ r.machine.name }}: {{ used_word }} {{ r.util|num }}%">{% if r.util >= 12 %}{{ r.util|num }}%{% endif %}</b>{% endif %}
+          {% if r.idle %}<b class="seg s2" style="width: calc({{ r.idle }}% - 1px)" tabindex="0" data-tip="{{ r.machine.name }}: {{ idle_word }} {{ r.idle|num }}%" aria-label="{{ r.machine.name }}: {{ idle_word }} {{ r.idle|num }}%">{% if r.idle >= 12 %}{{ r.idle|num }}%{% endif %}</b>{% endif %}
+        </div></div>
+      {% endfor %}
+      <div class="hbar axis" aria-hidden="true"><span></span><div class="hbar-track"><small style="left: 0%">{{ 0|num }}%</small><small style="left: 25%">{{ 25|num }}%</small><small style="left: 50%">{{ 50|num }}%</small><small style="left: 75%">{{ 75|num }}%</small><small style="left: 100%">{{ 100|num }}%</small></div></div>
+      <p class="axis-title" aria-hidden="true"><span>{% translate "Machine" %}</span><span>{% translate "Share of available time (%)" %}</span></p>
+    </div>
+  </div>
+  <div data-chart-table hidden><div class="scroll"><table>
+    <thead><tr><th>{% translate "Machine" %}</th><th>{% translate "Utilized" %}</th><th>{% translate "Potential idle share" %}</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r.machine.name }}</td><td>{{ r.util|num }}%</td><td>{{ r.idle|num }}%</td></tr>{% endfor %}</tbody>
+  </table></div></div>
+  {% else %}<p class="muted">{% translate "You have not listed a machine yet" %}</p>{% endif %}
+</figure>

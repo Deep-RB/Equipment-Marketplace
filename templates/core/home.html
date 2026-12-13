@@ -9,7 +9,7 @@
     <video src="{% static 'media/hero.mp4' %}" muted playsinline preload="auto" data-scrub></video>
   </div>
   <div class="x-hero-body">
-    <div class="x-blur" aria-hidden="true">Hey there, welcome to MAKRON,<br>shared manufacturing infrastructure</div>
+    <div class="x-blur" aria-hidden="true">{% translate "Hey there, welcome to MAKRON," %}<br>{% translate "shared manufacturing infrastructure" %}</div>
     <h1 class="x-tag">{% translate "Shared Power. Greater Possibilities." %}</h1>
     <p class="x-type" data-typewriter>{{ home_intro }}</p>
     <div class="x-pills on" data-pills>
@@ -79,6 +79,12 @@
   <div class="grid">
     {% for r in why %}<div data-reveal class="card pad"><h3>{{ r|tr:"title" }}</h3><p>{{ r|tr:"text" }}</p></div>{% endfor %}
   </div>
+</section>
+
+<section class="wrap" id="impact">
+  <h2 data-reveal>{% translate "Platform Statistics" %}</h2>
+  <p class="muted">{% if DEMO_MODE %}{% translate "Calculated from the records in this demo database." %}{% else %}{% translate "Calculated from the records on MAKRON." %}{% endif %} <a href="{% url 'analytics:impact' %}">{% translate "SDG 9 Impact Dashboard" %} →</a></p>
+  <div data-reveal>{% include "analytics/_impact.html" %}</div>
 </section>
 
 <section class="wrap" id="faq">

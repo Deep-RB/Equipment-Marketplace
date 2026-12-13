@@ -1,0 +1,7 @@
+{% load i18n makron %}{# Machines the assistant recommends (chat.tsx: .chat-machine). #}
+{% for m in machines %}<a class="chat-machine" href="{{ m.get_absolute_url }}" data-chat-leave>
+  <b>{{ m.name }}</b><span>{{ m.company.name }} · {{ m.place }}</span>
+  {% include "trust/_rating.html" with average=m.rating count=m.review_count %}
+  <span class="row between"><b>{% if m.per_day %}{{ m.per_day|money }} <small>/ {% translate "day" %}</small>{% else %}{% translate "Partnership only" %} · {{ m.share_display|num }}%{% endif %}</b><small>{% if m.availability != "unavailable" and not m.closed and not m.booked %}{% translate "Available today" %}{% else %}{% translate "Booked today" %}{% endif %}</small></span>
+  {% if m.company.is_verified %}<span class="verified">✓ {% translate "Verified" %}</span>{% endif %}
+</a>{% endfor %}

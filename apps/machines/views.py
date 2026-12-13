@@ -9,6 +9,8 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.companies.views import company_of
+from apps.rentals.services import RentalError, close_for_removal
+from apps.rentals.services import machine_events as rental_events
 from apps.workspace.shell import workspace_view
 
 from . import services
@@ -42,11 +44,12 @@ def provider_stats(company):
 
 
 def calendar_events(machine):
-    """Blocked dates for the calendar (FullCalendar: the end date is exclusive)."""
+    """Blocked and booked dates for the calendar (FullCalendar: the end date is exclusive)."""
     since = timezone.localdate() - timedelta(days=62)
-    return [{"title": str(b.get_reason_display()), "start": b.start.isoformat(),
-             "end": (b.end + timedelta(days=1)).isoformat(), "allDay": True, "classNames": [f"ev-{b.reason}"]}
-            for b in machine.blocks.filter(end__gte=since)]
+    blocks = [{"title": str(b.get_reason_display()), "start": b.start.isoformat(),
+               "end": (b.end + timedelta(days=1)).isoformat(), "allDay": True, "classNames": [f"ev-{b.reason}"]}
+              for b in machine.blocks.filter(end__gte=since)]
+    return blocks + rental_events(machine, since)
 
 
 def record_service(machine, day):
@@ -72,11 +75,12 @@ def my_equipment(request, ctx):
                 services.publish(machine, action == "publish")
                 messages.success(request, _("Listing published.") if action == "publish" else _("Listing hidden."))
             elif action == "remove":
+                close_for_removal(machine, request.user)
                 services.remove(machine)
                 messages.success(request, _("Listing removed."))
             else:
                 raise Http404
-        except services.ListingError as e:
+        except (services.ListingError, RentalError) as e:
             messages.error(request, str(e))
         return redirect("workspace:owner", "equipment")
 

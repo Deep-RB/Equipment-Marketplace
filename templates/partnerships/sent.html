@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# The prototype's confirmation after a proposal (partner.tsx: ProposeBody, done). #}
+{% block title %}{% translate "Partnership proposal submitted" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="card pad confirm-panel stack" role="status">
+    <div><span class="badge {{ proposal.badge }}">{{ proposal.get_status_display }}</span></div>
+    <h1>{% translate "Partnership proposal submitted" %}</h1>
+    <p>{% translate "Proposal ID" %}: <b>{{ proposal.code }}</b></p>
+    <p>{% translate "The equipment owner sees it under Partnership Proposals and can accept, reject or ask to negotiate. Status changes appear in your Partnership Proposals." %}</p>
+    {% if DEMO_MODE %}<div class="banner notice" role="note"><b>{% translate "Simulated Request" %}</b> <span>{% translate "This is a proposal in the demo only. It is not a legal contract and no money changes hands." %}</span></div>{% endif %}
+    <div class="row">
+      <a class="btn" href="{% url 'workspace:sme' 'proposals' %}">{% translate "Go to Partnership Proposals" %}</a>
+      <a class="btn ghost" href="{{ proposal.get_absolute_url }}">{% translate "View the proposal" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
