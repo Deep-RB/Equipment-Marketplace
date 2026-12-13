@@ -30,13 +30,34 @@ def _links(items, current):
     return out
 
 
+def _tabbar(user, current):
+    """Bottom bar on phones: (url, icon, label), as in the prototype."""
+    home, explore = reverse("core:home"), reverse("core:explore")
+    if not user.is_authenticated:
+        items = [(home, "⌂", _("Home")), (explore, "⌕", _("Explore")),
+                 (reverse("core:how"), "✦", _("How It Works")), (reverse("accounts:login"), "◉", _("Login"))]
+    else:
+        space = user.space
+        ws = lambda section: reverse(f"workspace:{space}", args=[section])  # noqa: E731
+        if user.is_platform_admin:
+            middle = [(ws("providers"), "✓", _("Providers")), (ws("renters"), "✓", _("Renters"))]
+        else:
+            middle = [(ws("requests"), "⇄", _("Requests")), (ws("proposals"), "◉", _("Proposals"))]
+        items = [(home, "⌂", _("Home")), (explore, "⌕", _("Explore")), *middle, (user.home_url, "▦", _("Dashboard"))]
+    return [{"url": u, "icon": i, "label": l, "on": u == current} for u, i, l in items]
+
+
 def site(request):
     current = request.path
+    user = getattr(request, "user", None)
     return {
         "SITE_NAME": settings.SITE_NAME,
         "SITE_TAGLINE": settings.SITE_TAGLINE,
         "CONTACT_EMAIL": settings.CONTACT_EMAIL,
+        "DEMO_MODE": settings.DEMO_MODE,
+        "demo_roles": [("provider", _("Provider")), ("renter", _("Renter")), ("admin", _("Admin"))],
         "nav_primary": _links(PRIMARY, current),
         "nav_all": _links(SECONDARY, current),
+        "tabbar": _tabbar(user, current) if user is not None else [],
         "industry_names": list(INDUSTRIES),
     }

@@ -4162,3 +4162,162 @@ msgstr "আমাদের ইমেইল করুন, আমরা আপন�
 
 msgid "This page is being built. It arrives in Phase %(phase)s."
 msgstr "এই পেজটি তৈরি হচ্ছে। এটি ধাপ %(phase)s-এ আসবে।"
+
+msgid "Account checklist"
+msgstr "অ্যাকাউন্ট চেকলিস্ট"
+
+msgid "Account created. We sent a code to %(email)s."
+msgstr "অ্যাকাউন্ট তৈরি হয়েছে। %(email)s ঠিকানায় একটি কোড পাঠানো হয়েছে।"
+
+msgid "Add a phone number first."
+msgstr "আগে একটি ফোন নম্বর যোগ করুন।"
+
+msgid "Administrators"
+msgstr "প্রশাসকগণ"
+
+msgid "Already have an account?"
+msgstr "আগে থেকেই অ্যাকাউন্ট আছে?"
+
+msgid "Already verified."
+msgstr "ইতিমধ্যে যাচাই করা হয়েছে।"
+
+msgid "Bengal Precision Works"
+msgstr "Bengal Precision Works"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+
+msgid "Changing your phone number means verifying it again."
+msgstr "ফোন নম্বর পরিবর্তন করলে আবার যাচাই করতে হবে।"
+
+msgid "Check your email"
+msgstr "আপনার ইমেইল দেখুন"
+
+msgid "Company details and verification documents"
+msgstr "কোম্পানির তথ্য ও যাচাইয়ের নথি"
+
+msgid "Company verification queues arrive in Phase 2."
+msgstr "কোম্পানি যাচাইয়ের তালিকা ধাপ ২-এ আসবে।"
+
+msgid "Demo account not found. Run: python manage.py seed_demo"
+msgstr "ডেমো অ্যাকাউন্ট পাওয়া যায়নি। চালান: python manage.py seed_demo"
+
+msgid "Demo accounts have no password."
+msgstr "ডেমো অ্যাকাউন্টের কোনো পাসওয়ার্ড নেই।"
+
+msgid "Demo mode"
+msgstr "ডেমো মোড"
+
+msgid "Email not verified"
+msgstr "ইমেইল যাচাই হয়নি"
+
+msgid "Email verified"
+msgstr "ইমেইল যাচাই হয়েছে"
+
+msgid "Enter a Bangladesh mobile number, for example 01712345678."
+msgstr "বাংলাদেশের একটি মোবাইল নম্বর দিন, যেমন 01712345678।"
+
+msgid "Enter your account email. If it is registered, we send a link to set a new password."
+msgstr "আপনার অ্যাকাউন্টের ইমেইল দিন। নিবন্ধিত হলে নতুন পাসওয়ার্ড সেট করার লিংক পাঠানো হবে।"
+
+msgid "Hello"
+msgstr "হ্যালো"
+
+msgid "If you did not ask for this, you can ignore this email."
+msgstr "আপনি এটি না চাইলে এই ইমেইলটি উপেক্ষা করতে পারেন।"
+
+msgid "It expires in %(minutes)s minutes."
+msgstr "এটি %(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।"
+
+msgid "Joined"
+msgstr "যোগদান"
+
+msgid "MAKRON verification code: %(code)s. It expires in %(minutes)s minutes."
+msgstr "MAKRON যাচাই কোড: %(code)s। এটি %(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।"
+
+msgid "New to MAKRON?"
+msgstr "MAKRON-এ নতুন?"
+
+msgid "Next you add your company details and verification documents. An administrator reviews them before your company is marked verified."
+msgstr "এরপর আপনি কোম্পানির তথ্য ও যাচাইয়ের নথি যোগ করবেন। আপনার কোম্পানিকে যাচাইকৃত চিহ্নিত করার আগে একজন প্রশাসক সেগুলো পর্যালোচনা করবেন।"
+
+msgid "No accounts yet"
+msgstr "এখনো কোনো অ্যাকাউন্ট নেই"
+
+msgid "Not your workspace"
+msgstr "এটি আপনার ওয়ার্কস্পেস নয়"
+
+msgid "Padma Metal & Engineering SME"
+msgstr "Padma Metal & Engineering SME"
+
+msgid "Phase %(phase)s"
+msgstr "ধাপ %(phase)s"
+
+msgid "Phone number verified"
+msgstr "ফোন নম্বর যাচাই হয়েছে"
+
+msgid "Phone verification by SMS is not available yet."
+msgstr "এসএমএসের মাধ্যমে ফোন যাচাই এখনো চালু হয়নি।"
+
+msgid "Please wait %(seconds)s seconds before asking for a new code."
+msgstr "নতুন কোড চাওয়ার আগে %(seconds)s সেকেন্ড অপেক্ষা করুন।"
+
+msgid "Proposals"
+msgstr "প্রস্তাব"
+
+msgid "Recent sign-ups"
+msgstr "সাম্প্রতিক নিবন্ধন"
+
+msgid "Reset your MAKRON password"
+msgstr "আপনার MAKRON পাসওয়ার্ড রিসেট করুন"
+
+msgid "Sample accounts for trying MAKRON. Do not enter real data."
+msgstr "MAKRON চেষ্টা করে দেখার নমুনা অ্যাকাউন্ট। আসল তথ্য দেবেন না।"
+
+msgid "Send a code by SMS"
+msgstr "এসএমএসে কোড পাঠান"
+
+msgid "Send a new code"
+msgstr "নতুন কোড পাঠান"
+
+msgid "Settings saved"
+msgstr "সেটিংস সংরক্ষিত হয়েছে"
+
+msgid "Someone asked to reset the password of your MAKRON account. Open this link to set a new password:"
+msgstr "কেউ আপনার MAKRON অ্যাকাউন্টের পাসওয়ার্ড রিসেট করতে চেয়েছে। নতুন পাসওয়ার্ড সেট করতে এই লিংকটি খুলুন:"
+
+msgid "The link works for one day."
+msgstr "লিংকটি এক দিন কাজ করবে।"
+
+msgid "This code has expired. Ask for a new one."
+msgstr "এই কোডের মেয়াদ শেষ। নতুন একটি কোড চান।"
+
+msgid "This page belongs to another role."
+msgstr "এই পেজটি অন্য ভূমিকার জন্য।"
+
+msgid "Too many failed attempts. Try again in 15 minutes."
+msgstr "অনেকবার ভুল চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।"
+
+msgid "Too many wrong codes. Ask for a new one."
+msgstr "অনেকবার ভুল কোড দেওয়া হয়েছে। নতুন একটি কোড চান।"
+
+msgid "Verify now"
+msgstr "এখন যাচাই করুন"
+
+msgid "Verify your contact details"
+msgstr "আপনার যোগাযোগের তথ্য যাচাই করুন"
+
+msgid "We send a 6-digit code. It expires in 10 minutes."
+msgstr "আমরা ৬ সংখ্যার একটি কোড পাঠাই। এটি ১০ মিনিটে মেয়াদোত্তীর্ণ হয়।"
+
+msgid "We sent a new code to %(target)s."
+msgstr "%(target)s-এ নতুন কোড পাঠানো হয়েছে।"
+
+msgid "Welcome, %(name)s"
+msgstr "স্বাগতম, %(name)s"
+
+msgid "Your MAKRON verification code is:"
+msgstr "আপনার MAKRON যাচাই কোড:"
+
+msgid "Your MAKRON verification code: %(code)s"
+msgstr "আপনার MAKRON যাচাই কোড: %(code)s"

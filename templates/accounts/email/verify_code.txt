@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello" %} {{ user.name }},
+
+{% translate "Your MAKRON verification code is:" %}
+
+    {{ code }}
+
+{% blocktranslate with minutes=minutes %}It expires in {{ minutes }} minutes.{% endblocktranslate %} {% translate "If you did not ask for this, you can ignore this email." %}
+
+{{ site_name }}
+{% endautoescape %}

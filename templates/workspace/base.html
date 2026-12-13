@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ item.label }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="shell">
+  <nav class="side" aria-label="{% translate 'Dashboard' %}">
+    <div class="side-main">
+      {% for i in workspace.nav %}{% url 'workspace:'|add:space i.section as href %}
+      <a href="{{ href }}"{% if i.section == item.section %} class="on" aria-current="page"{% endif %}>{{ i.label }}</a>
+      {% endfor %}
+    </div>
+    {% if workspace.more %}
+    <details class="side-more"{% if item in workspace.more %} open{% endif %}>
+      <summary>{% translate "More tools" %}</summary>
+      <div>
+        {% for i in workspace.more %}{% url 'workspace:'|add:space i.section as href %}
+        <a href="{{ href }}"{% if i.section == item.section %} class="on" aria-current="page"{% endif %}>{{ i.label }}</a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </nav>
+  <div class="content">
+    <small>{{ user.name }} · {{ user.get_role_display }}</small>
+    <h1>{% block heading %}{{ item.label }}{% endblock %}</h1>
+    {% block workspace %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

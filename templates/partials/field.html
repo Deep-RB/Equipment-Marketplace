@@ -1,0 +1,7 @@
+{# One form field in the prototype's style: label above, errors below. Use: include with field=form.x wide=True #}
+<label class="{% if wide %}wide{% endif %}{% if field.errors %} has-error{% endif %}" for="{{ field.id_for_label }}">
+  <span>{{ field.label }}{% if field.field.required %} <em aria-hidden="true">*</em>{% endif %}</span>
+  {{ field }}
+  {% if field.help_text %}<small class="muted" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+  {% for error in field.errors %}<small class="err">{{ error }}</small>{% endfor %}
+</label>

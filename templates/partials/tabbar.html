@@ -1,8 +1,4 @@
 {% load i18n %}
-{% url 'core:home' as home_url %}{% url 'core:explore' as explore_url %}{% url 'core:how' as how_url %}{% url 'core:login' as login_url %}
 <nav class="tabbar" aria-label="{% translate 'Menu' %}">
-  <a href="{{ home_url }}"{% if request.path == home_url %} class="on" aria-current="page"{% endif %}><b aria-hidden="true">⌂</b>{% translate "Home" %}</a>
-  <a href="{{ explore_url }}"{% if request.path == explore_url %} class="on" aria-current="page"{% endif %}><b aria-hidden="true">⌕</b>{% translate "Explore" %}</a>
-  <a href="{{ how_url }}"{% if request.path == how_url %} class="on" aria-current="page"{% endif %}><b aria-hidden="true">✦</b>{% translate "How It Works" %}</a>
-  <a href="{{ login_url }}"{% if request.path == login_url %} class="on" aria-current="page"{% endif %}><b aria-hidden="true">◉</b>{% translate "Login" %}</a>
+  {% for t in tabbar %}<a href="{{ t.url }}"{% if t.on %} class="on" aria-current="page"{% endif %}><b aria-hidden="true">{{ t.icon }}</b>{{ t.label }}</a>{% endfor %}
 </nav>

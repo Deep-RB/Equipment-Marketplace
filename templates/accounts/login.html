@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Login" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad stack">
+    <h1>{% translate "Login" %}</h1>
+    {% if blocked %}<div class="banner form-error" role="alert"><p>{{ blocked }}</p></div>{% endif %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {% include "partials/form_errors.html" %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="fields one">
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.password %}
+      </div>
+      <div class="row between">
+        <button type="submit" class="btn">{% translate "Login" %}</button>
+        <a href="{% url 'accounts:password_reset' %}">{% translate "Forgot Password" %}</a>
+      </div>
+    </form>
+    <p class="muted">{% translate "New to MAKRON?" %} <a href="{% url 'accounts:register' %}">{% translate "Create account" %}</a></p>
+
+    {% if demo_accounts %}
+    <div class="stack quick">
+      <b>{% translate "One-tap demo access" %}</b>
+      {% for role, label, who in demo_accounts %}
+      <form method="post" action="{% url 'accounts:demo_login' %}">
+        {% csrf_token %}<input type="hidden" name="role" value="{{ role }}">
+        <button type="submit" class="btn ghost demo-login"><b>{{ label }}</b><small>{{ who }}</small></button>
+      </form>
+      {% endfor %}
+      <p class="muted note">{% translate "Demo accounts need no real authentication. Do not enter real passwords or documents." %}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

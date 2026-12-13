@@ -14,3 +14,58 @@ Skip to content|মূল বিষয়ে যান
 Reach us|যোগাযোগ
 Email us and we will get back to you.|আমাদের ইমেইল করুন, আমরা আপনার সাথে যোগাযোগ করব।
 This page is being built. It arrives in Phase %(phase)s.|এই পেজটি তৈরি হচ্ছে। এটি ধাপ %(phase)s-এ আসবে।
+
+# Phase 1: accounts, verification, workspaces
+Account checklist|অ্যাকাউন্ট চেকলিস্ট
+Account created. We sent a code to %(email)s.|অ্যাকাউন্ট তৈরি হয়েছে। %(email)s ঠিকানায় একটি কোড পাঠানো হয়েছে।
+Add a phone number first.|আগে একটি ফোন নম্বর যোগ করুন।
+Administrators|প্রশাসকগণ
+Already have an account?|আগে থেকেই অ্যাকাউন্ট আছে?
+Already verified.|ইতিমধ্যে যাচাই করা হয়েছে।
+Bengal Precision Works|Bengal Precision Works
+Change password|পাসওয়ার্ড পরিবর্তন করুন
+Changing your phone number means verifying it again.|ফোন নম্বর পরিবর্তন করলে আবার যাচাই করতে হবে।
+Check your email|আপনার ইমেইল দেখুন
+Company details and verification documents|কোম্পানির তথ্য ও যাচাইয়ের নথি
+Company verification queues arrive in Phase 2.|কোম্পানি যাচাইয়ের তালিকা ধাপ ২-এ আসবে।
+Demo account not found. Run: python manage.py seed_demo|ডেমো অ্যাকাউন্ট পাওয়া যায়নি। চালান: python manage.py seed_demo
+Demo accounts have no password.|ডেমো অ্যাকাউন্টের কোনো পাসওয়ার্ড নেই।
+Demo mode|ডেমো মোড
+Email not verified|ইমেইল যাচাই হয়নি
+Email verified|ইমেইল যাচাই হয়েছে
+Enter a Bangladesh mobile number, for example 01712345678.|বাংলাদেশের একটি মোবাইল নম্বর দিন, যেমন 01712345678।
+Enter your account email. If it is registered, we send a link to set a new password.|আপনার অ্যাকাউন্টের ইমেইল দিন। নিবন্ধিত হলে নতুন পাসওয়ার্ড সেট করার লিংক পাঠানো হবে।
+Hello|হ্যালো
+If you did not ask for this, you can ignore this email.|আপনি এটি না চাইলে এই ইমেইলটি উপেক্ষা করতে পারেন।
+It expires in %(minutes)s minutes.|এটি %(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।
+Joined|যোগদান
+MAKRON verification code: %(code)s. It expires in %(minutes)s minutes.|MAKRON যাচাই কোড: %(code)s। এটি %(minutes)s মিনিটে মেয়াদোত্তীর্ণ হবে।
+New to MAKRON?|MAKRON-এ নতুন?
+Next you add your company details and verification documents. An administrator reviews them before your company is marked verified.|এরপর আপনি কোম্পানির তথ্য ও যাচাইয়ের নথি যোগ করবেন। আপনার কোম্পানিকে যাচাইকৃত চিহ্নিত করার আগে একজন প্রশাসক সেগুলো পর্যালোচনা করবেন।
+No accounts yet|এখনো কোনো অ্যাকাউন্ট নেই
+Not your workspace|এটি আপনার ওয়ার্কস্পেস নয়
+Padma Metal & Engineering SME|Padma Metal & Engineering SME
+Phase %(phase)s|ধাপ %(phase)s
+Phone number verified|ফোন নম্বর যাচাই হয়েছে
+Phone verification by SMS is not available yet.|এসএমএসের মাধ্যমে ফোন যাচাই এখনো চালু হয়নি।
+Please wait %(seconds)s seconds before asking for a new code.|নতুন কোড চাওয়ার আগে %(seconds)s সেকেন্ড অপেক্ষা করুন।
+Proposals|প্রস্তাব
+Recent sign-ups|সাম্প্রতিক নিবন্ধন
+Reset your MAKRON password|আপনার MAKRON পাসওয়ার্ড রিসেট করুন
+Sample accounts for trying MAKRON. Do not enter real data.|MAKRON চেষ্টা করে দেখার নমুনা অ্যাকাউন্ট। আসল তথ্য দেবেন না।
+Send a code by SMS|এসএমএসে কোড পাঠান
+Send a new code|নতুন কোড পাঠান
+Settings saved|সেটিংস সংরক্ষিত হয়েছে
+Someone asked to reset the password of your MAKRON account. Open this link to set a new password:|কেউ আপনার MAKRON অ্যাকাউন্টের পাসওয়ার্ড রিসেট করতে চেয়েছে। নতুন পাসওয়ার্ড সেট করতে এই লিংকটি খুলুন:
+The link works for one day.|লিংকটি এক দিন কাজ করবে।
+This code has expired. Ask for a new one.|এই কোডের মেয়াদ শেষ। নতুন একটি কোড চান।
+This page belongs to another role.|এই পেজটি অন্য ভূমিকার জন্য।
+Too many failed attempts. Try again in 15 minutes.|অনেকবার ভুল চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।
+Too many wrong codes. Ask for a new one.|অনেকবার ভুল কোড দেওয়া হয়েছে। নতুন একটি কোড চান।
+Verify now|এখন যাচাই করুন
+Verify your contact details|আপনার যোগাযোগের তথ্য যাচাই করুন
+We send a 6-digit code. It expires in 10 minutes.|আমরা ৬ সংখ্যার একটি কোড পাঠাই। এটি ১০ মিনিটে মেয়াদোত্তীর্ণ হয়।
+We sent a new code to %(target)s.|%(target)s-এ নতুন কোড পাঠানো হয়েছে।
+Welcome, %(name)s|স্বাগতম, %(name)s
+Your MAKRON verification code is:|আপনার MAKRON যাচাই কোড:
+Your MAKRON verification code: %(code)s|আপনার MAKRON যাচাই কোড: %(code)s

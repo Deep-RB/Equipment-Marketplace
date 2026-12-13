@@ -1,0 +1,8 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="card pad empty coming">
+  <p>{% blocktranslate with phase=item.phase|num %}This page is being built. It arrives in Phase {{ phase }}.{% endblocktranslate %}</p>
+  <a class="btn ghost" href="{{ user.home_url }}">{% translate "Overview" %}</a>
+</div>
+{% endblock %}

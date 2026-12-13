@@ -6,6 +6,8 @@ from django.urls import include, path
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
+    path("", include("apps.accounts.urls")),
+    path("", include("apps.workspace.urls")),
     path("", include("apps.core.urls")),
 ]
 

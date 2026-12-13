@@ -1,6 +1,11 @@
 {% load i18n %}
 <div class="x-menu" id="site-menu" data-menu inert>
   {% for link in nav_all %}<a href="{{ link.url }}"{% if link.on %} aria-current="page"{% endif %}>{{ link.label }}</a>{% endfor %}
-  <a href="{% url 'core:login' %}">{% translate "Login" %}</a>
-  <a href="{% url 'core:register' %}">{% translate "Get Started" %}</a>
+  {% if user.is_authenticated %}
+    <a href="{{ user.home_url }}">{% translate "Dashboard" %}</a>
+    <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit">{% translate "Logout" %}</button></form>
+  {% else %}
+    <a href="{% url 'accounts:login' %}">{% translate "Login" %}</a>
+    <a href="{% url 'accounts:register' %}">{% translate "Get Started" %}</a>
+  {% endif %}
 </div>

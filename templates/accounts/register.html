@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Create account" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <h1>{% translate "Create account" %}</h1>
+  <form method="post" class="card pad stack" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    <fieldset class="choices">
+      <legend>{% translate "Choose Your Role" %}</legend>
+      <div class="grid two-col">
+        {% for role in roles %}
+        <label class="card pad choice">
+          <input type="radio" name="{{ form.role.html_name }}" value="{{ role.value }}" required
+                 {% if form.role.value == role.value %}checked{% endif %}>
+          <h3>{{ role.label }}</h3>
+          <p>{{ role.help }}</p>
+        </label>
+        {% endfor %}
+      </div>
+      {% for error in form.role.errors %}<small class="err">{{ error }}</small>{% endfor %}
+    </fieldset>
+
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.name %}
+      {% include "partials/field.html" with field=form.phone %}
+      {% include "partials/field.html" with field=form.email wide=True %}
+      {% include "partials/field.html" with field=form.password wide=True %}
+    </div>
+    <p class="muted note">{% translate "Next you add your company details and verification documents. An administrator reviews them before your company is marked verified." %}</p>
+    <div class="row between">
+      <p class="muted">{% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}">{% translate "Login" %}</a></p>
+      <button type="submit" class="btn">{% translate "Create account" %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

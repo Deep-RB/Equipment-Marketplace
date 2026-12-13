@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Not your workspace" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="card pad empty">
+    <h1>{% translate "Not your workspace" %}</h1>
+    <p>{% translate "This page belongs to another role." %}</p>
+    <a class="btn" href="{{ user.home_url }}">{% translate "Go to my workspace" %}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block heading %}{% blocktranslate with name=user.name %}Welcome, {{ name }}{% endblocktranslate %}{% endblock %}
+{% block workspace %}
+<div class="stack">
+{% if user.is_platform_admin %}
+  <div class="stats">
+    <div class="card stat"><b>{{ counts.providers|num }}</b><span>{% translate "Providers" %}</span></div>
+    <div class="card stat"><b>{{ counts.renters|num }}</b><span>{% translate "Renters" %}</span></div>
+    <div class="card stat"><b>{{ counts.admins|num }}</b><span>{% translate "Administrators" %}</span></div>
+    <div class="card stat"><b>{{ counts.unverified|num }}</b><span>{% translate "Email not verified" %}</span></div>
+    <div class="card stat"><b>{{ counts.suspended|num }}</b><span>{% translate "Suspended" %}</span></div>
+  </div>
+  <div class="card pad">
+    <h2>{% translate "Recent sign-ups" %}</h2>
+    {% if recent_users %}
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{% translate "Your name" %}</th><th>{% translate "Email" %}</th><th>{% translate "Role" %}</th><th>{% translate "Email" %} ✓</th><th>{% translate "Joined" %}</th></tr></thead>
+        <tbody>
+          {% for u in recent_users %}
+          <tr>
+            <td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.get_role_display }}</td>
+            <td>{% if u.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</td>
+            <td>{{ u.date_joined|date:"j M Y" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p class="empty">{% translate "No accounts yet" %}</p>{% endif %}
+    <p class="muted note">{% translate "Company verification queues arrive in Phase 2." %}</p>
+  </div>
+{% else %}
+  <div class="card pad">
+    <h2>{% translate "Account checklist" %}</h2>
+    <ul class="checks">
+      <li class="{% if user.email_verified %}ok{% endif %}">
+        {% if user.email_verified %}✓{% else %}○{% endif %} {% translate "Email verified" %}
+        {% if not user.email_verified %} · <a href="{% url 'accounts:verify' %}">{% translate "Verify now" %}</a>{% endif %}
+      </li>
+      <li class="{% if user.phone_verified %}ok{% endif %}">
+        {% if user.phone_verified %}✓{% else %}○{% endif %} {% translate "Phone number verified" %}
+        {% if not user.phone_verified and sms_enabled %} · <a href="{% url 'accounts:verify' %}">{% translate "Verify now" %}</a>{% endif %}
+      </li>
+      <li>○ {% translate "Company details and verification documents" %} <span class="tag">{% blocktranslate with phase=2|num %}Phase {{ phase }}{% endblocktranslate %}</span></li>
+    </ul>
+  </div>
+  <div class="grid">
+    {% if user.is_provider %}
+      <a class="card pad tile" href="{% url 'workspace:owner' 'add-equipment' %}"><h3>{% translate "Add Equipment" %}</h3><p>{% translate "List a machine, set hourly, daily or monthly rent or a profit share, and keep control of your calendar." %}</p></a>
+      <a class="card pad tile" href="{% url 'workspace:owner' 'requests' %}"><h3>{% translate "Rental Requests" %}</h3><p>{% translate "Send a request, agree on price and dates, and clarify details in messages." %}</p></a>
+    {% else %}
+      <a class="card pad tile" href="{% url 'workspace:sme' 'explore' %}"><h3>{% translate "Explore Equipment" %}</h3><p>{% translate "Browse idle industrial machines by industry, location, price and dates." %}</p></a>
+      <a class="card pad tile" href="{% url 'workspace:sme' 'requests' %}"><h3>{% translate "My Requests" %}</h3><p>{% translate "Send a request, agree on price and dates, and clarify details in messages." %}</p></a>
+    {% endif %}
+  </div>
+{% endif %}
+</div>
+{% endblock %}

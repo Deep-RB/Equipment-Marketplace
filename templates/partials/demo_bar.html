@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="demo-bar" role="note">
+  <b>{% translate "Demo mode" %}</b>
+  <span>{% translate "Sample accounts for trying MAKRON. Do not enter real data." %}</span>
+  {% if user.is_authenticated and user.is_demo %}
+  <div class="role-switch compact" role="group" aria-label="{% translate 'Switch demo role' %}">
+    {% for role, label in demo_roles %}
+    <form method="post" action="{% url 'accounts:demo_login' %}">
+      {% csrf_token %}<input type="hidden" name="role" value="{{ role }}">
+      <button type="submit" class="btn sm{% if user.role != role %} ghost{% endif %}"{% if user.role == role %} aria-pressed="true"{% endif %}>{{ label }}</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

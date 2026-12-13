@@ -23,6 +23,12 @@ copy .env.example .env        # then set SECRET_KEY (and DEBUG=1 for local work)
 
 Open http://127.0.0.1:8000.
 
+## Accounts
+
+- **Administrator:** `.\.venv\Scripts\python.exe manage.py createsuperuser` makes a platform administrator (workspace at `/admin/overview/`; Django's own admin is at `/django-admin/`). Administrators change their password in Settings or with `manage.py changepassword`; the "Forgot Password" email is for providers and renters only.
+- **Demo accounts:** `.\.venv\Scripts\python.exe manage.py seed_demo` creates the prototype's demo provider, renter and administrator. With `DEMO_MODE=1` in `.env` the login page shows one-tap buttons and a role switch. They have no password. **Never set `DEMO_MODE=1` on a real site**: `manage.py check` warns if it is on while `DEBUG` is off.
+- **Emails** (verification codes, password reset) print in the server console while `DEBUG=1` and no `EMAIL_HOST` is set. **SMS** codes print in the console with `SMS_BACKEND=console`; with it empty, phone verification is switched off.
+
 ## Tests
 
 ```powershell

@@ -19,8 +19,15 @@
       {% endif %}
     </form>
     <button type="button" class="x-text" data-theme-toggle aria-label="{% translate 'Theme' %}" title="{% translate 'Theme' %}">☾</button>
-    <a class="x-text wide-only" href="{% url 'core:login' %}">{% translate "Login" %}</a>
-    <a class="x-text underline wide-only" href="{% url 'core:contact' %}">{% translate "Get in touch" %}</a>
+    {% if user.is_authenticated %}
+      <a class="x-text" href="{{ user.home_url }}">{% translate "Dashboard" %}</a>
+      <form action="{% url 'accounts:logout' %}" method="post" class="lang-form wide-only">
+        {% csrf_token %}<button type="submit" class="x-text">{% translate "Logout" %}</button>
+      </form>
+    {% else %}
+      <a class="x-text wide-only" href="{% url 'accounts:login' %}">{% translate "Login" %}</a>
+      <a class="x-text underline wide-only" href="{% url 'core:contact' %}">{% translate "Get in touch" %}</a>
+    {% endif %}
     <button type="button" class="x-burger" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="{% translate 'Menu' %}"><i></i><i></i><i></i></button>
   </div>
 </header>

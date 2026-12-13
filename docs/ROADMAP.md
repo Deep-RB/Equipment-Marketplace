@@ -7,8 +7,8 @@ old Flask schema (`git show main:makron/server/db.py`).
 | # | Phase | Status | Branch |
 |---|---|---|---|
 | 0 | Setup & design system | **Done** | `phase-0-setup` |
-| 1 | Accounts & roles | Next | |
-| 2 | Company profile & admin verification | | |
+| 1 | Accounts & roles | **Done** | `phase-1-accounts` |
+| 2 | Company profile & admin verification | Next | |
 | 3 | Equipment (provider) | | |
 | 4 | Public marketplace | | |
 | 5 | Fixed rental workflow | | |
@@ -25,11 +25,27 @@ old Flask schema (`git show main:makron/server/db.py`).
 - Design system: the prototype's `styles.css` copied unchanged as `static/css/makron.css`; Django-only additions in `static/css/site.css`. Light and dark themes (saved in the browser, set before first paint), logos for both themes.
 - Layout: top bar (transparent over the home hero, solid on scroll), full-screen menu, page banners, footer, phone tab bar, flash messages, 404/500 pages.
 - Public pages: Home (scrubbed hero video, typewriter, pills, sections), Industries, How it works, About, Contact.
-- Placeholders that name their phase: Explore (Phase 4), Login and Register (Phase 1).
+- Placeholders that name their phase: Explore (Phase 4); Login and Register were placeholders until Phase 1.
 - English/Bangla: language switch in the top bar (cookie `makron_lang`); `manage.py build_bn` turns `locale/bn.txt` + `bn_extra.txt` into Django's catalog; `manage.py check_bn` lists untranslated text; `num` template filter shows Bangla digits.
 - Tests: 13 (pages, language switch, Bangla catalog complete and up to date).
 
+## Phase 1 — Accounts & roles (done)
+
+- `apps.accounts`: custom `User` (email login, `name`, `phone` stored as 01XXXXXXXXX, `role` provider / renter / admin, `email_verified_at`, `phone_verified_at`, `is_demo`). `createsuperuser` makes a platform administrator.
+- Sign-up (`/register/`, `?role=provider` pre-selects): role cards, name, phone, email, password with Django's validators; signs in and emails a code.
+- Login (`/login/`, safe `?next=`): 5 failed tries per email or 30 per IP in 15 minutes blocks further tries (cache based); a suspended account (`is_active` off) is told so only when the password is right. Logout is POST only.
+- Password reset by email link (one day); not for administrators or demo accounts.
+- Verification (`/account/verify/`): 6-digit codes, 10 minutes, 5 wrong tries, one new code a minute, only a keyed hash stored (`ContactCode`). Email now; phone through `SMS_BACKEND` (`console` for development, a real gateway later). Changing the phone number clears its verification.
+- `apps.workspace`: `/owner/…`, `/sme/…`, `/admin/…` with the prototype's side menus (`menus.py`; unbuilt sections show which phase brings them), `/dashboard/` goes to your own workspace, other roles get a 403 page pointing home. Overview: checklist for providers/renters; account counts and recent sign-ups for administrators. Settings: name, phone, password.
+- Demo: `manage.py seed_demo` + `DEMO_MODE=1` → one-tap buttons on the login page and a role switch in the demo bar. System check `accounts.W001` warns when on with `DEBUG` off.
+- Header shows Dashboard / Logout when signed in; phone tab bar changes per role.
+- Tests: 52.
+
 ## Decisions still open
+
+- **SMS gateway** for phone verification (and later notifications): pick a Bangladesh provider, then add its backend in `apps/accounts/sms.py`. Until then phone numbers are collected but not verified in production.
+- **Email sending** in production: SMTP account (`EMAIL_HOST`, …) needed before launch.
+- **Login limits across processes:** the failed-login counter uses the default in-memory cache; production with several worker processes needs a shared cache (file, database or Redis) — Phase 11.
 
 - **Font:** the prototype loads "Helvetica Now" from a free font site; its licence is unclear, so the Django app does not load it and uses Helvetica / Arial (Noto Sans Bengali / Nirmala UI for Bangla). Add a licensed web font later if wanted.
 - **Machine photos:** some photos in the prototype's `credits.csv` are marked NOT VERIFIED; check before using them in Phase 3/4.

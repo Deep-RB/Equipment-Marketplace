@@ -10,8 +10,6 @@ urlpatterns = [
     path("how-it-works/", views.how, name="how"),
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
-    # Built in later phases (marketplace: Phase 4, accounts: Phase 1).
+    # Built in Phase 4 (marketplace).
     path("explore/", views.coming_soon, {"page": "explore"}, name="explore"),
-    path("login/", views.coming_soon, {"page": "login"}, name="login"),
-    path("register/", views.coming_soon, {"page": "register"}, name="register"),
 ]

@@ -4,6 +4,7 @@ Values that differ between machines (secret key, debug, hosts, database) come fr
 environment or a `.env` file next to manage.py. See `.env.example`.
 """
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -42,7 +43,15 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",
     "apps.core",
+    "apps.accounts",
+    "apps.workspace",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "workspace:home"
+LOGOUT_REDIRECT_URL = "core:home"
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24  # reset links work for one day
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -99,6 +108,10 @@ else:
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    # Fast hashing in the test suite only.
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
@@ -137,3 +150,29 @@ X_FRAME_OPTIONS = "DENY"
 SITE_NAME = "MAKRON"
 SITE_TAGLINE = "Shared Power. Greater Possibilities."
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "support@makron.demo")
+
+# Email: printed to the server console in development unless an SMTP host is set.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST or not DEBUG
+    else "django.core.mail.backends.console.EmailBackend",
+)
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"MAKRON <{CONTACT_EMAIL}>")
+
+# SMS for phone verification: "" = off, "console" = write to the server log (development).
+SMS_BACKEND = os.environ.get("SMS_BACKEND", "console" if DEBUG else "")
+
+# One-tap demo accounts on the login page (manage.py seed_demo creates them). Never on a real site.
+DEMO_MODE = env_bool("DEMO_MODE", False)
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"makron": {"handlers": ["console"], "level": "INFO"}},
+}

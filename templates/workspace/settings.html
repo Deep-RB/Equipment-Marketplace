@@ -1,0 +1,40 @@
+{% extends "workspace/base.html" %}
+{% load i18n %}
+{% block workspace %}
+<div class="stack">
+  <form method="post" class="card pad stack" novalidate>
+    {% csrf_token %}<input type="hidden" name="form" value="profile">
+    <h2>{% translate "Account information" %}</h2>
+    {% include "partials/form_errors.html" with form=profile_form %}
+    <div class="fields two">
+      {% include "partials/field.html" with field=profile_form.name %}
+      {% include "partials/field.html" with field=profile_form.phone %}
+    </div>
+    <dl>
+      <div><dt>{% translate "Email" %}</dt><dd>{{ user.email }} {% if user.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<a href="{% url 'accounts:verify' %}">{% translate "Verify now" %}</a>{% endif %}</dd></div>
+      <div><dt>{% translate "Phone number" %}</dt><dd>{% if user.phone_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</dd></div>
+      <div><dt>{% translate "Role" %}</dt><dd>{{ user.get_role_display }}</dd></div>
+    </dl>
+    <p class="muted note">{% translate "Changing your phone number means verifying it again." %}</p>
+    <div><button type="submit" class="btn">{% translate "Save settings" %}</button></div>
+  </form>
+
+  <div class="card pad stack">
+    <h2>{% translate "Password" %}</h2>
+    {% if user.is_demo %}
+      <p class="muted">{% translate "Demo accounts have no password." %}</p>
+    {% else %}
+    <form method="post" class="stack">
+      {% csrf_token %}<input type="hidden" name="form" value="password">
+      {% include "partials/form_errors.html" with form=password_form %}
+      <div class="fields two">
+        {% include "partials/field.html" with field=password_form.old_password wide=True %}
+        {% include "partials/field.html" with field=password_form.new_password1 %}
+        {% include "partials/field.html" with field=password_form.new_password2 %}
+      </div>
+      <div><button type="submit" class="btn ghost">{% translate "Change password" %}</button></div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

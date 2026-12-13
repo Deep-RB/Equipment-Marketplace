@@ -16,6 +16,7 @@
 .x-links a:hover { opacity: .6; }
 .x-links a[aria-current=page] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .lang-form { display: inline; margin: 0; }
+@media (max-width: 860px) { .lang-form.wide-only { display: none; } }
 .x-menu a[aria-current=page] { color: var(--accent); }
 a.x-scroll { text-decoration: none; }
 
@@ -39,6 +40,33 @@ footer .logo-full { height: auto; max-width: 100%; }
 /* "Coming in a later phase" pages. */
 .coming h1 { margin-bottom: .2em; }
 .coming .row { justify-content: center; }
+
+/* ---------- Forms ---------- */
+.fields.one { grid-template-columns: minmax(0, 1fr); }
+.fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) { .fields.two { grid-template-columns: minmax(0, 1fr); } }
+label em { color: var(--accent); }
+label .err { font-weight: 500; }
+label.has-error input, label.has-error select, label.has-error textarea { border-color: var(--bad); }
+.form-error { border-color: var(--bad); border-left-color: var(--bad); color: var(--bad); }
+.form-error p { margin: 0; }
+fieldset.choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.choices legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.choice { position: relative; }
+.choice input[type=radio] { position: absolute; top: 18px; right: 18px; }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.choice:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.code-row { align-items: flex-end; flex-wrap: nowrap; }
+.code-row label { flex: 1; max-width: 240px; }
+.code-row input { letter-spacing: .3em; font-weight: 700; }
+.verify-box h2 { margin: 0; }
+.verify-box p { margin: 0; }
+.quick form { margin: 0; }
+.quick .demo-login { width: 100%; }
+.x-menu form { margin: 0; }
+.demo-bar form { display: inline; margin: 0; }
+.demo-bar .role-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.checks li { padding: 4px 0; }
 
 /* Bangla: Helvetica has no Bangla glyphs, so put a Bangla font first. */
 html[lang=bn] body,

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Verify your contact details" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap narrow stack">
+  <div>
+    <h1>{% translate "Verify your contact details" %}</h1>
+    <p class="muted">{% translate "We send a 6-digit code. It expires in 10 minutes." %}</p>
+  </div>
+
+  {# Email #}
+  <div class="card pad stack verify-box">
+    <div class="row between">
+      <h2>{% translate "Email" %}</h2>
+      {% if user.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}
+    </div>
+    <p><b>{{ user.email }}</b></p>
+    {% if not user.email_verified %}
+      <form method="post" class="row code-row">
+        {% csrf_token %}<input type="hidden" name="channel" value="email"><input type="hidden" name="action" value="confirm">
+        {% include "partials/field.html" with field=email_form.code %}
+        <button type="submit" class="btn">{% translate "Verify" %}</button>
+      </form>
+      <form method="post">
+        {% csrf_token %}<input type="hidden" name="channel" value="email"><input type="hidden" name="action" value="send">
+        <button type="submit" class="link"{% if email_wait %} data-wait="{{ email_wait }}"{% endif %}>{% translate "Send a new code" %}</button>
+      </form>
+    {% endif %}
+  </div>
+
+  {# Phone #}
+  <div class="card pad stack verify-box">
+    <div class="row between">
+      <h2>{% translate "Phone number" %}</h2>
+      {% if user.phone_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}
+    </div>
+    <p><b>{{ user.phone|default:"—" }}</b></p>
+    {% if not user.phone_verified %}
+      {% if sms_enabled and user.phone %}
+        <form method="post" class="row code-row">
+          {% csrf_token %}<input type="hidden" name="channel" value="phone"><input type="hidden" name="action" value="confirm">
+          {% include "partials/field.html" with field=phone_form.code %}
+          <button type="submit" class="btn">{% translate "Verify" %}</button>
+        </form>
+        <form method="post">
+          {% csrf_token %}<input type="hidden" name="channel" value="phone"><input type="hidden" name="action" value="send">
+          <button type="submit" class="link"{% if phone_wait %} data-wait="{{ phone_wait }}"{% endif %}>{% translate "Send a code by SMS" %}</button>
+        </form>
+      {% elif not sms_enabled %}
+        <p class="muted note">{% translate "Phone verification by SMS is not available yet." %}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="row">
+    <a class="btn{% if not user.email_verified %} ghost{% endif %}" href="{{ user.home_url }}">{% translate "Go to my workspace" %}</a>
+  </div>
+</section>
+{% endblock %}

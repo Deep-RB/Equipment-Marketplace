@@ -26,10 +26,12 @@
   <div class="progress-line" aria-hidden="true"></div>
   {% include "partials/header.html" %}
   {% include "partials/menu.html" %}
+  {% if DEMO_MODE and not is_home %}{% include "partials/demo_bar.html" %}{% endif %}
   {% block banner %}{% if banner %}{% include "partials/banner.html" %}{% endif %}{% endblock %}
   <main id="main">
     {% block content %}{% endblock %}
   </main>
+  {% if DEMO_MODE and is_home %}{% include "partials/demo_bar.html" %}{% endif %}
   {% include "partials/footer.html" %}
   {% include "partials/tabbar.html" %}
   {% include "partials/messages.html" %}

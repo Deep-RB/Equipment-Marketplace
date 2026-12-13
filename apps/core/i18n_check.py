@@ -20,7 +20,7 @@ GETTEXT_NAMES = {"_", "gettext", "gettext_lazy", "pgettext", "ngettext"}
 
 def template_strings(root):
     found = set()
-    for path in Path(root).rglob("*.html"):
+    for path in [*Path(root).rglob("*.html"), *Path(root).rglob("*.txt")]:
         text = path.read_text(encoding="utf-8")
         found.update(m.group(2) for m in TRANS_TAG.finditer(text))
         for m in BLOCK_TAG.finditer(text):

@@ -68,20 +68,20 @@ FAQ = [
 FEATURES = [
     ("dual", _("For machine providers"), _("Turn spare capacity into income"),
      _("List a machine, set hourly, daily or monthly rent or a profit share, and keep control of your calendar."),
-     "core:register", _("List Your Machine")),
+     "accounts:register?role=provider", _("List Your Machine")),
     ("dog", _("For machine renters"), _("Produce without buying the machine"),
      _("Search verified providers, compare terms and pay only the agreed rental charge."),
      "core:explore", _("Explore Machines")),
     ("cnc", _("Provider asset tools"), _("Know what your machine is worth on paper"),
      _("Straight-line depreciation, maintenance history and an optional rental price estimate. "
        "Book value is not market value."),
-     "core:register", _("Get Started")),
+     "accounts:register?role=provider", _("Get Started")),
 ]
 
 # Hero pills: label, the sentence typed when chosen, url name.
 HERO_PILLS = [
     (_("Explore machines"), _("Browse idle industrial machines by industry, location, price and dates."), "core:explore"),
-    (_("List your machine"), _("Own a machine with spare capacity? List it, set your terms and start earning."), "core:register"),
+    (_("List your machine"), _("Own a machine with spare capacity? List it, set your terms and start earning."), "accounts:register?role=provider"),
     (_("See how we operate"), _("Request, negotiate, agree, then pay. Both parties accept the same agreement first."), "core:how"),
 ]
 

@@ -6,7 +6,7 @@ from django.utils import translation
 from apps.core.templatetags.makron import num
 
 PUBLIC = ["core:home", "core:industries", "core:how", "core:about", "core:contact"]
-COMING = {"core:explore": 4, "core:login": 1, "core:register": 1}
+COMING = {"core:explore": 4}
 
 
 class PublicPagesTests(TestCase):
