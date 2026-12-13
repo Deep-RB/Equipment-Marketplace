@@ -1,0 +1,6 @@
+{% load i18n %}{# Save / unsave button for renters. #}
+<form method="post" action="{% url 'machines:save' m.pk %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if m.pk in saved_ids %}<button type="submit" class="btn ghost {{ size|default:'sm' }}" aria-pressed="true">{% translate "★ Saved" %}</button>
+  {% else %}<button type="submit" class="btn ghost {{ size|default:'sm' }}" aria-pressed="false">{% translate "☆ Save" %}</button>{% endif %}
+</form>

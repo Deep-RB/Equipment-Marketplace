@@ -1,0 +1,128 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron static %}
+{% block page_title %}{% if machine %}{{ machine.name }}{% else %}{{ item.label }}{% endif %}{% endblock %}
+{% block heading %}{% if machine %}{% translate "Edit listing" %}: {{ machine.name }}{% else %}{% translate "Add Equipment" %}{% endif %}{% endblock %}
+{% block workspace %}
+{% if no_company %}
+<div class="card pad empty">
+  <p>{% translate "Add your company details first. Every machine is listed under your company." %}</p>
+  <a class="btn" href="{% url 'workspace:owner' 'company-profile' %}">{% translate "Company Profile" %}</a>
+</div>
+{% else %}
+<form method="post" enctype="multipart/form-data" class="stack machine-form" novalidate>
+  {% csrf_token %}
+  {% if machine %}<p><a href="{{ machine.get_absolute_url }}">← {% translate "View listing" %}</a></p>{% endif %}
+  {% if not company.is_verified %}<div class="banner" role="note">{% translate "Your company is not verified yet, so this listing is saved as a hidden draft. It is published after your company is verified." %}</div>{% endif %}
+  {% include "partials/form_errors.html" %}
+  {% if form.errors %}<div class="banner form-error" role="alert"><p>{% translate "Please correct the highlighted fields." %}</p></div>{% endif %}
+
+  <section class="card pad">
+    <h2>{% translate "Basic information" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.name wide=True %}
+      {% include "partials/field.html" with field=form.category %}
+      {% include "partials/field.html" with field=form.location %}
+      {% include "partials/field.html" with field=form.brand %}
+      {% include "partials/field.html" with field=form.model_no %}
+      {% include "partials/field.html" with field=form.year %}
+      {% include "partials/field.html" with field=form.function %}
+      {% include "partials/field.html" with field=form.description wide=True %}
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>{% translate "Technical information" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.capacity %}
+      {% include "partials/field.html" with field=form.capacity_unit %}
+      {% include "partials/field.html" with field=form.capacity_text wide=True %}
+      {% include "partials/field.html" with field=form.condition %}
+      {% include "partials/field.html" with field=form.last_service %}
+      {% include "partials/field.html" with field=form.power %}
+      {% include "partials/field.html" with field=form.operator %}
+      {% include "partials/field.html" with field=form.safety %}
+      {% include "partials/field.html" with field=form.inspection %}
+      {% include "partials/field.html" with field=form.specs wide=True %}
+      {% include "partials/field.html" with field=form.requirements wide=True %}
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>{% translate "Access models" %}</h2>
+    <p class="muted">{% translate "Fixed rental: the renter pays a set price per day. Production partnership: the renter proposes a project and shares revenue or profit with you instead of a fixed fee." %}</p>
+    <div class="fields">
+      {% include "partials/field.html" with field=form.fixed_on wide=True %}
+      <div class="wide fields two" data-show-if="{{ form.fixed_on.id_for_label }}">
+        {% include "partials/field.html" with field=form.rate %}
+        {% include "partials/field.html" with field=form.rate_unit %}
+      </div>
+      {% include "partials/field.html" with field=form.partner_on wide=True %}
+      <div class="wide fields two" data-show-if="{{ form.partner_on.id_for_label }}">
+        {% include "partials/field.html" with field=form.share_model %}
+        {% include "partials/field.html" with field=form.share_pct %}
+      </div>
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>{% translate "Commercial information" %}</h2>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.min_days %}
+      {% include "partials/field.html" with field=form.max_days %}
+      {% include "partials/field.html" with field=form.availability %}
+      {% include "partials/field.html" with field=form.mode %}
+    </div>
+  </section>
+
+  <section class="card pad stack">
+    <h2>{% translate "Images" %}</h2>
+    {% if form.remove_photos and form.remove_photos.field.choices %}
+    <div>
+      <p class="muted">{% translate "Current photos. Tick a photo to remove it." %}</p>
+      <div class="thumbs photo-list">{% for choice in form.remove_photos %}<label class="photo-remove">{{ choice.tag }}<img src="{{ choice.choice_label }}" alt=""><span>{% translate "Remove" %}</span></label>{% endfor %}</div>
+    </div>
+    {% endif %}
+    <div class="fields">{% include "partials/field.html" with field=form.new_photos wide=True %}</div>
+    <fieldset class="stock-photos">
+      <legend>{% translate "No photo of your own? Choose a photo of a similar machine" %}</legend>
+      <p class="muted note">{% translate "Used only while the listing has no photos of its own. The photo credit is shown under it." %}</p>
+      <div class="gallery" role="radiogroup">
+        {% with chosen=form.stock_photo.value|default:"" %}
+        <label class="pick{% if not chosen %} on{% endif %}"><input type="radio" name="{{ form.stock_photo.html_name }}" value=""{% if not chosen %} checked{% endif %}><span class="thumb big art">—</span><small>{% translate "No bundled photo" %}</small></label>
+        {% for key, label, url in stock %}
+        <label class="pick{% if chosen == key %} on{% endif %}"><input type="radio" name="{{ form.stock_photo.html_name }}" value="{{ key }}"{% if chosen == key %} checked{% endif %}><img class="thumb big" src="{{ url }}" alt="" loading="lazy"><small>{{ label }}</small></label>
+        {% endfor %}
+        {% endwith %}
+      </div>
+      {% for error in form.stock_photo.errors %}<small class="err">{{ error }}</small>{% endfor %}
+    </fieldset>
+  </section>
+
+  <details class="more">
+    <summary>{% translate "Asset details for depreciation (optional)" %}</summary>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.purchase_date %}
+      {% include "partials/field.html" with field=form.price %}
+      {% include "partials/field.html" with field=form.salvage %}
+      {% include "partials/field.html" with field=form.life_years %}
+    </div>
+  </details>
+  <details class="more">
+    <summary>{% translate "Agreement terms (optional, standard terms are used if left blank)" %}</summary>
+    <div class="fields two">
+      {% include "partials/field.html" with field=form.t_operator %}
+      {% include "partials/field.html" with field=form.t_transport %}
+      {% include "partials/field.html" with field=form.t_maintenance %}
+      {% include "partials/field.html" with field=form.t_damage %}
+      {% include "partials/field.html" with field=form.t_return %}
+    </div>
+  </details>
+
+  <div class="row">
+    <button type="submit" class="btn">{% if machine %}{% translate "Save changes" %}{% else %}{% translate "Add Equipment" %}{% endif %}</button>
+    <a class="btn ghost" href="{% url 'workspace:owner' 'equipment' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endif %}
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,22 @@
+{% load i18n makron %}
+<div class="stack results">
+  <div class="row between results-head">
+    <p class="muted" aria-live="polite">{% with n=page.paginator.count %}{{ n|num }} {% if n == 1 %}{% translate "machine" %}{% else %}{% translate "machines" %}{% endif %}{% endwith %}</p>
+    <label class="sort"><span>{{ form.sort.label }}</span>{{ form.sort }}</label>
+  </div>
+  {% if page.object_list %}
+  <div class="grid">{% for m in page %}{% include "machines/_card.html" %}{% endfor %}</div>
+  {% else %}
+  <div class="card pad empty">
+    <p>{% translate "No machines match your search" %}</p>
+    {% if form.active %}<a class="btn ghost" href="{{ request.path }}">{% translate "Clear filters" %}</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if page.has_other_pages %}
+  <nav class="pager row" aria-label="{% translate 'Pages' %}">
+    {% if page.has_previous %}<a class="btn ghost sm" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">‹ {% translate "Previous" %}</a>{% endif %}
+    <span class="muted">{% blocktranslate with n=page.number|num total=page.paginator.num_pages|num %}Page {{ n }} of {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="btn ghost sm" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}">{% translate "Next" %} ›</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>

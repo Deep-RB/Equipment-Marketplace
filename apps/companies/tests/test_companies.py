@@ -395,7 +395,7 @@ class SeedTests(TestCase):
 
         call_command("seed_demo", stdout=StringIO())
         call_command("seed_demo", stdout=StringIO())  # running twice is safe
-        self.assertEqual(Company.objects.count(), 8)
+        self.assertEqual(Company.objects.count(), 10)
         self.assertEqual(Company.objects.filter(status=Company.Status.PENDING).count(), 2)
         bengal = Company.objects.get(user__email="bengal@makron.demo")
         self.assertTrue(bengal.is_verified)

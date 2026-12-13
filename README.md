@@ -40,9 +40,12 @@ Administrators manage everything from MAKRON's own panel at `/admin/` (not Djang
 | Users | Add accounts (the person gets an emailed link to choose a password; administrators never see passwords), edit name, email, phone, role and verification, suspend, restore or delete. You cannot change your own role, suspend yourself, or remove the last active administrator. |
 | Industries & categories | The industries companies choose from and their machine categories, with icons, order and Bangla names. An industry in use cannot be deleted, only hidden. |
 | Site content | Home page buttons, sections, "How it works" steps, "Why MAKRON" reasons, FAQ and page banners, each in English and Bangla (Bangla pages fall back to English when empty). |
-| Platform settings | Support email and phone, office address and hours, home page sentence, footer text, social links. |
+| Machine Listings | Every machine listing with a status filter. Open one to approve it, reject it with a note, or withdraw an approval; the provider gets an email. |
+| Platform settings | Support email and phone, office address and hours, home page sentence, footer text, social links, and whether new machine listings need approval. |
 
 Django's built-in admin is off. A developer can turn it on at `/django-admin/` with `DJANGO_ADMIN=1` in `.env`.
+
+**Machine photos** uploaded by providers are public files under `MEDIA_ROOT` (default `media/`, never committed); bundled photos are in `static/img/equipment/` with their Wikimedia Commons credits in `apps/machines/photos.py`.
 
 **Company documents** are stored in `PRIVATE_MEDIA_ROOT` (default `private/`, never committed), never under `/media/`. They are served through a permission check to the company and administrators only. Back this folder up with the database.
 
@@ -77,11 +80,13 @@ apps/accounts/     users, sign-up, login, verification codes, demo accounts
 apps/companies/    company profiles, documents, verification workflow and review pages
 apps/catalog/      industries and machine categories
 apps/content/      editable site content and platform settings
+apps/machines/     machine listings, photos, calendar and maintenance, search, marketplace and listing review
 apps/panel/        the admin panel's add / edit / delete pages
 apps/workspace/    /owner/, /sme/ and /admin/ workspaces and their menus
 templates/         base.html, partials/ (header, menu, footer, banner…), core/ pages
 static/css/        makron.css = the prototype's design system; site.css = additions for Django
-static/js/         makron.js: theme switch, menu, scroll effects, home hero; workspace.js: tables, searchable selects
+static/js/         makron.js: theme switch, menu, scroll effects, home hero; workspace.js: tables, searchable selects; machine.js: filters, gallery, calendar
+static/img/equipment  bundled machine photos (Wikimedia Commons, credited on each page)
 static/img, media  logos, icons, hero video and section photos from the prototype
 locale/            bn.txt, bn_extra.txt and the built Bangla catalog
 ```

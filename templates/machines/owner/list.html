@@ -1,0 +1,67 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron static %}
+{% block workspace %}
+<div class="stack">
+  {% if not company %}
+  <div class="banner verify" role="note"><b>{% translate "Add your company details first" %}</b>
+    <p>{% translate "Every machine is listed under your company." %}</p>
+    <a class="btn sm" href="{% url 'workspace:owner' 'company-profile' %}">{% translate "Company Profile" %}</a></div>
+  {% elif not company.is_verified %}
+  <div class="banner verify" role="note"><b>{% translate "Your company is not verified yet" %}</b>
+    <p>{% translate "Listings can be saved but are published only after your company is verified." %}</p>
+    <a class="btn sm" href="{% url 'workspace:owner' 'company-profile' %}">{% translate "Go to verification" %}</a></div>
+  {% endif %}
+  <div class="row between">
+    <p class="muted">{{ machines|length|num }} {% translate "machines" %}</p>
+    {% if company %}<a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">+ {% translate "Add Equipment" %}</a>{% endif %}
+  </div>
+  {% if machines %}
+  <div class="card pad">
+    <table class="dt-client" id="my-equipment">
+      <thead><tr>
+        <th data-orderable="false"><span class="sr-only">{% translate "Photo" %}</span></th>
+        <th>{% translate "Machine" %}</th>
+        <th>{% translate "Availability" %}</th><th>{% translate "Daily price" %}</th><th>{% translate "Partnership" %}</th>
+        <th>{% translate "Listing" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+      </tr></thead>
+      <tbody>
+      {% for m in machines %}{% with state=m.listing_state %}
+      <tr>
+        <td>{% include "machines/_thumb.html" with machine=m %}</td>
+        <td><a href="{{ m.get_absolute_url }}"><b>{{ m.name }}</b></a><br><small class="muted">{{ m.category.label }} · {{ m.brand }} {{ m.model_no }}<br>{{ m.place }}</small></td>
+        <td data-order="{{ m.availability }}">
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="availability"><input type="hidden" name="machine" value="{{ m.pk }}">
+            <select name="availability" data-autosubmit aria-label="{% blocktranslate with name=m.name %}Change availability: {{ name }}{% endblocktranslate %}">
+              {% for value, label in availability_choices %}<option value="{{ value }}"{% if value == m.availability %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <noscript><button type="submit" class="btn ghost sm">{% translate "Save" %}</button></noscript>
+          </form>
+        </td>
+        <td data-order="{{ m.day_price|default:0 }}">{% if m.day_price %}{{ m.day_price|money }}{% else %}<small class="muted">{% translate "Not offered" %}</small>{% endif %}</td>
+        <td>{% if m.partner_on %}{{ m.get_share_model_display }}<br><small>{{ m.share_display|num }}% {% translate "owner share" %}</small>{% else %}<small class="muted">{% translate "Not offered" %}</small>{% endif %}</td>
+        <td><span class="badge {{ state.1 }}">{{ state.0 }}</span>
+          {% if m.status == "approved" and m.company.is_verified %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="machine" value="{{ m.pk }}">
+            {% if m.is_published %}<button type="submit" name="action" value="hide" class="link tight">{% translate "Hide" %}</button>
+            {% else %}<button type="submit" name="action" value="publish" class="link tight">{% translate "Publish" %}</button>{% endif %}
+          </form>
+          {% endif %}
+          {% if m.status == "rejected" and m.review_note %}<br><small class="muted">{{ m.review_note|truncatechars:80 }}</small>{% endif %}
+        </td>
+        <td><div class="row-actions">
+          <a class="btn ghost sm" href="{% url 'machines:edit' m.pk %}">{% translate "Edit" %}</a>
+          <a class="btn ghost sm" href="{% url 'machines:calendar' m.pk %}">{% translate "Calendar & maintenance" %}</a>
+          <form method="post">{% csrf_token %}<input type="hidden" name="machine" value="{{ m.pk }}">
+            <button type="submit" name="action" value="remove" class="btn ghost sm danger-text" data-confirm="{% translate 'Remove this listing? It leaves My Equipment and the marketplace.' %}">{% translate "Remove" %}</button></form>
+        </div></td>
+      </tr>
+      {% endwith %}{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif company %}
+  <div class="card pad empty"><p>{% translate "You have not listed a machine yet" %}</p><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

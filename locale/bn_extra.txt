@@ -171,7 +171,6 @@ Home sections|হোম পেজের অংশ
 Icon|আইকন
 If you did not expect this, you can ignore this email.|আপনি এটি আশা না করে থাকলে এই ইমেইলটি উপেক্ষা করতে পারেন।
 Industries & categories|শিল্পখাত ও শ্রেণি
-Industries group the machine categories. Companies choose an industry; machines get a category from Phase 3. An industry that companies use cannot be deleted, but it can be hidden.|শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয়; ধাপ ৩ থেকে মেশিনের শ্রেণি দেওয়া হবে। কোম্পানি ব্যবহার করছে এমন শিল্পখাত মোছা যায় না, তবে লুকানো যায়।
 JPG, PNG or WebP. Replaces the picture chosen above.|JPG, PNG বা WebP। উপরে বেছে নেওয়া ছবির জায়গায় বসবে।
 Last page|শেষ পাতা
 Last sign-in|শেষ সাইন ইন
@@ -308,3 +307,130 @@ Your verification request is already with the administrator.|আপনার য
 _MENU_ per page|প্রতি পাতায় _MENU_ টি
 _START_–_END_ of _TOTAL_|_TOTAL_ টির মধ্যে _START_–_END_
 shared with the company|কোম্পানিকে জানানো হবে
+
+# Phases 3 and 4: equipment listings and the marketplace
+A listing can have at most 6 photos.|একটি তালিকায় সর্বোচ্চ ৬টি ছবি দেওয়া যায়।
+About per day|দিনপ্রতি আনুমানিক
+Add your company details first|আগে আপনার কোম্পানির তথ্য দিন
+Add your company details first. Every machine is listed under your company.|আগে আপনার কোম্পানির তথ্য দিন। প্রতিটি মেশিন আপনার কোম্পানির নামে তালিকাভুক্ত হয়।
+All industries|সব শিল্পখাত
+All listings|সব তালিকা
+All machine listings|সব মেশিন তালিকা
+All machine types|সব ধরনের মেশিন
+All records|সব রেকর্ড
+Any|যেকোনো
+Approve listing|তালিকা অনুমোদন করুন
+As per each rental request|প্রতিটি ভাড়ার অনুরোধ অনুযায়ী
+Availability updated. The marketplace shows the change.|প্রাপ্যতা হালনাগাদ হয়েছে। মার্কেটপ্লেসে পরিবর্তন দেখা যাচ্ছে।
+Blocked dates are shown as unavailable to renters and leave this machine out of searches for those dates.|ব্লক করা তারিখ ভাড়াটিয়ারা অপ্রাপ্য হিসেবে দেখেন, এবং সেই তারিখের খোঁজে মেশিনটি আসে না।
+Bundled photo|সংযুক্ত ছবি
+Calendar & maintenance|ক্যালেন্ডার ও রক্ষণাবেক্ষণ
+Change availability: %(name)s|প্রাপ্যতা বদলান: %(name)s
+Change in Platform settings|প্ল্যাটফর্ম সেটিংসে বদলান
+Changes saved.|পরিবর্তন সংরক্ষিত হয়েছে।
+Choose the sharing model you accept.|আপনি যে ভাগাভাগির ধরন মানেন তা বেছে নিন।
+Choose today or a later date.|আজ বা পরের কোনো তারিখ বেছে নিন।
+Current photos. Tick a photo to remove it.|বর্তমান ছবি। সরাতে ছবিতে টিক দিন।
+Daily price|দৈনিক দাম
+Dates blocked.|তারিখ ব্লক হয়েছে।
+Decided|সিদ্ধান্ত
+Draft until the company is verified|কোম্পানি যাচাই না হওয়া পর্যন্ত খসড়া
+Each photo must be 5 MB or smaller.|প্রতিটি ছবি ৫ MB বা তার কম হতে হবে।
+Edit the listing to send it for approval again.|আবার অনুমোদনের জন্য পাঠাতে তালিকাটি সম্পাদনা করুন।
+Enable fixed rental, production partnership or both.|নির্দিষ্ট ভাড়া, উৎপাদন অংশীদারিত্ব বা দুটোই চালু করুন।
+End date must be on or after start date.|শেষের তারিখ শুরুর তারিখের দিন বা পরে হতে হবে।
+Enter a number above zero.|শূন্যের বেশি একটি সংখ্যা দিন।
+Enter a year between 1950 and this year.|১৯৫০ থেকে চলতি বছরের মধ্যে একটি সাল দিন।
+Enter the rental price in BDT.|ভাড়ার দাম টাকায় লিখুন।
+Equipment added.|যন্ত্র যোগ হয়েছে।
+Every machine is listed under your company.|প্রতিটি মেশিন আপনার কোম্পানির নামে তালিকাভুক্ত হয়।
+Filters|ফিল্টার
+Give a reason so the provider can correct it.|কারণ লিখুন, যাতে প্রদানকারী ঠিক করে নিতে পারেন।
+In the marketplace|মার্কেটপ্লেসে আছে
+Industries group the machine categories. Companies choose an industry and every machine has a category. An industry or category that is in use cannot be deleted, but it can be hidden.|শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয় এবং প্রতিটি মেশিনের একটি শ্রেণি থাকে। ব্যবহৃত শিল্পখাত বা শ্রেণি মোছা যায় না, তবে লুকানো যায়।
+It is now visible in the marketplace.|এটি এখন মার্কেটপ্লেসে দেখা যাচ্ছে।
+JPG, PNG or WebP, up to 5 MB each, at most 6 photos.|JPG, PNG বা WebP, প্রতিটি সর্বোচ্চ ৫ MB, সর্বোচ্চ ৬টি ছবি।
+Leave empty to use the standard term.|সাধারণ শর্ত রাখতে খালি রাখুন।
+Listed|তালিকাভুক্ত
+Listing approved.|তালিকা অনুমোদিত হয়েছে।
+Listing hidden.|তালিকা লুকানো হয়েছে।
+Listing published.|তালিকা প্রকাশিত হয়েছে।
+Listing rejected.|তালিকা প্রত্যাখ্যাত হয়েছে।
+Listing removed.|তালিকা সরানো হয়েছে।
+Listings can be saved but are published only after your company is verified.|তালিকা সংরক্ষণ করা যাবে, তবে কোম্পানি যাচাইয়ের পরেই প্রকাশ হবে।
+Listings waiting for approval|অনুমোদনের অপেক্ষায় থাকা তালিকা
+Machines available now|এখন পাওয়া যাচ্ছে এমন মেশিন
+Machines from verified factories, available as a fixed rental, a production partnership, or both.|যাচাইকৃত কারখানার মেশিন, নির্দিষ্ট ভাড়ায়, উৎপাদন অংশীদারিত্বে বা দুইভাবেই পাওয়া যায়।
+Machines in the marketplace|মার্কেটপ্লেসে থাকা মেশিন
+Machines you might need|আপনার কাজে লাগতে পারে এমন মেশিন
+Maintenance recorded.|রক্ষণাবেক্ষণ লেখা হয়েছে।
+Marketplace|মার্কেটপ্লেস
+Minimum duration cannot exceed maximum duration.|সর্বনিম্ন মেয়াদ সর্বোচ্চ মেয়াদের বেশি হতে পারে না।
+More from this provider|এই প্রদানকারীর আরও মেশিন
+My machines|আমার মেশিন
+Needed when you give asset details.|সম্পদের তথ্য দিলে এটি লাগবে।
+New listings from verified providers appear in the marketplace at once. You can still reject a listing.|যাচাইকৃত প্রদানকারীর নতুন তালিকা সঙ্গে সঙ্গে মার্কেটপ্লেসে আসে। তবু আপনি কোনো তালিকা প্রত্যাখ্যান করতে পারেন।
+New listings wait for an administrator's approval before they appear in the marketplace.|নতুন তালিকা মার্কেটপ্লেসে আসার আগে প্রশাসকের অনুমোদনের অপেক্ষায় থাকে।
+New machine listings need administrator approval|নতুন মেশিন তালিকায় প্রশাসকের অনুমোদন লাগবে
+Newest listings|নতুন তালিকা
+Next|পরের
+No bundled photo|সংযুক্ত ছবি নয়
+No maintenance recorded yet|এখনো কোনো রক্ষণাবেক্ষণ লেখা হয়নি
+No photo of your own? Choose a photo of a similar machine|নিজের ছবি নেই? একই ধরনের মেশিনের একটি ছবি বেছে নিন
+Not visible in the marketplace.|মার্কেটপ্লেসে দেখা যাচ্ছে না।
+Note to the provider (needed to reject)|প্রদানকারীর জন্য নোট (প্রত্যাখ্যানে লাগবে)
+Only renter accounts can send rental requests.|শুধু ভাড়াটিয়া অ্যাকাউন্ট ভাড়ার অনুরোধ পাঠাতে পারে।
+Only renter accounts can submit proposals.|শুধু ভাড়াটিয়া অ্যাকাউন্ট প্রস্তাব জমা দিতে পারে।
+Owner share must be between 0 and 100%.|মালিকের ভাগ ০ থেকে ১০০%-এর মধ্যে হতে হবে।
+Page %(n)s of %(total)s|পৃষ্ঠা %(n)s / %(total)s
+Pages|পৃষ্ঠা
+Partnership proposals arrive in Phase %(n)s.|অংশীদারিত্বের প্রস্তাব ধাপ %(n)s-এ আসবে।
+Photo %(n)s|ছবি %(n)s
+Previous|আগের
+Provider handles routine maintenance|নিয়মিত রক্ষণাবেক্ষণ প্রদানকারী করবেন
+Provider supplies one trained operator|প্রদানকারী একজন প্রশিক্ষিত অপারেটর দেবেন
+Reject listing|তালিকা প্রত্যাখ্যান করুন
+Remove photos|ছবি সরান
+Remove this listing? It leaves My Equipment and the marketplace.|এই তালিকা সরাবেন? এটি আমার যন্ত্র ও মার্কেটপ্লেস থেকে চলে যাবে।
+Removed|সরানো হয়েছে
+Removed from Saved.|সংরক্ষিত থেকে সরানো হয়েছে।
+Removed.|সরানো হয়েছে।
+Renter arranges and pays transport for off-site use|বাইরে ব্যবহারের পরিবহন ভাড়াটিয়া ব্যবস্থা করবেন ও খরচ দেবেন
+Renter pays for damage caused by misuse|অপব্যবহারে ক্ষতি হলে ভাড়াটিয়া খরচ দেবেন
+Renters see the date and description, not the cost.|ভাড়াটিয়ারা তারিখ ও বিবরণ দেখেন, খরচ দেখেন না।
+Return in the same condition, allowing normal wear|স্বাভাবিক ক্ষয় বাদে একই অবস্থায় ফেরত দিতে হবে
+Review listings|তালিকা পর্যালোচনা করুন
+Saved machines not in the marketplace at the moment: %(n)s|এই মুহূর্তে মার্কেটপ্লেসে নেই এমন সংরক্ষিত মেশিন: %(n)s
+Saved. Find it under Saved Equipment.|সংরক্ষিত হয়েছে। সংরক্ষিত যন্ত্রে পাবেন।
+Select days on the calendar to fill in the dates below.|নিচের তারিখ পূরণ করতে ক্যালেন্ডারে দিন বেছে নিন।
+Sending rental requests arrives in Phase %(n)s.|ভাড়ার অনুরোধ পাঠানো ধাপ %(n)s-এ আসবে।
+Since %(year)s|%(year)s সাল থেকে
+The calendar needs JavaScript.|ক্যালেন্ডারের জন্য জাভাস্ক্রিপ্ট দরকার।
+The listing is hidden. Publish it in My Equipment.|তালিকাটি লুকানো। আমার যন্ত্র থেকে প্রকাশ করুন।
+The newest date becomes the machine's Last Service on its listing. Renters see the date and description, not the cost.|সবচেয়ে নতুন তারিখটি তালিকায় মেশিনের শেষ সার্ভিস হিসেবে দেখায়। ভাড়াটিয়ারা তারিখ ও বিবরণ দেখেন, খরচ দেখেন না।
+The owner has marked this machine as currently unavailable.|মালিক মেশিনটিকে বর্তমানে অপ্রাপ্য হিসেবে চিহ্নিত করেছেন।
+The owner has not opened this machine for production partnerships.|মালিক মেশিনটি উৎপাদন অংশীদারিত্বের জন্য খোলেননি।
+The owner offers this machine only as a production partnership.|মালিক মেশিনটি শুধু উৎপাদন অংশীদারিত্বে দিচ্ছেন।
+The provider gets an email about the decision.|সিদ্ধান্তের বিষয়ে প্রদানকারী একটি ইমেইল পাবেন।
+The salvage value cannot be more than the purchase price.|অবশিষ্ট মূল্য ক্রয়মূল্যের বেশি হতে পারে না।
+These dates already have a booking or block.|এই তারিখগুলোতে আগে থেকেই বুকিং বা ব্লক আছে।
+This date cannot be in the future.|এই তারিখ ভবিষ্যতের হতে পারে না।
+This is still used by companies or machines, so it cannot be deleted. Hide it instead.|এটি এখনো কোম্পানি বা মেশিনে ব্যবহৃত, তাই মোছা যাবে না। এর বদলে লুকিয়ে রাখুন।
+This listing is hidden. Publish it in My Equipment.|এই তালিকাটি লুকানো। আমার যন্ত্র থেকে প্রকাশ করুন।
+This listing was removed by its provider.|প্রদানকারী এই তালিকাটি সরিয়ে নিয়েছেন।
+Today|আজ
+Total cost|মোট খরচ
+Used only while the listing has no photos of its own. The photo credit is shown under it.|তালিকায় নিজের ছবি না থাকা পর্যন্তই এটি দেখায়। ছবির কৃতিত্ব নিচে দেখানো হয়।
+Visible in the marketplace.|মার্কেটপ্লেসে দেখা যাচ্ছে।
+Waiting for approval|অনুমোদনের অপেক্ষায়
+When off, a verified provider's new listing appears in the marketplace at once.|বন্ধ থাকলে যাচাইকৃত প্রদানকারীর নতুন তালিকা সঙ্গে সঙ্গে মার্কেটপ্লেসে আসে।
+Withdraw approval|অনুমোদন প্রত্যাহার করুন
+You have not saved a machine yet|আপনি এখনো কোনো মেশিন সংরক্ষণ করেননি
+Your company is not verified yet|আপনার কোম্পানি এখনো যাচাই হয়নি
+Your company is not verified yet, so this listing is saved as a hidden draft. It is published after your company is verified.|আপনার কোম্পানি এখনো যাচাই হয়নি, তাই তালিকাটি লুকানো খসড়া হিসেবে সংরক্ষিত হবে। কোম্পানি যাচাইয়ের পরে এটি প্রকাশ হবে।
+Your company must be verified before a listing can be published.|তালিকা প্রকাশের আগে আপনার কোম্পানি যাচাই হতে হবে।
+Your listing "%(name)s" was approved.|আপনার তালিকা "%(name)s" অনুমোদিত হয়েছে।
+Your listing "%(name)s" was not approved.|আপনার তালিকা "%(name)s" অনুমোদিত হয়নি।
+Your listing %(name)s: %(status)s|আপনার তালিকা %(name)s: %(status)s
+machine|মেশিন
+machines|মেশিন

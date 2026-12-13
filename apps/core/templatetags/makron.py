@@ -30,3 +30,28 @@ def tr(obj, field):
     from apps.core.i18n import localized
 
     return localized(obj, field)
+
+
+def group_digits(whole):
+    """1234567 -> "12,34,567": Bangladesh groups thousands, then lakhs and crores."""
+    text = str(whole)
+    if len(text) <= 3:
+        return text
+    head, tail = text[:-3], text[-3:]
+    pairs = []
+    while len(head) > 2:
+        pairs.insert(0, head[-2:])
+        head = head[:-2]
+    return ",".join([head, *pairs, tail]) if head else ",".join([*pairs, tail])
+
+
+@register.filter
+def money(paisa):
+    """Amounts are stored in paisa: {{ 450000|money }} -> ৳4,500 (Bangla digits on Bangla pages)."""
+    if paisa is None or paisa == "":
+        return "—"
+    paisa = int(paisa)
+    sign = "-" if paisa < 0 else ""
+    whole, cents = divmod(abs(paisa), 100)
+    text = f"{sign}৳{group_digits(whole)}" + (f".{cents:02d}" if cents else "")
+    return num(text)

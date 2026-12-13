@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load i18n makron static %}
+{% block title %}{{ machine.name }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ machine.description|truncatechars:150 }}{% endblock %}
+{% block head %}{% include "partials/vendor.html" with part="css" %}{% endblock %}
+{% block content %}
+{% get_current_language as LANG %}
+{% with company=machine.company %}
+<section class="wrap machine-wrap">
+  <p class="crumbs"><a href="{% url 'core:explore' %}">← {% translate "Explore Machines" %}</a></p>
+  <div class="row between machine-head">
+    <div>
+      <small>{{ machine.industry.label }} · {{ machine.category.label }}</small>
+      <h1>{{ machine.name }}</h1>
+      <p class="muted">{{ company.name }} · {{ machine.place }}{% if company.division %}, {{ company.get_division_display }}{% endif %}</p>
+      <p class="row">
+        {% if company.is_verified %}<span class="verified">✓ {% translate "Verified company" %}</span>{% endif %}
+        <span class="avail {{ machine.availability_class }}">{{ machine.get_availability_display }}</span>
+        <small class="muted">{{ machine.code }}</small>
+      </p>
+    </div>
+    <div class="row">
+      {% if renter and machine.is_listed %}{% include "machines/_save.html" with m=machine size="md" %}{% endif %}
+      {% if owner %}
+        <a class="btn" href="{% url 'machines:edit' machine.pk %}">{% translate "Edit listing" %}</a>
+        <a class="btn ghost" href="{% url 'machines:calendar' machine.pk %}">{% translate "Calendar & maintenance" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if owner or admin %}{% with state=machine.listing_state %}
+  <div class="banner listing-state" role="note">
+    <p><b>{% translate "Listing" %}:</b> <span class="badge {{ state.1 }}">{{ state.0 }}</span>
+      {% if machine.is_listed %}· {% translate "Visible in the marketplace." %}{% else %}· {% translate "Not visible in the marketplace." %}{% endif %}</p>
+    {% if machine.status == "rejected" and machine.review_note %}<p>{% translate "Note from the administrator" %}: {{ machine.review_note }}</p>{% endif %}
+    {% if owner and not company.is_verified %}<p>{% translate "Listings can be saved but are published only after your company is verified." %} <a href="{% url 'workspace:owner' 'company-profile' %}">{% translate "Go to verification" %}</a></p>{% endif %}
+    {% if owner and machine.status == "approved" and company.is_verified and not machine.is_published %}<p>{% translate "This listing is hidden. Publish it in My Equipment." %} <a href="{% url 'workspace:owner' 'equipment' %}">{% translate "Go to My Equipment" %}</a></p>{% endif %}
+  </div>
+  {% endwith %}{% endif %}
+
+  {% if admin %}
+  <section class="card pad stack admin-card">
+    <h2>{% translate "Administrator" %}</h2>
+    <p>{% translate "Provider" %}: <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a> <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span>
+      · {% translate "Listed" %} {{ machine.created_at|date:"j M Y"|num }}{% if machine.reviewed_at %} · {% translate "Decided" %} {{ machine.reviewed_at|date:"j M Y"|num }}{% endif %}</p>
+    {% if machine.is_removed %}<p class="muted">{% translate "This listing was removed by its provider." %}</p>
+    {% else %}
+    <form method="post" action="{% url 'machines:decide' machine.pk %}" class="stack">{% csrf_token %}
+      <label><span>{% translate "Note to the provider (needed to reject)" %}</span><textarea name="note" rows="2" maxlength="2000"></textarea></label>
+      <div class="row">
+        {% if machine.status != "approved" %}<button type="submit" name="action" value="approve" class="btn">{% translate "Approve listing" %}</button>{% endif %}
+        {% if machine.status != "rejected" %}<button type="submit" name="action" value="reject" class="btn ghost danger-text">{% if machine.status == "approved" %}{% translate "Withdraw approval" %}{% else %}{% translate "Reject listing" %}{% endif %}</button>{% endif %}
+      </div>
+      <p class="muted note">{% translate "The provider gets an email about the decision." %}</p>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <div class="split rev machine-page">
+    <div class="stack">
+      {% with photos=machine.gallery %}
+      <div class="card photo-card" data-gallery>
+        {% if photos %}<img class="photo" src="{{ photos.0.0 }}" alt="{{ machine.name }}" data-gallery-main>
+        {% else %}{% include "machines/_photo.html" %}{% endif %}
+        {% with credit=machine.photo_credit %}{% if credit %}
+        <small class="photo-credit">{% translate "Photo" %}: {{ credit.author }} · {{ credit.licence }} · <a href="{{ credit.page }}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. {% translate "Shows the same type of machine, not necessarily this exact model." %}</small>
+        {% endif %}{% endwith %}
+        {% if photos|length > 1 %}
+        <div class="thumbs">{% for url, alt in photos %}<button type="button" data-gallery-src="{{ url }}" aria-label="{% blocktranslate with n=forloop.counter|num %}Photo {{ n }}{% endblocktranslate %}"><img src="{{ url }}" alt=""></button>{% endfor %}</div>
+        {% endif %}
+      </div>
+      {% endwith %}
+
+      <div class="card pad">
+        <h2>{% translate "Machine Specifications" %}</h2>
+        <p>{{ machine.description|linebreaksbr }}</p>
+        {% if machine.specs %}<p class="muted">{{ machine.specs|linebreaksbr }}</p>{% endif %}
+        <dl>
+          <div><dt>{% translate "Manufacturer" %}</dt><dd>{{ machine.brand }}</dd></div>
+          <div><dt>{% translate "Model" %}</dt><dd>{{ machine.model_no }}</dd></div>
+          <div><dt>{% translate "Manufacturing Year" %}</dt><dd>{% if machine.year %}{{ machine.year|num }}{% else %}—{% endif %}</dd></div>
+          <div><dt>{% translate "Machine Function" %}</dt><dd>{{ machine.function|default:"—" }}</dd></div>
+          <div><dt>{% translate "Production Capacity" %}</dt><dd>{{ machine.capacity_display|num }}</dd></div>
+          <div><dt>{% translate "Location" %}</dt><dd>{{ machine.place }}</dd></div>
+          <div><dt>{% translate "Condition" %}</dt><dd>{{ machine.get_condition_display }}</dd></div>
+          <div><dt>{% translate "Last Service" %}</dt><dd>{% if machine.last_service %}{{ machine.last_service|date:"j M Y"|num }}{% else %}—{% endif %}</dd></div>
+          <div><dt>{% translate "Power Consumption" %}</dt><dd>{{ machine.power|default:"—" }}</dd></div>
+          <div><dt>{% translate "Operator Availability" %}</dt><dd>{{ machine.operator|default:"—" }}</dd></div>
+          <div><dt>{% translate "Safety Certification" %}</dt><dd>{{ machine.safety|default:"—" }}</dd></div>
+          <div><dt>{% translate "Inspection Information" %}</dt><dd>{{ machine.inspection|default:"—" }}</dd></div>
+          <div><dt>{% translate "Operating Requirements" %}</dt><dd>{{ machine.requirements|default:"—" }}</dd></div>
+          <div><dt>{% translate "Rental Duration" %}</dt><dd>{{ machine.min_days|num }}–{{ machine.max_days|num }} {% translate "days" %}</dd></div>
+          <div><dt>{% translate "Usage" %}</dt><dd>{{ machine.get_mode_display }}</dd></div>
+        </dl>
+      </div>
+
+      <div class="card pad">
+        <h2>{% translate "Maintenance History" %}</h2>
+        {% if records %}
+        <div class="scroll"><table>
+          <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Description" %}</th></tr></thead>
+          <tbody>{% for r in records %}<tr><td>{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="empty">{% translate "No maintenance recorded yet" %}</p>{% endif %}
+      </div>
+
+      <div class="card pad">
+        <h2>{% translate "Rental Conditions" %}</h2>
+        <dl>
+          <div><dt>{% translate "Agreement Duration" %}</dt><dd>{% translate machine.agreement_duration %}</dd></div>
+          <div><dt>{% translate "Operator Responsibility" %}</dt><dd>{% translate machine.t_operator %}</dd></div>
+          <div><dt>{% translate "Transportation Responsibility" %}</dt><dd>{% translate machine.t_transport %}</dd></div>
+          <div><dt>{% translate "Maintenance Responsibility" %}</dt><dd>{% translate machine.t_maintenance %}</dd></div>
+          <div><dt>{% translate "Damage Responsibility" %}</dt><dd>{% translate machine.t_damage %}</dd></div>
+          <div><dt>{% translate "Machine Return Responsibility" %}</dt><dd>{% translate machine.t_return %}</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card pad access{% if not machine.fixed_on %} disabled{% endif %}">
+        <h2>{% translate "Fixed Rental" %}</h2>
+        <p class="muted">{% translate "Pay a set price for the days you use the machine." %}</p>
+        {% if machine.fixed_on %}
+        <div class="price big">{{ machine.rate|money }} <small>/ {{ machine.unit_word }}</small></div>
+        <dl>
+          <div><dt>{% translate "Pricing unit" %}</dt><dd>{{ machine.get_rate_unit_display }}</dd></div>
+          <div><dt>{% translate "Minimum duration" %}</dt><dd>{{ machine.min_days|num }} {% if machine.min_days == 1 %}{% translate "day" %}{% else %}{% translate "days" %}{% endif %}</dd></div>
+          {% if machine.rate_unit != "day" %}<div><dt>{% translate "About per day" %}</dt><dd>{{ machine.per_day|money }}</dd></div>{% endif %}
+          <div><dt>{% translate "Usage" %}</dt><dd>{{ machine.get_mode_display }}</dd></div>
+        </dl>
+        {% endif %}
+        <button type="button" class="btn block" disabled>{% translate "Request Fixed Rental" %}</button>
+        <p class="muted note">
+          {% if not machine.fixed_on %}{% translate "The owner offers this machine only as a production partnership." %}
+          {% elif machine.availability == "unavailable" %}{% translate "The owner has marked this machine as currently unavailable." %}
+          {% elif not user.is_authenticated %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in as a renter to continue" %}</a>
+          {% elif not user.is_renter %}{% translate "Only renter accounts can send rental requests." %}
+          {% else %}{% blocktranslate with n=5|num %}Sending rental requests arrives in Phase {{ n }}.{% endblocktranslate %}{% endif %}
+        </p>
+      </div>
+
+      <div class="card pad access{% if not machine.partner_on %} disabled{% endif %}">
+        <h2>{% translate "Production Partnership" %}</h2>
+        <p class="muted">{% translate "No fixed fee: propose a production project and share its revenue or profit with the owner." %}</p>
+        <dl>
+          <div><dt>{% translate "Partnership availability" %}</dt><dd>{% if machine.partner_on %}{% translate "Open to proposals" %}{% else %}{% translate "Not offered" %}{% endif %}</dd></div>
+          {% if machine.partner_on %}
+          <div><dt>{% translate "Sharing model" %}</dt><dd>{{ machine.get_share_model_display }}</dd></div>
+          <div><dt>{% translate "Owner's preferred share" %}</dt><dd>{{ machine.share_display|num }}%</dd></div>
+          {% endif %}
+        </dl>
+        <button type="button" class="btn block" disabled>{% translate "Submit Proposal" %}</button>
+        <p class="muted note">
+          {% if not machine.partner_on %}{% translate "The owner has not opened this machine for production partnerships." %}
+          {% elif machine.availability == "unavailable" %}{% translate "The owner has marked this machine as currently unavailable." %}
+          {% elif not user.is_authenticated %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in as a renter to continue" %}</a>
+          {% elif not user.is_renter %}{% translate "Only renter accounts can submit proposals." %}
+          {% else %}{% blocktranslate with n=6|num %}Partnership proposals arrive in Phase {{ n }}.{% endblocktranslate %}{% endif %}
+        </p>
+      </div>
+
+      <details class="more">
+        <summary>{% translate "Fixed rental or production partnership?" %}</summary>
+        <div>
+          <p>{% translate "Fixed rental: you pay the owner a set price per day, whatever you produce. Good when you know the job and the budget." %}</p>
+          <p>{% translate "Production partnership: you pay no fixed rent. You submit a production plan and the owner receives an agreed share of the project's revenue or profit. Good when cash is tight or demand is uncertain." %}</p>
+        </div>
+      </details>
+
+      <div class="card pad">
+        <h2>{% translate "Availability Calendar" %}</h2>
+        <div class="calendar" data-calendar data-events="cal-events" data-locale="{{ LANG }}" data-today="{% translate 'Today' %}"></div>
+        <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
+        <noscript><p class="muted">{% translate "The calendar needs JavaScript." %}</p></noscript>
+      </div>
+
+      <div class="card pad">
+        <h2>{% translate "Provider Profile" %}</h2>
+        <h3>{{ company.name }}</h3>
+        {% if company.is_verified %}<p><span class="verified">✓ {% translate "Verified company" %}</span>{% if company.user.is_demo %} <span class="tag">{% translate "Sample company" %}</span>{% endif %}</p>{% endif %}
+        {% if company.description %}<p>{{ company.description }}</p>{% endif %}
+        <p class="muted">{{ company.location }}{% if company.founded %} · {% blocktranslate with year=company.founded|num %}Since {{ year }}{% endblocktranslate %}{% endif %}</p>
+      </div>
+    </div>
+  </div>
+
+  {% if more %}
+  <section class="more-machines">
+    <h2>{% translate "More from this provider" %}</h2>
+    <div class="grid">{% for m in more %}{% include "machines/_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</section>
+{% endwith %}
+{{ events|json_script:"cal-events" }}
+{% endblock %}
+{% block scripts %}{% include "partials/vendor.html" with part="js" %}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

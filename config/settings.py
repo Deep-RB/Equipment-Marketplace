@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.content",
     "apps.companies",
+    "apps.machines",
     "apps.panel",
     "apps.workspace",
 ]

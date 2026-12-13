@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Explore Machines" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap">
+  <h1>{% translate "Explore Machines" %}</h1>
+  <p class="muted">{% translate "Machines from verified factories, available as a fixed rental, a production partnership, or both." %}</p>
+  <div class="split explore">
+    {% include "machines/_filters.html" %}
+    {% include "machines/_results.html" %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

@@ -98,7 +98,7 @@ def item_delete(request, key, pk):
         obj.delete()
         messages.success(request, _("Deleted."))
     except ProtectedError:
-        messages.error(request, _("This is still used by companies, so it cannot be deleted. Hide it instead."))
+        messages.error(request, _("This is still used by companies or machines, so it cannot be deleted. Hide it instead."))
     return redirect(managed.back_url())
 
 

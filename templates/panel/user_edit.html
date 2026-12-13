@@ -1,5 +1,5 @@
 {% extends "workspace/base.html" %}
-{% load i18n %}
+{% load i18n makron %}
 {% block page_title %}{{ person.name }}{% endblock %}
 {% block heading %}{{ person.name }}{% endblock %}
 {% block workspace %}
@@ -7,7 +7,7 @@
   <p><a href="{% url 'workspace:admin' 'users' %}">← {{ item.label }}</a></p>
   <p class="row">
     <span class="badge {% if person.is_active %}ok{% else %}bad{% endif %}">{% if person.is_active %}{% translate "Active" %}{% else %}{% translate "Suspended" %}{% endif %}</span>
-    <span class="muted">{{ person.get_role_display }} · {% translate "Joined" %} {{ person.date_joined|date:"j M Y" }}{% if person.last_login %} · {% translate "Last sign-in" %} {{ person.last_login|date:"j M Y, H:i" }}{% endif %}</span>
+    <span class="muted">{{ person.get_role_display }} · {% translate "Joined" %} {{ person.date_joined|date:"j M Y"|num }}{% if person.last_login %} · {% translate "Last sign-in" %} {{ person.last_login|date:"j M Y, H:i" }}{% endif %}</span>
     {% if person.is_demo %}<span class="tag">{% translate "Demo" %}</span>{% endif %}
   </p>
 

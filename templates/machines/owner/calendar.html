@@ -1,0 +1,66 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron static %}
+{% block page_title %}{{ machine.name }}{% endblock %}
+{% block heading %}{{ machine.name }}{% endblock %}
+{% block workspace %}
+{% get_current_language as LANG %}
+<div class="stack">
+  <p class="row"><a href="{% url 'workspace:owner' 'equipment' %}">← {% translate "My Equipment" %}</a> · <a href="{{ machine.get_absolute_url }}">{% translate "View listing" %}</a></p>
+  <div class="split rev">
+    <section class="card pad">
+      <h2>{% translate "Availability Calendar" %}</h2>
+      <p class="muted note">{% translate "Select days on the calendar to fill in the dates below." %}</p>
+      <div class="calendar" data-calendar data-events="cal-events" data-locale="{{ LANG }}" data-today="{% translate 'Today' %}" data-select-start="id_block-start" data-select-end="id_block-end"></div>
+      <p class="legend"><span><i class="d free"></i>{% translate "free" %}</span><span><i class="d maintenance"></i>{% translate "maintenance" %}</span><span><i class="d blocked"></i>{% translate "blocked" %}</span></p>
+    </section>
+    <div class="stack">
+      <section class="card pad stack">
+        <h2>{% translate "Block dates" %}</h2>
+        <p class="muted">{% translate "Blocked dates are shown as unavailable to renters and leave this machine out of searches for those dates." %}</p>
+        <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="block">
+          {% include "partials/form_errors.html" with form=block_form %}
+          <div class="fields two">
+            {% include "partials/field.html" with field=block_form.start %}
+            {% include "partials/field.html" with field=block_form.end %}
+            {% include "partials/field.html" with field=block_form.reason wide=True %}
+          </div>
+          <div><button type="submit" class="btn">{% translate "Block dates" %}</button></div>
+        </form>
+        {% if blocks %}
+        <table>
+          <thead><tr><th>{% translate "Dates" %}</th><th>{% translate "Reason" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+          <tbody>{% for b in blocks %}<tr>
+            <td>{{ b.start|date:"j M Y"|num }} – {{ b.end|date:"j M Y"|num }}</td><td>{{ b.get_reason_display }}</td>
+            <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="unblock"><input type="hidden" name="block" value="{{ b.pk }}"><button type="submit" class="btn ghost sm">{% translate "Remove" %}</button></form></td>
+          </tr>{% endfor %}</tbody>
+        </table>
+        {% else %}<p class="empty">{% translate "No blocked dates" %}</p>{% endif %}
+      </section>
+    </div>
+  </div>
+  <section class="card pad stack">
+    <h2>{% translate "Maintenance History" %}</h2>
+    <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="log">
+      {% include "partials/form_errors.html" with form=log_form %}
+      <div class="fields">
+        {% include "partials/field.html" with field=log_form.date %}
+        {% include "partials/field.html" with field=log_form.description %}
+        {% include "partials/field.html" with field=log_form.cost %}
+      </div>
+      <div><button type="submit" class="btn ghost">{% translate "Add record" %}</button></div>
+    </form>
+    {% if records %}
+    <div class="scroll"><table>
+      <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Description" %}</th><th>{% translate "Cost" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>{% for r in records %}<tr>
+        <td>{{ r.date|date:"j M Y"|num }}</td><td>{{ r.description }}</td><td>{% if r.cost %}{{ r.cost|money }}{% else %}—{% endif %}</td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="unlog"><input type="hidden" name="record" value="{{ r.pk }}"><button type="submit" class="btn ghost sm" data-confirm="{% translate 'Delete this for good?' %}">{% translate "Delete" %}</button></form></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="muted note">{% translate "Renters see the date and description, not the cost." %}</p>
+    {% else %}<p class="empty">{% translate "No maintenance recorded yet" %}</p>{% endif %}
+  </section>
+</div>
+{{ events|json_script:"cal-events" }}
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}

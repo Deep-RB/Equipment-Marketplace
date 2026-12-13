@@ -1,7 +1,6 @@
 from django.db.models import Prefetch
 from django.shortcuts import render
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
 
 from apps.catalog.models import Category, Industry
 from apps.core.i18n import localized
@@ -33,12 +32,15 @@ def _shown(model):
 
 
 def home(request):
+    from apps.machines.market import home_machines  # the marketplace imports this module
+
     industries = list(_industries())
     return render(request, "core/home.html", {
         "is_home": True,
         "pills": _shown(HeroPill),
         "features": _shown(Feature),
         "industries": industries,
+        "machines": home_machines(),
         "steps": _shown(Step),
         "why": _shown(Reason),
         "faq": _shown(Faq),
@@ -59,17 +61,6 @@ def about(request):
 
 def contact(request):
     return render(request, "core/contact.html", {"banner": banner_for("contact")})
-
-
-# Pages that later phases build. Until then they say which phase brings them.
-COMING = {
-    "explore": (_("Explore Machines"), 4),
-}
-
-
-def coming_soon(request, page):
-    title, phase = COMING[page]
-    return render(request, "core/coming_soon.html", {"banner": banner_for(page), "title": title, "phase": phase})
 
 
 def page_not_found(request, exception=None):

@@ -35,12 +35,14 @@ def menu_counts(user):
     """Numbers shown beside side-menu items (work waiting for this person)."""
     if not user.is_platform_admin:
         return {}
-    from apps.companies.models import Company  # the workspace app does not depend on companies at import time
+    from apps.companies.models import Company  # the workspace app does not depend on these at import time
+    from apps.machines.models import Machine
 
     waiting = (Company.Status.PENDING, Company.Status.UNDER_REVIEW)
     rows = Company.objects.filter(status__in=waiting).values_list("user__role", flat=True)
     roles = list(rows)
-    return {"providers": roles.count("provider"), "renters": roles.count("renter")}
+    machines = Machine.objects.filter(status=Machine.Status.PENDING, is_removed=False).count()
+    return {"providers": roles.count("provider"), "renters": roles.count("renter"), "machines": machines}
 
 
 def context_for(request, space, section):

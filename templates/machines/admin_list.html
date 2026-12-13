@@ -1,0 +1,36 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+  <div class="stats">
+    {% for value, label, n in statuses %}<div class="card stat"><b>{{ n|num }}</b><span>{{ label }}</span></div>{% endfor %}
+  </div>
+  <p class="muted note">
+    {% if need_approval %}{% translate "New listings wait for an administrator's approval before they appear in the marketplace." %}
+    {% else %}{% translate "New listings from verified providers appear in the marketplace at once. You can still reject a listing." %}{% endif %}
+    <a href="{% url 'workspace:admin' 'platform' %}">{% translate "Change in Platform settings" %}</a>
+  </p>
+  <div class="card pad stack">
+    <div class="fields filters">
+      <label><span>{% translate "Status" %}</span>
+        <select name="status" class="select2" data-dt-filter="machines-table">
+          <option value="">{% translate "All listings" %}</option>
+          {% for value, label, n in statuses %}<option value="{{ value }}"{% if value == "pending" and statuses.0.2 %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <table id="machines-table" class="dt" data-source="{% url 'machines:data' %}" data-order='[[4, "desc"]]'>
+      <thead><tr>
+        <th data-name="machine">{% translate "Machine" %}</th>
+        <th data-name="provider">{% translate "Provider" %}</th>
+        <th data-name="category">{% translate "Category" %}</th>
+        <th data-name="price">{% translate "Daily price" %}</th>
+        <th data-name="created">{% translate "Listed" %}</th>
+        <th data-name="status">{% translate "Listing" %}</th>
+        <th data-name="open" data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th>
+      </tr></thead>
+    </table>
+    <noscript><p class="muted">{% translate "This list needs JavaScript." %}</p></noscript>
+  </div>
+</div>
+{% endblock %}

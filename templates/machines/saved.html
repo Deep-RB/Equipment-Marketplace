@@ -1,0 +1,15 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+  {% if machines %}
+  <div class="grid">{% for m in machines %}{% include "machines/_card.html" %}{% endfor %}</div>
+  {% else %}
+  <div class="card pad empty">
+    <p>{% translate "You have not saved a machine yet" %}</p>
+    <a class="btn" href="{% url 'workspace:sme' 'explore' %}">{% translate "Explore Equipment" %}</a>
+  </div>
+  {% endif %}
+  {% if hidden > 0 %}<p class="muted note">{% blocktranslate with n=hidden|num %}Saved machines not in the marketplace at the moment: {{ n }}{% endblocktranslate %}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,5 +1,7 @@
 from django.urls import path
 
+from apps.machines import market
+
 from . import views
 
 app_name = "core"
@@ -10,6 +12,5 @@ urlpatterns = [
     path("how-it-works/", views.how, name="how"),
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
-    # Built in Phase 4 (marketplace).
-    path("explore/", views.coming_soon, {"page": "explore"}, name="explore"),
+    path("explore/", market.explore, name="explore"),
 ]

@@ -61,6 +61,18 @@ COMPANIES = [
         "description": "Applicant: jute products SME that needs cutting and sewing capacity."},
      "info_requested", "2026-11-29 12:00", "2026-12-01 10:00",
      "Please upload a clearer copy of the trade licence; the licence number is not readable."),
+    ("apex@makron.demo", "Apex Manager", "provider", {
+        "name": "Apex Textile Solutions", "industry": "Garments & Textile", "business_category": "Garment cutting and finishing",
+        "address": "Plot 3, Hemayetpur Road", "division": "Dhaka", "district": "Dhaka", "city": "Savar",
+        "founded": 2014, "specializations": "Automated fabric cutting for woven and knit orders",
+        "description": "Cutting room service for garment factories around Savar and Ashulia."},
+     "verified", "2026-09-28 10:00", "2026-10-01 11:00", ""),
+    ("coastal@makron.demo", "Coastal Manager", "provider", {
+        "name": "Coastal Packaging Ltd", "industry": "Food & Agro-processing", "business_category": "Contract food packaging",
+        "address": "Road 7, BSCIC Kalurghat", "division": "Chattogram", "district": "Chattogram", "city": "Kalurghat",
+        "founded": 2013, "specializations": "Flow-wrapping, multipacks, retail packs",
+        "description": "Contract packer for snack and biscuit brands in Chattogram."},
+     "verified", "2026-10-05 10:00", "2026-10-08 13:00", ""),
 ]
 
 

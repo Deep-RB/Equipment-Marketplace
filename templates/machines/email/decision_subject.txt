@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=machine.name status=machine.get_status_display %}Your listing {{ name }}: {{ status }}{% endblocktranslate %}{% endautoescape %}

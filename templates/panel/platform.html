@@ -33,6 +33,10 @@
       {% include "partials/field.html" with field=form.youtube_url %}
     </div>
   </section>
+  <section class="card pad stack">
+    <h2>{% translate "Marketplace" %}</h2>
+    <div class="fields">{% include "partials/field.html" with field=form.machines_need_approval wide=True %}</div>
+  </section>
   <div><button type="submit" class="btn">{% translate "Save settings" %}</button></div>
 </form>
 {% endblock %}

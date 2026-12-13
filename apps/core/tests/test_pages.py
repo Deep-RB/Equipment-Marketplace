@@ -3,10 +3,12 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
 
+from apps.accounts.models import User
+from apps.accounts.tests.helpers import make_user
+from apps.catalog.models import Industry
 from apps.core.templatetags.makron import num
 
 PUBLIC = ["core:home", "core:industries", "core:how", "core:about", "core:contact"]
-COMING = {"core:explore": 4}
 
 
 class PublicPagesTests(TestCase):
@@ -36,14 +38,8 @@ class PublicPagesTests(TestCase):
         response = self.client.get(reverse("core:industries"))
         self.assertContains(response, "Pharmaceuticals")
         self.assertContains(response, "Injection Molding")
-        self.assertContains(response, reverse("core:explore") + "?industry=Garments%20%26%20Textile")
-
-    def test_coming_soon_pages_name_their_phase(self):
-        for name, phase in COMING.items():
-            with self.subTest(name=name):
-                response = self.client.get(reverse(name))
-                self.assertEqual(response.status_code, 200)
-                self.assertContains(response, f"It arrives in Phase {phase}.")
+        garments = Industry.objects.get(name="Garments & Textile")
+        self.assertContains(response, reverse("core:explore") + f"?industry={garments.pk}")
 
     def test_unknown_page_is_404_with_site_layout(self):
         response = self.client.get("/no-such-page/")
@@ -69,9 +65,10 @@ class LanguageTests(TestCase):
         self.assertContains(response, ">বাংলা</button>")
 
     def test_bangla_digits_and_blocktranslate(self):
+        self.client.force_login(make_user(User.Role.RENTER))
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "bn"
-        response = self.client.get(reverse("core:explore"))
-        self.assertContains(response, "এটি ধাপ ৪-এ আসবে।")
+        response = self.client.get(reverse("workspace:sme", args=["requests"]))
+        self.assertContains(response, "এটি ধাপ ৫-এ আসবে।")
 
     def test_num_filter(self):
         translation.activate("bn")

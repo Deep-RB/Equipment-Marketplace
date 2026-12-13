@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello" %} {{ user.name }},
+
+{% if machine.status == "approved" %}{% blocktranslate with name=machine.name %}Your listing "{{ name }}" was approved.{% endblocktranslate %}{% if machine.is_listed %} {% translate "It is now visible in the marketplace." %}{% endif %}{% else %}{% blocktranslate with name=machine.name %}Your listing "{{ name }}" was not approved.{% endblocktranslate %} {% translate "Edit the listing to send it for approval again." %}{% endif %}
+{% if machine.review_note %}
+{% translate "Note from the administrator" %}: {{ machine.review_note }}
+{% endif %}
+{{ url }}
+
+{{ site }}
+{% endautoescape %}

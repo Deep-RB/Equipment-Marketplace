@@ -9,8 +9,8 @@
   <p class="row">
     <span class="badge {{ company.badge }}">{{ company.get_status_display }}</span>
     <span class="muted">{{ company.user.get_role_display }}
-      {% if company.submitted_at %} · {% translate "Submitted" %} {{ company.submitted_at|date:"j M Y" }}{% endif %}
-      {% if company.reviewed_at %} · {% translate "Last reviewed" %} {{ company.reviewed_at|date:"j M Y" }}{% endif %}</span>
+      {% if company.submitted_at %} · {% translate "Submitted" %} {{ company.submitted_at|date:"j M Y"|num }}{% endif %}
+      {% if company.reviewed_at %} · {% translate "Last reviewed" %} {{ company.reviewed_at|date:"j M Y"|num }}{% endif %}</span>
   </p>
   {% if company.review_note %}<p class="banner">{% if company.status == "info_requested" %}{% translate "Information requested" %}{% else %}{% translate "Reason" %}{% endif %}: {{ company.review_note }}</p>{% endif %}
 
@@ -63,7 +63,7 @@
           <tr>
             <td>{{ d.get_doc_type_display }}{% if d.doc_type in required_types %} <small class="muted">· {% translate "required" %}</small>{% endif %}</td>
             <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a>
-              <br><small class="muted">{{ d.uploaded_at|date:"j M Y" }} · {{ d.size|filesizeformat }} · <a href="{% url 'companies:document' d.pk %}?download=1">{% translate "Download" %}</a></small></td>
+              <br><small class="muted">{{ d.uploaded_at|date:"j M Y"|num }} · {{ d.size|filesizeformat }} · <a href="{% url 'companies:document' d.pk %}?download=1">{% translate "Download" %}</a></small></td>
             <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
             <td>
               {% if company.status == "under_review" %}

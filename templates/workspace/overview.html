@@ -14,8 +14,14 @@
     <div class="card stat"><b>{{ r.approved|num }}</b><span>{% translate "Approved Renters" %}</span></div>
   </div>
   {% endwith %}
+  <div class="stats">
+    <div class="card stat"><b>{{ machine_stats.listed|num }}</b><span>{% translate "Machines in the marketplace" %}</span></div>
+    <div class="card stat"><b>{{ machine_stats.waiting|num }}</b><span>{% translate "Listings waiting for approval" %}</span></div>
+    <div class="card stat"><b>{{ machine_stats.total|num }}</b><span>{% translate "All machine listings" %}</span></div>
+  </div>
   <div class="row">
-    <a class="btn" href="{% url 'workspace:admin' 'providers' %}">{% translate "Provider Verification" %}</a>
+    {% if machine_stats.waiting %}<a class="btn" href="{% url 'workspace:admin' 'machines' %}">{% translate "Review listings" %}</a>{% endif %}
+    <a class="btn{% if machine_stats.waiting %} ghost{% endif %}" href="{% url 'workspace:admin' 'providers' %}">{% translate "Provider Verification" %}</a>
     <a class="btn ghost" href="{% url 'workspace:admin' 'renters' %}">{% translate "Renter Verification" %}</a>
   </div>
   <div class="card pad">
@@ -26,7 +32,7 @@
       <li class="k-verification"><i aria-hidden="true"></i>
         <div><a href="{% url 'companies:detail' e.company_id %}">{{ e.company.name }}</a>
           <small>{{ e.company.user.get_role_display }} · {{ e.get_status_display }}{% if e.note %} · {% translate e.note %}{% endif %}</small></div>
-        <small class="at">{{ e.at|date:"j M Y" }}</small>
+        <small class="at">{{ e.at|date:"j M Y"|num }}</small>
       </li>
       {% endfor %}
     </ol>
@@ -45,7 +51,7 @@
             <td>{{ u.email }} {% if u.email_verified %}<span class="badge ok">{% translate "Verified" %}</span>{% else %}<span class="badge mid">{% translate "Not verified" %}</span>{% endif %}</td>
             <td>{{ u.get_role_display }}</td>
             <td>{% if u.company %}<a href="{% url 'companies:detail' u.company.pk %}">{{ u.company.name }}</a> <span class="badge {{ u.company.badge }}">{{ u.company.get_status_display }}</span>{% else %}<span class="muted">{% translate "No company details yet" %}</span>{% endif %}</td>
-            <td>{{ u.date_joined|date:"j M Y" }}</td>
+            <td>{{ u.date_joined|date:"j M Y"|num }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -85,6 +91,28 @@
       </li>
     </ul>
   </div>
+  {% if user.is_provider %}
+  <div class="stats">
+    <div class="card stat"><b>{{ machine_stats.total|num }}</b><span>{% translate "My machines" %}</span></div>
+    <div class="card stat"><b>{{ machine_stats.listed|num }}</b><span>{% translate "In the marketplace" %}</span></div>
+    <div class="card stat"><b>{{ machine_stats.waiting|num }}</b><span>{% translate "Waiting for approval" %}</span></div>
+    {% if machine_stats.rejected %}<div class="card stat"><b>{{ machine_stats.rejected|num }}</b><span>{% translate "Rejected" %}</span></div>{% endif %}
+  </div>
+  {% if machine_stats.recent %}
+  <section>
+    <div class="row between"><h2>{% translate "Newest listings" %}</h2><a href="{% url 'workspace:owner' 'equipment' %}">{% translate "My Equipment" %} →</a></div>
+    <div class="grid">{% for m in machine_stats.recent %}{% include "machines/_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% else %}
+  {% if suggested %}
+  <section>
+    <div class="row between"><h2>{% translate "Machines you might need" %}</h2><a href="{% url 'workspace:sme' 'explore' %}">{% translate "Explore Equipment" %} →</a></div>
+    <div class="grid">{% for m in suggested %}{% include "machines/_card.html" %}{% endfor %}</div>
+    {% if saved_count %}<p><a href="{% url 'workspace:sme' 'saved' %}">{% translate "Saved Machines" %} ({{ saved_count|num }}) →</a></p>{% endif %}
+  </section>
+  {% endif %}
+  {% endif %}
   <div class="grid">
     {% if user.is_provider %}
       <a class="card pad tile" href="{% url 'workspace:owner' 'add-equipment' %}"><h3>{% translate "Add Equipment" %}</h3><p>{% translate "List a machine, set hourly, daily or monthly rent or a profit share, and keep control of your calendar." %}</p></a>

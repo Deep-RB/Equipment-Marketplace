@@ -1,0 +1,2 @@
+{% load i18n %}{# The machine's first photo, the bundled photo, or its industry's drawing. #}
+{% with url=machine.photo_url %}{% if url %}<img class="photo" src="{{ url }}" alt="{{ machine.name }}" loading="lazy" decoding="async">{% else %}<div class="photo art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="{{ machine.category.industry.icon_path }}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>{% translate "Illustration, no photo yet" %}</small></div>{% endif %}{% endwith %}

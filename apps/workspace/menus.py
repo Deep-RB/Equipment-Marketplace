@@ -33,8 +33,8 @@ class Workspace:
 
 OWNER = Workspace("owner", User.Role.PROVIDER, nav=[
     Item("overview", _("Overview")),
-    Item("equipment", _("My Equipment"), 3),
-    Item("add-equipment", _("Add Equipment"), 3),
+    Item("equipment", _("My Equipment")),
+    Item("add-equipment", _("Add Equipment")),
     Item("requests", _("Rental Requests"), 5),
     Item("proposals", _("Partnership Proposals"), 6),
     Item("utilization", _("Asset Utilization"), 8),
@@ -46,7 +46,7 @@ OWNER = Workspace("owner", User.Role.PROVIDER, nav=[
     Item("payments", _("Payments"), 7),
     Item("earnings", _("Earnings"), 7),
     Item("depreciation", _("Machine Depreciation"), 7),
-    Item("maintenance", _("Maintenance History"), 3),
+    Item("maintenance", _("Maintenance History")),
     Item("analytics", _("Analytics"), 8),
     Item("notifications", _("Notifications"), 9),
     Item("reviews", _("Reviews"), 9),
@@ -54,8 +54,8 @@ OWNER = Workspace("owner", User.Role.PROVIDER, nav=[
 
 SME = Workspace("sme", User.Role.RENTER, nav=[
     Item("overview", _("Overview")),
-    Item("explore", _("Explore Equipment"), 4),
-    Item("saved", _("Saved Equipment"), 4),
+    Item("explore", _("Explore Equipment")),
+    Item("saved", _("Saved Equipment")),
     Item("requests", _("My Requests"), 5),
     Item("proposals", _("Partnership Proposals"), 6),
     Item("profile", _("Profile")),
@@ -73,6 +73,7 @@ ADMIN = Workspace("admin", User.Role.ADMIN, nav=[
     Item("providers", _("Provider Verification")),
     Item("renters", _("Renter Verification")),
     Item("companies", _("All companies")),
+    Item("machines", _("Machine Listings")),
     Item("users", _("Users")),
     Item("categories", _("Industries & categories")),
     Item("content", _("Site content")),
@@ -80,7 +81,6 @@ ADMIN = Workspace("admin", User.Role.ADMIN, nav=[
     Item("settings", _("My account")),
 ], more=[
     Item("analytics", _("Platform Analytics"), 8),
-    Item("machines", _("Machine Listings"), 3),
     Item("requests", _("Rental Requests"), 5),
     Item("agreements", _("Agreements"), 7),
     Item("payments", _("Payments"), 7),

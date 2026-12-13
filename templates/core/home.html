@@ -49,6 +49,16 @@
   {% endfor %}
 </section>
 
+{% if machines %}
+<section class="wrap" id="machines">
+  <div class="row between" data-reveal>
+    <h2>{% translate "Machines available now" %}</h2>
+    <a class="btn ghost" href="{% url 'core:explore' %}">{% translate "Explore Machines" %} →</a>
+  </div>
+  <div class="grid">{% for m in machines %}{% include "machines/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
 <section class="wrap" id="industries">
   <h2 data-reveal>{% translate "Popular Industries" %}</h2>
   <div class="grid tiles">

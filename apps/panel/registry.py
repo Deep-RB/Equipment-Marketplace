@@ -2,7 +2,7 @@
 which fields its form has. One set of views (panel.views) serves them all."""
 from dataclasses import dataclass, field
 
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.forms import modelform_factory
 from django.urls import reverse
 from django.utils.html import format_html
@@ -87,15 +87,22 @@ MANAGED = {m.key: m for m in [
     Managed("industries", Industry, ["name", "name_bn", "icon", "order", "is_active"],
             _("Industries"), _("Add industry"), "categories",
             [(_("Icon"), icon), (_("Name"), lambda o: o.name), (_("Bangla"), lambda o: o.name_bn or "—"),
-             (_("Categories"), lambda o: Number(o.n_categories)), (_("Companies"), lambda o: Number(o.n_companies)), ORDER,
+             (_("Categories"), lambda o: Number(o.n_categories)), (_("Companies"), lambda o: Number(o.n_companies)),
+             (_("Machines"), lambda o: Number(o.n_machines)), ORDER,
              (_("Status"), shown)],
             queryset=lambda: Industry.objects.annotate(n_categories=Count("categories", distinct=True),
-                                                       n_companies=Count("companies", distinct=True)).order_by("order", "name")),
+                                                       n_companies=Count("companies", distinct=True),
+                                                       n_machines=Count("categories__machines", distinct=True,
+                                                                        filter=Q(categories__machines__is_removed=False)))
+            .order_by("order", "name")),
     Managed("categories", Category, ["industry", "name", "name_bn", "order", "is_active"],
             _("Categories"), _("Add category"), "categories",
             [(_("Industry"), lambda o: o.industry.name), (_("Name"), lambda o: o.name),
-             (_("Bangla"), lambda o: o.name_bn or "—"), ORDER, (_("Status"), shown)],
-            queryset=lambda: Category.objects.select_related("industry")),
+             (_("Bangla"), lambda o: o.name_bn or "—"), (_("Machines"), lambda o: Number(o.n_machines)), ORDER,
+             (_("Status"), shown)],
+            queryset=lambda: Category.objects.select_related("industry")
+            .annotate(n_machines=Count("machines", filter=Q(machines__is_removed=False)))
+            .order_by("industry__order", "industry__name", "order", "name")),
     Managed("pills", HeroPill, ["label", "label_bn", "text", "text_bn", "url", "order", "is_active"],
             _("Hero buttons"), _("Add button"), "content",
             [ORDER, (_("Button text"), text("label")), (_("Sentence"), text("text")), (_("Link"), text("url", 40)),

@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block workspace %}
 <div class="stack">
-  <p class="muted">{% translate "Industries group the machine categories. Companies choose an industry; machines get a category from Phase 3. An industry that companies use cannot be deleted, but it can be hidden." %}</p>
+  <p class="muted">{% translate "Industries group the machine categories. Companies choose an industry and every machine has a category. An industry or category that is in use cannot be deleted, but it can be hidden." %}</p>
   {% for managed, rows in lists %}{% include "panel/_list.html" %}{% endfor %}
 </div>
 {% endblock %}

@@ -1,0 +1,39 @@
+{% extends "workspace/base.html" %}
+{% load i18n makron %}
+{% block workspace %}
+<div class="stack">
+  {% if has_machines %}
+  <section class="card pad stack">
+    <h2>{% translate "Add record" %}</h2>
+    <form method="post" class="stack" novalidate>{% csrf_token %}<input type="hidden" name="action" value="log">
+      {% include "partials/form_errors.html" %}
+      <div class="fields">
+        {% include "partials/field.html" with field=form.machine %}
+        {% include "partials/field.html" with field=form.date %}
+        {% include "partials/field.html" with field=form.description %}
+        {% include "partials/field.html" with field=form.cost %}
+      </div>
+      <div><button type="submit" class="btn">{% translate "Add record" %}</button></div>
+    </form>
+    <p class="muted note">{% translate "The newest date becomes the machine's Last Service on its listing. Renters see the date and description, not the cost." %}</p>
+  </section>
+  {% else %}
+  <div class="card pad empty"><p>{% translate "You have not listed a machine yet" %}</p><a class="btn" href="{% url 'workspace:owner' 'add-equipment' %}">{% translate "Add Equipment" %}</a></div>
+  {% endif %}
+  {% if records %}
+  <section class="card pad stack">
+    <div class="row between"><h2>{% translate "All records" %}</h2><span class="muted">{% translate "Total cost" %}: <b>{{ total|money }}</b></span></div>
+    <table class="dt-client" id="maintenance-log">
+      <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Machine" %}</th><th>{% translate "Description" %}</th><th>{% translate "Cost" %}</th><th data-orderable="false"><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>{% for r in records %}<tr>
+        <td data-order="{{ r.date|date:'Y-m-d' }}">{{ r.date|date:"j M Y"|num }}</td>
+        <td><a href="{% url 'machines:calendar' r.machine_id %}">{{ r.machine.name }}</a></td>
+        <td>{{ r.description }}</td>
+        <td data-order="{{ r.cost }}">{% if r.cost %}{{ r.cost|money }}{% else %}—{% endif %}</td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="unlog"><input type="hidden" name="record" value="{{ r.pk }}"><button type="submit" class="btn ghost sm" data-confirm="{% translate 'Delete this for good?' %}">{% translate "Delete" %}</button></form></td>
+      </tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

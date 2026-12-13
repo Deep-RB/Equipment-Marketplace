@@ -5032,3 +5032,378 @@ msgstr "_TOTAL_ টির মধ্যে _START_–_END_"
 
 msgid "shared with the company"
 msgstr "কোম্পানিকে জানানো হবে"
+
+msgid "A listing can have at most 6 photos."
+msgstr "একটি তালিকায় সর্বোচ্চ ৬টি ছবি দেওয়া যায়।"
+
+msgid "About per day"
+msgstr "দিনপ্রতি আনুমানিক"
+
+msgid "Add your company details first"
+msgstr "আগে আপনার কোম্পানির তথ্য দিন"
+
+msgid "Add your company details first. Every machine is listed under your company."
+msgstr "আগে আপনার কোম্পানির তথ্য দিন। প্রতিটি মেশিন আপনার কোম্পানির নামে তালিকাভুক্ত হয়।"
+
+msgid "All industries"
+msgstr "সব শিল্পখাত"
+
+msgid "All listings"
+msgstr "সব তালিকা"
+
+msgid "All machine listings"
+msgstr "সব মেশিন তালিকা"
+
+msgid "All machine types"
+msgstr "সব ধরনের মেশিন"
+
+msgid "All records"
+msgstr "সব রেকর্ড"
+
+msgid "Any"
+msgstr "যেকোনো"
+
+msgid "Approve listing"
+msgstr "তালিকা অনুমোদন করুন"
+
+msgid "As per each rental request"
+msgstr "প্রতিটি ভাড়ার অনুরোধ অনুযায়ী"
+
+msgid "Availability updated. The marketplace shows the change."
+msgstr "প্রাপ্যতা হালনাগাদ হয়েছে। মার্কেটপ্লেসে পরিবর্তন দেখা যাচ্ছে।"
+
+msgid "Blocked dates are shown as unavailable to renters and leave this machine out of searches for those dates."
+msgstr "ব্লক করা তারিখ ভাড়াটিয়ারা অপ্রাপ্য হিসেবে দেখেন, এবং সেই তারিখের খোঁজে মেশিনটি আসে না।"
+
+msgid "Bundled photo"
+msgstr "সংযুক্ত ছবি"
+
+msgid "Calendar & maintenance"
+msgstr "ক্যালেন্ডার ও রক্ষণাবেক্ষণ"
+
+msgid "Change availability: %(name)s"
+msgstr "প্রাপ্যতা বদলান: %(name)s"
+
+msgid "Change in Platform settings"
+msgstr "প্ল্যাটফর্ম সেটিংসে বদলান"
+
+msgid "Changes saved."
+msgstr "পরিবর্তন সংরক্ষিত হয়েছে।"
+
+msgid "Choose the sharing model you accept."
+msgstr "আপনি যে ভাগাভাগির ধরন মানেন তা বেছে নিন।"
+
+msgid "Choose today or a later date."
+msgstr "আজ বা পরের কোনো তারিখ বেছে নিন।"
+
+msgid "Current photos. Tick a photo to remove it."
+msgstr "বর্তমান ছবি। সরাতে ছবিতে টিক দিন।"
+
+msgid "Daily price"
+msgstr "দৈনিক দাম"
+
+msgid "Dates blocked."
+msgstr "তারিখ ব্লক হয়েছে।"
+
+msgid "Decided"
+msgstr "সিদ্ধান্ত"
+
+msgid "Draft until the company is verified"
+msgstr "কোম্পানি যাচাই না হওয়া পর্যন্ত খসড়া"
+
+msgid "Each photo must be 5 MB or smaller."
+msgstr "প্রতিটি ছবি ৫ MB বা তার কম হতে হবে।"
+
+msgid "Edit the listing to send it for approval again."
+msgstr "আবার অনুমোদনের জন্য পাঠাতে তালিকাটি সম্পাদনা করুন।"
+
+msgid "Enable fixed rental, production partnership or both."
+msgstr "নির্দিষ্ট ভাড়া, উৎপাদন অংশীদারিত্ব বা দুটোই চালু করুন।"
+
+msgid "End date must be on or after start date."
+msgstr "শেষের তারিখ শুরুর তারিখের দিন বা পরে হতে হবে।"
+
+msgid "Enter a number above zero."
+msgstr "শূন্যের বেশি একটি সংখ্যা দিন।"
+
+msgid "Enter a year between 1950 and this year."
+msgstr "১৯৫০ থেকে চলতি বছরের মধ্যে একটি সাল দিন।"
+
+msgid "Enter the rental price in BDT."
+msgstr "ভাড়ার দাম টাকায় লিখুন।"
+
+msgid "Equipment added."
+msgstr "যন্ত্র যোগ হয়েছে।"
+
+msgid "Every machine is listed under your company."
+msgstr "প্রতিটি মেশিন আপনার কোম্পানির নামে তালিকাভুক্ত হয়।"
+
+msgid "Filters"
+msgstr "ফিল্টার"
+
+msgid "Give a reason so the provider can correct it."
+msgstr "কারণ লিখুন, যাতে প্রদানকারী ঠিক করে নিতে পারেন।"
+
+msgid "In the marketplace"
+msgstr "মার্কেটপ্লেসে আছে"
+
+msgid "Industries group the machine categories. Companies choose an industry and every machine has a category. An industry or category that is in use cannot be deleted, but it can be hidden."
+msgstr "শিল্পখাতের অধীনে মেশিনের শ্রেণিগুলো থাকে। কোম্পানি একটি শিল্পখাত বেছে নেয় এবং প্রতিটি মেশিনের একটি শ্রেণি থাকে। ব্যবহৃত শিল্পখাত বা শ্রেণি মোছা যায় না, তবে লুকানো যায়।"
+
+msgid "It is now visible in the marketplace."
+msgstr "এটি এখন মার্কেটপ্লেসে দেখা যাচ্ছে।"
+
+msgid "JPG, PNG or WebP, up to 5 MB each, at most 6 photos."
+msgstr "JPG, PNG বা WebP, প্রতিটি সর্বোচ্চ ৫ MB, সর্বোচ্চ ৬টি ছবি।"
+
+msgid "Leave empty to use the standard term."
+msgstr "সাধারণ শর্ত রাখতে খালি রাখুন।"
+
+msgid "Listed"
+msgstr "তালিকাভুক্ত"
+
+msgid "Listing approved."
+msgstr "তালিকা অনুমোদিত হয়েছে।"
+
+msgid "Listing hidden."
+msgstr "তালিকা লুকানো হয়েছে।"
+
+msgid "Listing published."
+msgstr "তালিকা প্রকাশিত হয়েছে।"
+
+msgid "Listing rejected."
+msgstr "তালিকা প্রত্যাখ্যাত হয়েছে।"
+
+msgid "Listing removed."
+msgstr "তালিকা সরানো হয়েছে।"
+
+msgid "Listings can be saved but are published only after your company is verified."
+msgstr "তালিকা সংরক্ষণ করা যাবে, তবে কোম্পানি যাচাইয়ের পরেই প্রকাশ হবে।"
+
+msgid "Listings waiting for approval"
+msgstr "অনুমোদনের অপেক্ষায় থাকা তালিকা"
+
+msgid "Machines available now"
+msgstr "এখন পাওয়া যাচ্ছে এমন মেশিন"
+
+msgid "Machines from verified factories, available as a fixed rental, a production partnership, or both."
+msgstr "যাচাইকৃত কারখানার মেশিন, নির্দিষ্ট ভাড়ায়, উৎপাদন অংশীদারিত্বে বা দুইভাবেই পাওয়া যায়।"
+
+msgid "Machines in the marketplace"
+msgstr "মার্কেটপ্লেসে থাকা মেশিন"
+
+msgid "Machines you might need"
+msgstr "আপনার কাজে লাগতে পারে এমন মেশিন"
+
+msgid "Maintenance recorded."
+msgstr "রক্ষণাবেক্ষণ লেখা হয়েছে।"
+
+msgid "Marketplace"
+msgstr "মার্কেটপ্লেস"
+
+msgid "Minimum duration cannot exceed maximum duration."
+msgstr "সর্বনিম্ন মেয়াদ সর্বোচ্চ মেয়াদের বেশি হতে পারে না।"
+
+msgid "More from this provider"
+msgstr "এই প্রদানকারীর আরও মেশিন"
+
+msgid "My machines"
+msgstr "আমার মেশিন"
+
+msgid "Needed when you give asset details."
+msgstr "সম্পদের তথ্য দিলে এটি লাগবে।"
+
+msgid "New listings from verified providers appear in the marketplace at once. You can still reject a listing."
+msgstr "যাচাইকৃত প্রদানকারীর নতুন তালিকা সঙ্গে সঙ্গে মার্কেটপ্লেসে আসে। তবু আপনি কোনো তালিকা প্রত্যাখ্যান করতে পারেন।"
+
+msgid "New listings wait for an administrator's approval before they appear in the marketplace."
+msgstr "নতুন তালিকা মার্কেটপ্লেসে আসার আগে প্রশাসকের অনুমোদনের অপেক্ষায় থাকে।"
+
+msgid "New machine listings need administrator approval"
+msgstr "নতুন মেশিন তালিকায় প্রশাসকের অনুমোদন লাগবে"
+
+msgid "Newest listings"
+msgstr "নতুন তালিকা"
+
+msgid "Next"
+msgstr "পরের"
+
+msgid "No bundled photo"
+msgstr "সংযুক্ত ছবি নয়"
+
+msgid "No maintenance recorded yet"
+msgstr "এখনো কোনো রক্ষণাবেক্ষণ লেখা হয়নি"
+
+msgid "No photo of your own? Choose a photo of a similar machine"
+msgstr "নিজের ছবি নেই? একই ধরনের মেশিনের একটি ছবি বেছে নিন"
+
+msgid "Not visible in the marketplace."
+msgstr "মার্কেটপ্লেসে দেখা যাচ্ছে না।"
+
+msgid "Note to the provider (needed to reject)"
+msgstr "প্রদানকারীর জন্য নোট (প্রত্যাখ্যানে লাগবে)"
+
+msgid "Only renter accounts can send rental requests."
+msgstr "শুধু ভাড়াটিয়া অ্যাকাউন্ট ভাড়ার অনুরোধ পাঠাতে পারে।"
+
+msgid "Only renter accounts can submit proposals."
+msgstr "শুধু ভাড়াটিয়া অ্যাকাউন্ট প্রস্তাব জমা দিতে পারে।"
+
+msgid "Owner share must be between 0 and 100%."
+msgstr "মালিকের ভাগ ০ থেকে ১০০%-এর মধ্যে হতে হবে।"
+
+msgid "Page %(n)s of %(total)s"
+msgstr "পৃষ্ঠা %(n)s / %(total)s"
+
+msgid "Pages"
+msgstr "পৃষ্ঠা"
+
+msgid "Partnership proposals arrive in Phase %(n)s."
+msgstr "অংশীদারিত্বের প্রস্তাব ধাপ %(n)s-এ আসবে।"
+
+msgid "Photo %(n)s"
+msgstr "ছবি %(n)s"
+
+msgid "Previous"
+msgstr "আগের"
+
+msgid "Provider handles routine maintenance"
+msgstr "নিয়মিত রক্ষণাবেক্ষণ প্রদানকারী করবেন"
+
+msgid "Provider supplies one trained operator"
+msgstr "প্রদানকারী একজন প্রশিক্ষিত অপারেটর দেবেন"
+
+msgid "Reject listing"
+msgstr "তালিকা প্রত্যাখ্যান করুন"
+
+msgid "Remove photos"
+msgstr "ছবি সরান"
+
+msgid "Remove this listing? It leaves My Equipment and the marketplace."
+msgstr "এই তালিকা সরাবেন? এটি আমার যন্ত্র ও মার্কেটপ্লেস থেকে চলে যাবে।"
+
+msgid "Removed"
+msgstr "সরানো হয়েছে"
+
+msgid "Removed from Saved."
+msgstr "সংরক্ষিত থেকে সরানো হয়েছে।"
+
+msgid "Removed."
+msgstr "সরানো হয়েছে।"
+
+msgid "Renter arranges and pays transport for off-site use"
+msgstr "বাইরে ব্যবহারের পরিবহন ভাড়াটিয়া ব্যবস্থা করবেন ও খরচ দেবেন"
+
+msgid "Renter pays for damage caused by misuse"
+msgstr "অপব্যবহারে ক্ষতি হলে ভাড়াটিয়া খরচ দেবেন"
+
+msgid "Renters see the date and description, not the cost."
+msgstr "ভাড়াটিয়ারা তারিখ ও বিবরণ দেখেন, খরচ দেখেন না।"
+
+msgid "Return in the same condition, allowing normal wear"
+msgstr "স্বাভাবিক ক্ষয় বাদে একই অবস্থায় ফেরত দিতে হবে"
+
+msgid "Review listings"
+msgstr "তালিকা পর্যালোচনা করুন"
+
+msgid "Saved machines not in the marketplace at the moment: %(n)s"
+msgstr "এই মুহূর্তে মার্কেটপ্লেসে নেই এমন সংরক্ষিত মেশিন: %(n)s"
+
+msgid "Saved. Find it under Saved Equipment."
+msgstr "সংরক্ষিত হয়েছে। সংরক্ষিত যন্ত্রে পাবেন।"
+
+msgid "Select days on the calendar to fill in the dates below."
+msgstr "নিচের তারিখ পূরণ করতে ক্যালেন্ডারে দিন বেছে নিন।"
+
+msgid "Sending rental requests arrives in Phase %(n)s."
+msgstr "ভাড়ার অনুরোধ পাঠানো ধাপ %(n)s-এ আসবে।"
+
+msgid "Since %(year)s"
+msgstr "%(year)s সাল থেকে"
+
+msgid "The calendar needs JavaScript."
+msgstr "ক্যালেন্ডারের জন্য জাভাস্ক্রিপ্ট দরকার।"
+
+msgid "The listing is hidden. Publish it in My Equipment."
+msgstr "তালিকাটি লুকানো। আমার যন্ত্র থেকে প্রকাশ করুন।"
+
+msgid "The newest date becomes the machine's Last Service on its listing. Renters see the date and description, not the cost."
+msgstr "সবচেয়ে নতুন তারিখটি তালিকায় মেশিনের শেষ সার্ভিস হিসেবে দেখায়। ভাড়াটিয়ারা তারিখ ও বিবরণ দেখেন, খরচ দেখেন না।"
+
+msgid "The owner has marked this machine as currently unavailable."
+msgstr "মালিক মেশিনটিকে বর্তমানে অপ্রাপ্য হিসেবে চিহ্নিত করেছেন।"
+
+msgid "The owner has not opened this machine for production partnerships."
+msgstr "মালিক মেশিনটি উৎপাদন অংশীদারিত্বের জন্য খোলেননি।"
+
+msgid "The owner offers this machine only as a production partnership."
+msgstr "মালিক মেশিনটি শুধু উৎপাদন অংশীদারিত্বে দিচ্ছেন।"
+
+msgid "The provider gets an email about the decision."
+msgstr "সিদ্ধান্তের বিষয়ে প্রদানকারী একটি ইমেইল পাবেন।"
+
+msgid "The salvage value cannot be more than the purchase price."
+msgstr "অবশিষ্ট মূল্য ক্রয়মূল্যের বেশি হতে পারে না।"
+
+msgid "These dates already have a booking or block."
+msgstr "এই তারিখগুলোতে আগে থেকেই বুকিং বা ব্লক আছে।"
+
+msgid "This date cannot be in the future."
+msgstr "এই তারিখ ভবিষ্যতের হতে পারে না।"
+
+msgid "This is still used by companies or machines, so it cannot be deleted. Hide it instead."
+msgstr "এটি এখনো কোম্পানি বা মেশিনে ব্যবহৃত, তাই মোছা যাবে না। এর বদলে লুকিয়ে রাখুন।"
+
+msgid "This listing is hidden. Publish it in My Equipment."
+msgstr "এই তালিকাটি লুকানো। আমার যন্ত্র থেকে প্রকাশ করুন।"
+
+msgid "This listing was removed by its provider."
+msgstr "প্রদানকারী এই তালিকাটি সরিয়ে নিয়েছেন।"
+
+msgid "Today"
+msgstr "আজ"
+
+msgid "Total cost"
+msgstr "মোট খরচ"
+
+msgid "Used only while the listing has no photos of its own. The photo credit is shown under it."
+msgstr "তালিকায় নিজের ছবি না থাকা পর্যন্তই এটি দেখায়। ছবির কৃতিত্ব নিচে দেখানো হয়।"
+
+msgid "Visible in the marketplace."
+msgstr "মার্কেটপ্লেসে দেখা যাচ্ছে।"
+
+msgid "Waiting for approval"
+msgstr "অনুমোদনের অপেক্ষায়"
+
+msgid "When off, a verified provider's new listing appears in the marketplace at once."
+msgstr "বন্ধ থাকলে যাচাইকৃত প্রদানকারীর নতুন তালিকা সঙ্গে সঙ্গে মার্কেটপ্লেসে আসে।"
+
+msgid "Withdraw approval"
+msgstr "অনুমোদন প্রত্যাহার করুন"
+
+msgid "You have not saved a machine yet"
+msgstr "আপনি এখনো কোনো মেশিন সংরক্ষণ করেননি"
+
+msgid "Your company is not verified yet"
+msgstr "আপনার কোম্পানি এখনো যাচাই হয়নি"
+
+msgid "Your company is not verified yet, so this listing is saved as a hidden draft. It is published after your company is verified."
+msgstr "আপনার কোম্পানি এখনো যাচাই হয়নি, তাই তালিকাটি লুকানো খসড়া হিসেবে সংরক্ষিত হবে। কোম্পানি যাচাইয়ের পরে এটি প্রকাশ হবে।"
+
+msgid "Your company must be verified before a listing can be published."
+msgstr "তালিকা প্রকাশের আগে আপনার কোম্পানি যাচাই হতে হবে।"
+
+msgid "Your listing \"%(name)s\" was approved."
+msgstr "আপনার তালিকা \"%(name)s\" অনুমোদিত হয়েছে।"
+
+msgid "Your listing \"%(name)s\" was not approved."
+msgstr "আপনার তালিকা \"%(name)s\" অনুমোদিত হয়নি।"
+
+msgid "Your listing %(name)s: %(status)s"
+msgstr "আপনার তালিকা %(name)s: %(status)s"
+
+msgid "machine"
+msgstr "মেশিন"
+
+msgid "machines"
+msgstr "মেশিন"

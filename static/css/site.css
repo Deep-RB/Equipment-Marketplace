@@ -99,21 +99,22 @@ td details.inline-form form { min-width: 240px; }
 .fields.filters { grid-template-columns: repeat(auto-fill, minmax(220px, 280px)); margin-bottom: 4px; }
 
 /* Select2, in the MAKRON look (light and dark). */
-.select2-container { font-size: 16px; }
-.select2-container--default .select2-selection--single { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); display: flex; align-items: center; }
-.select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--text); padding: 0 36px 0 12px; line-height: 42px; }
-.select2-container--default .select2-selection--single .select2-selection__placeholder { color: var(--muted); }
-.select2-container--default .select2-selection--single .select2-selection__arrow { height: 42px; right: 8px; }
-.select2-container--default .select2-selection--single .select2-selection__arrow b { border-color: var(--muted) transparent transparent; }
-.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b { border-color: transparent transparent var(--muted); }
-.select2-container--default.select2-container--focus .select2-selection--single,
-.select2-container--default.select2-container--open .select2-selection--single { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.select2-dropdown { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text); overflow: hidden; box-shadow: 0 12px 28px #0000002b; }
-.select2-container--default .select2-search--dropdown .select2-search__field { min-height: 38px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
-.select2-container--default .select2-results__option { padding: 8px 12px; }
-.select2-container--default .select2-results__option--selected { background: var(--alt); }
-.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background: var(--accent); color: var(--on-accent); }
-.select2-results__message { color: var(--muted); }
+body .select2-container { font-size: 16px; }
+body .select2-container--default .select2-selection--single { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); display: flex; align-items: center; }
+body .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--text); padding: 0 36px 0 12px; line-height: 42px; }
+body .select2-container--default .select2-selection--single .select2-selection__placeholder { color: var(--muted); }
+body .select2-container--default .select2-selection--single .select2-selection__arrow { height: 42px; right: 8px; }
+body .select2-container--default .select2-selection--single .select2-selection__arrow b { border-color: var(--muted) transparent transparent; }
+body .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b { border-color: transparent transparent var(--muted); }
+body .select2-container--default.select2-container--focus .select2-selection--single,
+body .select2-container--default.select2-container--open .select2-selection--single { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+body .select2-dropdown { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text); overflow: hidden; box-shadow: 0 12px 28px #0000002b; }
+body .select2-container--default .select2-search--dropdown .select2-search__field { min-height: 38px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+body .select2-container--default .select2-results__option { padding: 8px 12px; }
+body .select2-container--default .select2-results__option--selected { background: var(--alt); }
+body .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background: var(--accent); color: var(--on-accent); }
+body .select2-results__message { color: var(--muted); }
+body .select2-container--default .select2-results__group { padding: 8px 12px 4px; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
 label.has-error .select2-selection--single { border-color: var(--bad); }
 
 /* DataTables, in the MAKRON look. */
@@ -144,7 +145,7 @@ div.dt-container .dt-empty { color: var(--muted); padding: 24px; }
 /* ---------- Admin panel: managed lists and forms ---------- */
 .icon-preview { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); display: block; }
 .icon-preview.big { width: 56px; height: 56px; }
-td .thumb { width: 72px; height: 48px; }
+td .thumb { width: 72px; height: 48px; max-width: none; }
 figure.preview { margin: 0; }
 figure.preview img { max-width: 320px; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
 .check-field { display: flex; flex-direction: column; gap: 2px; justify-content: flex-end; }
@@ -153,3 +154,63 @@ figure.preview img { max-width: 320px; width: 100%; aspect-ratio: 16/9; object-f
 .row.between h2 .count { font-size: .8rem; vertical-align: middle; background: var(--alt); }
 .socials { gap: 14px; }
 textarea[lang=bn], input[lang=bn] { font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", sans-serif; }
+
+/* ---------- Machines: marketplace, machine page, provider pages ---------- */
+.filter-box { padding: 0; }
+.filter-box > summary { padding: 14px 18px; cursor: pointer; font-weight: 700; list-style-position: inside; }
+.filter-box > form { padding: 0 18px 18px; }
+.filter-box .count, h2 .count { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: .75rem; text-align: center; }
+.results-head { align-items: flex-end; gap: 12px; }
+.results-head p { margin: 0; }
+.sort { flex-direction: row; align-items: center; gap: 8px; }
+.sort select { width: auto; }
+.pager { justify-content: center; align-items: center; gap: 14px; margin-top: 6px; }
+.split.explore.in-workspace { margin-top: 0; }
+.machine .photo.art { aspect-ratio: 16/9; }
+.machine-head h1 { margin: .1em 0 .15em; }
+.crumbs { margin: 0 0 6px; }
+.listing-state p { margin: .2em 0; }
+.admin-card { border-color: var(--accent); }
+.photo-card { overflow: hidden; }
+.photo-card > .photo { border-radius: 0; aspect-ratio: 4/3; max-height: 520px; }
+.photo-card .thumbs button img { outline: 2px solid transparent; }
+.photo-card .thumbs button:focus-visible img, .photo-card .thumbs button:hover img { outline-color: var(--accent); }
+.more-machines { margin-top: 26px; }
+.machine-form .wide.fields { margin: 0; }
+.machine-form [hidden] { display: none !important; }
+.stock-photos { border: 0; padding: 0; margin: 0; }
+.stock-photos legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.pick .thumb.art { font-size: 1.4rem; color: var(--muted); aspect-ratio: 16/10; }
+.photo-list { padding: 0; }
+.photo-remove { position: relative; flex-direction: column; align-items: center; gap: 2px; font-size: .75rem; cursor: pointer; }
+.photo-remove input { position: absolute; top: 4px; left: 4px; }
+.photo-remove:has(input:checked) img { opacity: .35; outline: 2px solid var(--bad, #c0392b); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i.d { width: 12px; height: 12px; padding: 0; border-radius: 3px; display: inline-block; }
+.d.free { background: var(--surface); }
+.d.maintenance, .fc .ev-maintenance { background: var(--mid, #d4a017); border-color: var(--mid, #d4a017); color: #1b1b1b; }
+.d.blocked, .fc .ev-personal { background: var(--muted); border-color: var(--muted); color: var(--surface); }
+
+/* FullCalendar in MAKRON's colours (light and dark). */
+.calendar { margin: 8px 0 10px; font-size: .85rem;
+  --fc-border-color: var(--line); --fc-page-bg-color: var(--surface); --fc-neutral-bg-color: var(--alt);
+  --fc-today-bg-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  --fc-button-bg-color: var(--surface); --fc-button-border-color: var(--line); --fc-button-text-color: var(--ink);
+  --fc-button-hover-bg-color: var(--alt); --fc-button-hover-border-color: var(--accent);
+  --fc-button-active-bg-color: var(--ink); --fc-button-active-border-color: var(--ink);
+  --fc-highlight-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+.calendar .fc-toolbar-title { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.calendar .fc-button { box-shadow: none !important; border-radius: 8px; padding: .3em .7em; }
+.calendar .fc-button-primary:disabled { opacity: .45; }
+.calendar .fc-col-header-cell-cushion, .calendar .fc-daygrid-day-number { color: var(--text); text-decoration: none; }
+.calendar .fc-event { font-size: .72rem; padding: 0 3px; border-radius: 4px; }
+.calendar .fc-toolbar.fc-header-toolbar { margin-bottom: .6em; }
+.row-actions { display: grid; gap: 6px; justify-items: start; }
+.row-actions .btn { white-space: nowrap; }
+#my-equipment td:nth-child(2) { min-width: 170px; }
+#my-equipment select { min-width: 130px; }
+#machines-table .badge { white-space: normal; }
+#machines-table td:first-child { min-width: 180px; }
+.photo-card > .photo.art { aspect-ratio: 16/7; max-height: 300px; gap: 8px; }
+.photo-card > .photo.art svg { width: 110px; height: 110px; }

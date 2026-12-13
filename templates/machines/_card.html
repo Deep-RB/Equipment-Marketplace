@@ -1,0 +1,20 @@
+{% load i18n makron %}
+<article class="card machine">
+  <a href="{{ m.get_absolute_url }}" class="machine-link" tabindex="-1" aria-hidden="true">{% include "machines/_photo.html" with machine=m %}</a>
+  <div class="pad">
+    <div class="row between"><small>{{ m.category.label }}</small>{% if m.company.is_verified %}<span class="verified">✓ {% translate "Verified" %}</span>{% endif %}</div>
+    <h3><a href="{{ m.get_absolute_url }}">{{ m.name }}</a></h3>
+    <p class="muted">{{ m.company.name }} · {{ m.place }}</p>
+    <p class="muted">{{ m.brand }} · {{ m.capacity_display|num }}</p>
+    <p class="row tags">
+      <span class="avail {{ m.availability_class }}">{{ m.get_availability_display }}</span>
+      {% if m.fixed_on %}<span class="tag">{% translate "Fixed rental" %}</span>{% endif %}
+      {% if m.partner_on %}<span class="tag partner">{% translate "Partnership" %}</span>{% endif %}
+    </p>
+    <div class="price">{% if m.per_day %}{{ m.per_day|money }} <small>/ {% translate "day" %}</small>{% else %}{% translate "Partnership only" %} · {{ m.share_display|num }}%{% endif %}</div>
+    <div class="row card-actions">
+      <a class="btn ghost sm" href="{{ m.get_absolute_url }}">{% translate "View Details" %}</a>
+      {% if user.is_renter %}{% include "machines/_save.html" %}{% endif %}
+    </div>
+  </div>
+</article>

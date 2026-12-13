@@ -166,6 +166,9 @@ class SiteSettings(models.Model):
     facebook_url = models.URLField(_("Facebook page"), blank=True)
     linkedin_url = models.URLField(_("LinkedIn page"), blank=True)
     youtube_url = models.URLField(_("YouTube channel"), blank=True)
+    machines_need_approval = models.BooleanField(
+        _("New machine listings need administrator approval"), default=True,
+        help_text=_("When off, a verified provider's new listing appears in the marketplace at once."))
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

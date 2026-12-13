@@ -33,7 +33,7 @@
         {% for d in documents %}
           <tr>
             <td>{{ d.get_doc_type_display }}</td>
-            <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a><br><small class="muted">{{ d.uploaded_at|date:"j M Y" }}</small></td>
+            <td><a href="{% url 'companies:document' d.pk %}" target="_blank" rel="noopener">{{ d.original_name }}</a><br><small class="muted">{{ d.uploaded_at|date:"j M Y"|num }}</small></td>
             <td><span class="badge {{ d.badge }}">{{ d.get_review_display }}</span>{% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}</td>
             <td>{% if d.can_delete %}
               <form method="post">{% csrf_token %}<input type="hidden" name="form" value="delete"><input type="hidden" name="document" value="{{ d.pk }}">

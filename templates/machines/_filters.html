@@ -1,0 +1,15 @@
+{% load i18n makron %}{# Marketplace filters. Sent in the address so a search can be bookmarked or shared. #}
+<aside>
+  <details class="card filter-box" data-filters open>
+    <summary>{% translate "Filters" %}{% if form.active %} <span class="count">{{ form.active|num }}</span>{% endif %}</summary>
+    <form method="get" id="explore-filters" class="stack" role="search">
+      <div class="fields">
+        {% for field in form %}{% if field.name != "sort" %}{% include "partials/field.html" %}{% endif %}{% endfor %}
+      </div>
+      <div class="row">
+        <button type="submit" class="btn">{% translate "Search" %}</button>
+        {% if form.active %}<a class="btn ghost" href="{{ request.path }}">{% translate "Clear filters" %}</a>{% endif %}
+      </div>
+    </form>
+  </details>
+</aside>

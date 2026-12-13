@@ -1,0 +1,9 @@
+{% extends "workspace/base.html" %}
+{% load i18n static %}
+{% block workspace %}
+<div class="split explore in-workspace">
+  {% include "machines/_filters.html" %}
+  {% include "machines/_results.html" %}
+</div>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/machine.js' %}" defer></script>{% endblock %}
