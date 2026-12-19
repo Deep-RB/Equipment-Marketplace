@@ -8,7 +8,7 @@
 # Safety rules this script keeps:
 #   * It never edits, moves or reloads anything for another site.
 #   * It writes only its own new files (one web-server config named after the
-#     domain, one web folder), or the single index.html in the subdomain's own
+#     domain, one web folder), or only the app files in the subdomain's own
 #     folder when the subdomain already exists (after a backup).
 #   * Before and after adding a config it runs the web server's own config test;
 #     if the test fails it removes its file again and does not reload.
@@ -19,7 +19,7 @@
 #
 # Optional environment variables:
 #   DOMAIN        default machineries.rental.thingbd.com
-#   MAKRON_REF    git commit/branch to take site/index.html from (default: pinned, checksum-verified)
+#   MAKRON_REF    git commit/branch to take the site/ files from (default: pinned, checksum-verified)
 #   CERT_EMAIL    email for Let's Encrypt expiry notices (default: none)
 #   NO_HTTPS=1    skip the certificate step
 #   ASSUME_YES=1  do not ask for confirmation
@@ -27,10 +27,18 @@ set -euo pipefail
 
 DOMAIN="${DOMAIN:-machineries.rental.thingbd.com}"
 REPO="Deep-RB/Equipment-Marketplace"
-PINNED_REF="f01d0d46f49a60abcf52d22ebabd602fb3b2a70b"
-PINNED_SHA256="e276869a62d182762d2c4b2539104bf08befc011f368aa446e7400b1cac57503"
+PINNED_REF="6899a9944e5847b660a6cde65b4d22f9741f4122"
+# The app (index.html, required) and the files its link-preview and icon tags point to.
+# index.html goes last, so the page goes live after the files it refers to.
+FILES=(og-image.jpg favicon.ico apple-touch-icon.png index.html)
+declare -A PINNED_SHA256=(
+  [index.html]=f65bd4dfdd88d450d719c6ce9f34cfa9d780e4de7da5f4e6ddd553b49dc7cc94
+  [og-image.jpg]=ec742b8a4f9c9960bf79f59c857b9d0d346e6f6f08901d2069c9ba522c2669cb
+  [favicon.ico]=f814f40d43eacbec641bfa3b3f017dfdf714e0649dca8b07b21f301d57190cde
+  [apple-touch-icon.png]=40bcd4935a3ea01f433375de4d4a1498f25bad435f2aae0dd3116f56728aef05
+)
 REF="${MAKRON_REF:-$PINNED_REF}"
-HTML_URL="https://raw.githubusercontent.com/${REPO}/${REF}/site/index.html"
+BASE_URL="https://raw.githubusercontent.com/${REPO}/${REF}/site"
 MARKER="Managed by MAKRON deploy/install.sh"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP_DIR="/root/makron-backups/${STAMP}"
@@ -198,7 +206,7 @@ elif [ -n "$MATCH_ROOTS" ]; then
 elif [ -n "$OTHER_MENTIONS" ]; then
   stop "${DOMAIN} is mentioned in $(echo $OTHER_MENTIONS) but no folder could be read from it (proxy or panel-managed site?). Send this output to your developer."
 elif [ -n "$PANEL" ]; then
-  stop "control panel detected (${PANEL}). Create ${DOMAIN} in the panel as a static/HTML site first (the panel would overwrite hand-made configs), then run this script again — it will then only place index.html into that site's folder."
+  stop "control panel detected (${PANEL}). Create ${DOMAIN} in the panel as a static/HTML site first (the panel would overwrite hand-made configs), then run this script again — it will then only place the app files into that site's folder."
 elif printf '%s' "$P80" | grep -qw nginx && [ -n "$NGINX_BIN" ]; then
   MODE="new-site"; KIND=nginx; WEBROOT="$NEW_ROOT"
 elif printf '%s' "$P80" | grep -qwE 'apache2|httpd' && [ -n "$APACHE_CTL" ]; then
@@ -236,9 +244,9 @@ fi
 
 [ "$ACTION" != uninstall ] && say "Plan"
 [ "$ACTION" != uninstall ] && case "$MODE" in
-  update-own)    info "MAKRON is already installed by this script → replace ${WEBROOT}/index.html (backup first). No config change." ;;
-  existing-site) info "${DOMAIN} already exists (${MATCHES%%$'\t'*}) → back up ${WEBROOT} and place index.html there. No config change, no reload." ;;
-  new-site)      info "Create ${WEBROOT}/index.html"
+  update-own)    info "MAKRON is already installed by this script → replace the app files in ${WEBROOT} (backup first)." ;;
+  existing-site) info "${DOMAIN} already exists (${MATCHES%%$'\t'*}) → back up ${WEBROOT} and place the app files there. No config change, no reload." ;;
+  new-site)      info "Create ${WEBROOT} with the app files (${FILES[*]})"
                  [ "$KIND" = nginx ] && info "Add nginx config ${NG_AVAIL}${NG_LINK:+ (+ link ${NG_LINK})}, test it, graceful reload"
                  [ "$KIND" = apache ] && info "Add apache config ${AP_CONF}, test it, graceful reload"
                  if [ "${NO_HTTPS:-0}" != 1 ] && [ "$DNS_OK" = 1 ]; then info "Then get a Let's Encrypt certificate for ${DOMAIN} only and enable HTTPS"; fi ;;
@@ -284,23 +292,32 @@ fi
 
 say "Downloading the app"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-if have curl; then curl -fsSL --retry 3 -o "$TMP/index.html" "$HTML_URL"
-elif have wget; then wget -q -O "$TMP/index.html" "$HTML_URL"
-else stop "neither curl nor wget is installed"; fi
-grep -q '<title>MAKRON' "$TMP/index.html" || stop "downloaded file does not look like the MAKRON app"
+have curl || have wget || stop "neither curl nor wget is installed"
+fetch() { if have curl; then curl -fsSL --retry 3 -o "$2" "$1"; else wget -q -O "$2" "$1"; fi; }
+GOT=()
+for f in "${FILES[@]}"; do
+  if fetch "${BASE_URL}/${f}" "$TMP/$f"; then GOT+=("$f")
+  elif [ "$f" = index.html ]; then stop "could not download index.html from ${BASE_URL}"
+  else rm -f "$TMP/$f"; warn "${f} is not in ${REF}; skipped (link previews or icons may be missing)"; fi
+done
+grep -q '<title>MAKRON' "$TMP/index.html" || stop "downloaded index.html does not look like the MAKRON app"
 if [ "$REF" = "$PINNED_REF" ]; then
-  echo "${PINNED_SHA256}  $TMP/index.html" | sha256sum -c --quiet - || stop "checksum mismatch on the downloaded file"
-  ok "index.html downloaded and checksum verified ($(stat -c %s "$TMP/index.html") bytes)"
+  for f in "${GOT[@]}"; do
+    echo "${PINNED_SHA256[$f]}  $TMP/$f" | sha256sum -c --quiet - || stop "checksum mismatch on ${f}"
+  done
+  ok "${GOT[*]} downloaded and checksum verified (index.html $(stat -c %s "$TMP/index.html") bytes)"
 else
-  ok "index.html downloaded from ${REF} ($(stat -c %s "$TMP/index.html") bytes)"
+  ok "${GOT[*]} downloaded from ${REF} (index.html $(stat -c %s "$TMP/index.html") bytes)"
 fi
 
-place_html() { # $1 = folder
-  local owner; owner="$(stat -c '%u:%g' "$1")"
+place_files() { # $1 = folder; each file is swapped in atomically
+  local owner f; owner="$(stat -c '%u:%g' "$1")"
   [ "$MODE" = new-site ] && owner="root:root"
-  install -m 0644 "$TMP/index.html" "$1/index.html.makron-new"
-  chown "$owner" "$1/index.html.makron-new"
-  mv -f "$1/index.html.makron-new" "$1/index.html"
+  for f in "${GOT[@]}"; do
+    install -m 0644 "$TMP/$f" "$1/$f.makron-new"
+    chown "$owner" "$1/$f.makron-new"
+    mv -f "$1/$f.makron-new" "$1/$f"
+  done
   printf 'MAKRON frontend prototype, deployed %s from %s@%s\n' "$STAMP" "$REPO" "$REF" > "$1/.makron-deployed"
   chown "$owner" "$1/.makron-deployed"; chmod 0644 "$1/.makron-deployed"
 }
@@ -311,7 +328,7 @@ if [ "$MODE" != new-site ]; then
   for f in index.php index.htm; do
     [ -e "$WEBROOT/$f" ] && mv "$WEBROOT/$f" "$BACKUP_DIR/$f" && info "moved placeholder ${f} to the backup (it would hide index.html)"
   done
-  place_html "$WEBROOT"; ok "index.html placed in ${WEBROOT}"
+  place_files "$WEBROOT"; ok "app files placed in ${WEBROOT}"
 fi
 
 nginx_conf() { # $1 = with-ssl(0/1)
@@ -417,7 +434,7 @@ write_conf_and_reload() { # $1 = with-ssl ; keeps previous version on failure
 
 if [ "$MODE" = new-site ]; then
   mkdir -p "$WEBROOT"; chmod 0755 "$WEBROOT"
-  place_html "$WEBROOT"; ok "index.html placed in ${WEBROOT}"
+  place_files "$WEBROOT"; ok "app files placed in ${WEBROOT}"
   if write_conf_and_reload 0; then ok "${KIND} config added (${CONF_FILE}), tested and reloaded"
   else rm -rf "$WEBROOT"; stop "the new config did not pass ${KIND}'s test; it was removed again and ${KIND} was not reloaded"; fi
 fi

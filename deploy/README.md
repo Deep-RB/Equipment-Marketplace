@@ -1,6 +1,6 @@
 # Put MAKRON on machineries.rental.thingbd.com
 
-`install.sh` installs the app (`site/index.html`, one static file) on **one subdomain** of a server that already hosts other sites, without touching those sites.
+`install.sh` installs the app on **one subdomain** of a server that already hosts other sites, without touching those sites. The app is `site/index.html`, one static file, plus its link-preview image and icons (`og-image.jpg`, `favicon.ico`, `apple-touch-icon.png`).
 
 ## Run it (about 2 minutes)
 
@@ -31,8 +31,8 @@ If the script prints **STOPPED — nothing was changed**, the reason under it sa
 
 | Your server | What the script does |
 |---|---|
-| Plain **nginx** or **Apache**, subdomain not set up yet | Creates `/var/www/machineries.rental.thingbd.com/` and one config file named after the subdomain. Runs the web server's config test, then a graceful reload (no downtime). Then gets a free Let's Encrypt certificate for this subdomain only and turns on HTTPS. |
-| Subdomain **already exists** (made in a panel or by hand) | Backs up that site's folder, then puts `index.html` in it. It changes no config and reloads nothing. |
+| Plain **nginx** or **Apache**, subdomain not set up yet | Creates `/var/www/machineries.rental.thingbd.com/` with the app files, and one config file named after the subdomain. Runs the web server's config test, then a graceful reload (no downtime). Then gets a free Let's Encrypt certificate for this subdomain only and turns on HTTPS. |
+| Subdomain **already exists** (made in a panel or by hand) | Backs up that site's folder, then puts the app files in it. It changes no config and reloads nothing. |
 | Anything else | Stops without changing anything. Examples: a panel without the subdomain, Docker/Traefik, a folder shared with another site, a folder that already holds a site. |
 
 Safety rules:
@@ -40,7 +40,7 @@ Safety rules:
 - It never edits, moves or reloads anything that belongs to another site.
 - It checks the config before and after adding its file. If the test fails, it removes its file again and does not reload.
 - It never restarts the web server. It never enables Apache modules.
-- It downloads the app from GitHub and checks its SHA-256 before installing it.
+- It downloads the files from GitHub and checks each one's SHA-256 before installing them.
 - Before replacing anything it makes a backup in `/root/makron-backups/<date-time>/`.
 
 HTTPS is requested only when the subdomain's DNS already points at the server. If DNS isn't ready yet, the site goes live on http:// first. Run `deploy` again once DNS works to add HTTPS. Renewal is automatic: certbot's timer renews the certificate, and a deploy hook reloads the web server.
