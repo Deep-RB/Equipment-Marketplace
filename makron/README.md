@@ -3,7 +3,7 @@
 Industrial machine-sharing marketplace for Bangladesh. **This is a frontend prototype**: every company, listing, request, proposal, verification and figure is fictional demo data kept in the visitor's browser. Screens say so with "Frontend Prototype — Demo Data", "Illustrative Information", "Simulated Request" and "Demo Verification Status" notices.
 
 ## Open it
-- **No installation:** double-click `MAKRON.html` (Chrome, Edge or Firefox), then use one of the one-tap demo buttons on the login page. The same file is kept at `../site/index.html` (outside this folder) for hosting or sharing; `npm run build` updates both.
+- **No installation:** double-click `MAKRON.html` (Chrome, Edge or Firefox), then use one of the one-tap demo buttons on the login page. The same file is kept at `../site/index.html` (outside this folder) for hosting or sharing, with its favicon and link-preview image beside it (see `tools/share-image/README.md`); `npm run build` updates both.
 - **Static site:** `npm install`, `npm run build`, then serve `web/dist/` with any static server. `npm run dev` rebuilds on every change and serves it at http://127.0.0.1:8000.
 
 Data is saved in that browser's localStorage only. **Reset demo** (top bar, or Settings) restores the original data.

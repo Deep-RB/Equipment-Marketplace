@@ -32,10 +32,32 @@ async function buildDist() {
   mkdirSync(dist, { recursive: true });
   cpSync(join(web, "public"), dist, { recursive: true });
   cpSync(join(web, "src", "styles.css"), join(dist, "app.css"));
+  writeFileSync(join(dist, "index.html"), readFileSync(join(dist, "index.html"), "utf8").replace("<!--head-->", headTags("favicon-32.png")));
   await esbuild.build({ ...common, entryPoints: [join(web, "src", "main.tsx")], outfile: join(dist, "app.js"), minify: true });
 }
 
 const MIME = { png: "image/png", webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", mp4: "video/mp4" };
+
+// Title, favicon and link-preview tags (Open Graph for WhatsApp, Facebook, LinkedIn, Messenger; Twitter card for X).
+// Crawlers need absolute URLs, so the share image lives at SITE_URL. They read only the start of a page,
+// so these tags go first in <head>, before the inlined styles and scripts.
+const SITE_URL = (process.env.SITE_URL || "https://machineries.rental.thingbd.com").replace(/\/+$/, "");
+const TITLE = "MAKRON — Shared Power. Greater Possibilities.";
+const DESCRIPTION = "Rent industrial machines and production capacity from factories across Bangladesh. Frontend prototype with demo data.";
+const SHARE_FILES = ["og-image.jpg", "favicon.ico", "apple-touch-icon.png"]; // served next to index.html
+function headTags(icon) {
+  const esc = v => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const m = (k, v, attr = "property") => `<meta ${attr}="${k}" content="${esc(v)}">`;
+  const image = `${SITE_URL}/og-image.jpg`, alt = `${TITLE} ${DESCRIPTION.split(".")[0]}.`;
+  return [`<title>${TITLE}</title>`, m("description", DESCRIPTION, "name"), `<link rel="canonical" href="${SITE_URL}/">`,
+    m("og:type", "website"), m("og:site_name", "MAKRON"), m("og:title", TITLE), m("og:description", DESCRIPTION), m("og:url", `${SITE_URL}/`),
+    m("og:image", image), ...(image.startsWith("https:") ? [m("og:image:secure_url", image)] : []), m("og:image:type", "image/jpeg"),
+    m("og:image:width", "1200"), m("og:image:height", "630"), m("og:image:alt", alt), m("og:locale", "en_US"), m("og:locale:alternate", "bn_BD"),
+    m("twitter:card", "summary_large_image", "name"), m("twitter:title", TITLE, "name"), m("twitter:description", DESCRIPTION, "name"),
+    m("twitter:image", image, "name"), m("twitter:image:alt", alt, "name"),
+    `<link rel="icon" type="image/png" sizes="32x32" href="${icon}">`, `<link rel="icon" href="favicon.ico" sizes="any">`,
+    `<link rel="apple-touch-icon" href="apple-touch-icon.png">`].join("\n");
+}
 const dataUri = (name, path = join(web, "public", name)) => `data:${MIME[name.split(".").pop().toLowerCase()]};base64,${readFileSync(path).toString("base64")}`;
 
 async function buildSingle() {
@@ -48,12 +70,16 @@ async function buildSingle() {
   const css = readFileSync(join(web, "src", "styles.css"), "utf8");
   const fonts = readFileSync(join(web, "public", "index.html"), "utf8").match(/<link rel="stylesheet" href="https:[^>]+>/g).join("");
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAKRON — Frontend Prototype</title><meta name="theme-color" content="#F8F3E8">${fonts}<style>${css}</style></head><body><div id="root"></div>
+${headTags(dataUri("favicon-32.png"))}
+<meta name="theme-color" content="#F8F3E8">${fonts}<style>${css}</style></head><body><div id="root"></div>
 <script>window.MAKRON_ASSETS=${JSON.stringify(assets)}</script><script>${js.replace(/<\/script/g, "<\\/script")}</script></body></html>`;
   writeFileSync(join(root, "MAKRON.html"), html);
   // The repository also keeps a copy at site/index.html, outside this folder, so the whole app can be opened or hosted as one page.
   const site = join(root, "..", "site");
-  if (existsSync(site)) writeFileSync(join(site, "index.html"), html);
+  if (existsSync(site)) {
+    writeFileSync(join(site, "index.html"), html);
+    for (const f of SHARE_FILES) cpSync(join(web, "public", f), join(site, f));
+  }
   return html.length;
 }
 
